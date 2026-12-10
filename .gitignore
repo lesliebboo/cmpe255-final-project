@@ -1,0 +1,10 @@
+# Local environment and runtime artefacts — do not commit.
+.venv/
+__pycache__/
+*.pyc
+logs/
+# Partial embeddings from an interrupted index build (resumable).
+data/index/*/_partial_embeddings.npy
+data/index/*/_partial_meta.json
+# OS / editor noise.
+.DS_Store

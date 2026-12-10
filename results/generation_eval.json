@@ -1,0 +1,902 @@
+[
+ {
+  "question": "Q01",
+  "question_text": "What do collaborative filtering systems base their recommendations on?",
+  "expected_answer": "Similarity measures between users and/or items; the items recommended to a user are those preferred by similar users.",
+  "answer": "Collaborative filtering systems base their recommendations on similarity measures between users and/or items. [2]\n\n[2]",
+  "faithful_judge": false,
+  "judge_raw_verdict": "NO",
+  "lexical_support": 0.9,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-256__Session2__CMPE256_RecommenderSystems_Session_RecommendationSystems_20260827.txt",
+    "score": 0.745
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-256__Session2__CMPE256_RecommenderSystems_Session_RecommendationSystems_20260827.txt",
+    "score": 0.713
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-256__Session2__CMPE256_RecommenderSystems_Session_RecommendationSystems_20260827.txt",
+    "score": 0.691
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-256__Session1__CMPE256_Recommender Systems_Session_1_20260820.txt",
+    "score": 0.677
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-256__Session2__CMPE256_RecommenderSystems_Session_RecommendationSystems_20260827.txt",
+    "score": 0.66
+   }
+  ]
+ },
+ {
+  "question": "Q02",
+  "question_text": "How is lift calculated in association rule mining?",
+  "expected_answer": "Lift(A -> B) is Confidence(A -> B) divided by Support(B); it is the increase in the ratio of sale of B when A is sold.",
+  "answer": "Lift is calculated as the ratio of Confidence (A→B) to Support (B), i.e., Lift(A→B) = (Confidence (A→B))/(Support (B)). [1][2]",
+  "faithful_judge": true,
+  "judge_raw_verdict": "YES",
+  "lexical_support": 0.8,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-256__Session6__CMPE256_DataMining_Session8_ARM_20261001.txt",
+    "score": 0.757
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-256__Session6__CMPE256_DataMining_Session8_ARM_20261001.txt",
+    "score": 0.691
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-256__Session6__CMPE256_DataMining_Session8_ARM_20261001.txt",
+    "score": 0.682
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-256__Session6__CMPE256_DataMining_Session8_ARM_20261001.txt",
+    "score": 0.678
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-256__Session6__CMPE256_DataMining_Session8_ARM_20261001.txt",
+    "score": 0.675
+   }
+  ]
+ },
+ {
+  "question": "Q03",
+  "question_text": "What is support in association rule mining?",
+  "expected_answer": "Support measures the frequency of association: the number of transactions containing a particular item divided by the total number of transactions. An itemset with greater support is called a frequent or large itemset.",
+  "answer": "Support in association rule mining refers to the proportion of transactions in a database that contain a particular itemset. It is a measure of the frequency of occurrence of an itemset in the database. The support value is usually expressed as a percentage. For example, if an itemset has a support value of 10%, it means that 10% of the transactions in the database contain that itemset. [2], [3], [5]",
+  "faithful_judge": true,
+  "judge_raw_verdict": "YES",
+  "lexical_support": 0.667,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-256__Session6__CMPE256_DataMining_Session8_ARM_20261001.txt",
+    "score": 0.758
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-256__Session6__CMPE256_DataMining_Session8_ARM_20261001.txt",
+    "score": 0.749
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-256__Session6__CMPE256_DataMining_Session8_ARM_20261001.txt",
+    "score": 0.748
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-256__Session6__CMPE256_DataMining_Session8_ARM_20261001.txt",
+    "score": 0.746
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-256__Session6__CMPE256_DataMining_Session8_ARM_20261001.txt",
+    "score": 0.744
+   }
+  ]
+ },
+ {
+  "question": "Q04",
+  "question_text": "What does TF-IDF stand for and what is it used for?",
+  "expected_answer": "TF stands for term frequency and IDF for inverse document frequency. TF-IDF is the most well-known term weighting scheme for documents.",
+  "answer": "TF-IDF stands for Term Frequency-Inverse Document Frequency. It is a weighting scheme used in vector space models to combine term frequency and inverse document frequency to represent the importance of a term in a document. This measure is used to improve the discriminative power of a term in a document, taking into account both its frequency in the document and its rarity across the entire document collection. [1], [2]",
+  "faithful_judge": false,
+  "judge_raw_verdict": "NO",
+  "lexical_support": 0.68,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-256__Session2__CMPE256_RecommenderSystems_Session_RecommendationSystems_20260827.txt",
+    "score": 0.722
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-256__Session4__CMPE256_LargeScaleAnalytics_Session_InformationRetrieval_20260910.txt",
+    "score": 0.593
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-256__Session2__CMPE256_RecommenderSystems_Session_RecommendationSystems_20260827.txt",
+    "score": 0.562
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-256__Session2__CMPE256_RecommenderSystems_Session_RecommendationSystems_20260827.txt",
+    "score": 0.562
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-272__Lectures__Lecture-02a_CMPE-272-Bond_FA26.txt",
+    "score": 0.546
+   }
+  ]
+ },
+ {
+  "question": "Q05",
+  "question_text": "What does cosine similarity measure?",
+  "expected_answer": "It measures the cosine of the angle between two vectors.",
+  "answer": "Cosine similarity measures the cosine of the angle between two vectors, which indicates the orientation and direction of the vectors, not their magnitude. This metric is a comparison between documents on a normalized space, taking into account the angle between the documents rather than just the magnitude of each word count. [1], [4]",
+  "faithful_judge": true,
+  "judge_raw_verdict": "YES",
+  "lexical_support": 0.783,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-256__Session2__CMPE256_RecommenderSystems_Session_RecommendationSystems_20260827.txt",
+    "score": 0.79
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-256__Session2__CMPE256_RecommenderSystems_Session_RecommendationSystems_20260827.txt",
+    "score": 0.789
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-256__Session2__CMPE256_RecommenderSystems_Session_RecommendationSystems_20260827.txt",
+    "score": 0.786
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-256__Session2__CMPE256_RecommenderSystems_Session_RecommendationSystems_20260827.txt",
+    "score": 0.784
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-256__Session4__CMPE256_LargeScaleAnalytics_Session_InformationRetrieval_20260910.txt",
+    "score": 0.764
+   }
+  ]
+ },
+ {
+  "question": "Q06",
+  "question_text": "What is CRISP-DM?",
+  "expected_answer": "The Cross-Industry Standard Process for Data Mining, a general model that can be applied to a wide variety of industries and business problems.",
+  "answer": "The Cross-Industry Standard Process for Data Mining (CRISP-DM) is a general model that can be applied to a wide variety of industries and business problems. It is designed as a general model that can be applied to a wide variety of industries and business problems. [1], [2]\n\n[1] (source: CMPE-256__Alternate Files__Session1__CMPE256_Recommender Systems_Session_1_20260820_pdf.txt)\n[2] (source: CMPE-256__Session1__CMPE256_Recommender Systems_Session_1_20260820.txt)",
+  "faithful_judge": false,
+  "judge_raw_verdict": "NO",
+  "lexical_support": 0.759,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-256__Alternate Files__Session1__CMPE256_Recommender Systems_Session_1_20260820_pdf.txt",
+    "score": 0.763
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-256__Session1__CMPE256_Recommender Systems_Session_1_20260820.txt",
+    "score": 0.735
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-256__Alternate Files__Session1__CMPE256_Recommender Systems_Session_1_20260820_pdf.txt",
+    "score": 0.606
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-256__Session1__CMPE256_Recommender Systems_Session_1_20260820.txt",
+    "score": 0.593
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-272__Lectures__Lecture-06_CMPE-272-Bond_FA26.txt",
+    "score": 0.57
+   }
+  ]
+ },
+ {
+  "question": "Q07",
+  "question_text": "What does the k-means algorithm do?",
+  "expected_answer": "It searches for a pre-determined number of clusters within an unlabeled multidimensional dataset.",
+  "answer": "The k-means algorithm groups data points into k clusters based on their similarities, with the goal of finding the cluster centers that best represent each group. The algorithm iteratively updates the cluster assignments and centers until convergence. This is achieved through two main steps: the E-step (Expectation step) and the M-step (Maximization step). The E-step updates the expectation of which cluster each point belongs to, while the M-step maximizes a fitness function to determine the location of the cluster centers. [1], [2], [5]",
+  "faithful_judge": false,
+  "judge_raw_verdict": "NO",
+  "lexical_support": 0.583,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt",
+    "score": 0.727
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt",
+    "score": 0.713
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt",
+    "score": 0.7
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt",
+    "score": 0.697
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt",
+    "score": 0.681
+   }
+  ]
+ },
+ {
+  "question": "Q08",
+  "question_text": "What is an inverted index in information retrieval?",
+  "expected_answer": "An index constructed from words to document pointers; the searching module uses it to retrieve documents that contain given query words.",
+  "answer": "An inverted index is a data structure used in information retrieval that maps words to document pointers. It is constructed by indexing words to document pointers, allowing for efficient retrieval of documents that contain given query words. This is done by creating a mapping of words to their corresponding documents, where each word is associated with a list of documents that contain it. The inverted index is then used by the searching module to retrieve relevant documents. [1]",
+  "faithful_judge": true,
+  "judge_raw_verdict": "YES",
+  "lexical_support": 0.645,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-256__Session4__CMPE256_LargeScaleAnalytics_Session_InformationRetrieval_20260910.txt",
+    "score": 0.667
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-256__Session4__CMPE256_LargeScaleAnalytics_Session_InformationRetrieval_20260910.txt",
+    "score": 0.633
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-256__Session4__CMPE256_LargeScaleAnalytics_Session_InformationRetrieval_20260910.txt",
+    "score": 0.618
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-256__Session4__CMPE256_LargeScaleAnalytics_Session_InformationRetrieval_20260910.txt",
+    "score": 0.609
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-256__Session4__CMPE256_LargeScaleAnalytics_Session_InformationRetrieval_20260910.txt",
+    "score": 0.607
+   }
+  ]
+ },
+ {
+  "question": "Q09",
+  "question_text": "What is the Apriori principle used for?",
+  "expected_answer": "It is an effective way to eliminate some candidate itemsets without counting their support values, reducing the number of candidate itemsets.",
+  "answer": "The Apriori principle is used for generating all frequent itemsets and then generating all confident association rules from the frequent itemsets. It relies on the apriori or downward closure property to efficiently generate all frequent itemsets.",
+  "faithful_judge": false,
+  "judge_raw_verdict": "NO",
+  "lexical_support": 0.933,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-256__Session6__CMPE256_DataMining_Session8_ARM_20261001.txt",
+    "score": 0.655
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-256__Session6__CMPE256_DataMining_Session8_ARM_20261001.txt",
+    "score": 0.587
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-256__Session6__CMPE256_DataMining_Session8_ARM_20261001.txt",
+    "score": 0.586
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-256__Session6__CMPE256_DataMining_Session8_ARM_20261001.txt",
+    "score": 0.576
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-256__Session6__CMPE256_DataMining_Session8_ARM_20261001.txt",
+    "score": 0.563
+   }
+  ]
+ },
+ {
+  "question": "Q10",
+  "question_text": "How does hierarchical clustering differ from non-hierarchical clustering?",
+  "expected_answer": "In hierarchical clustering, successive clusters are discovered using previously established clusters, while in non-hierarchical clustering all clusters are established at once.",
+  "answer": "Hierarchical clustering differs from non-hierarchical clustering in that it builds a hierarchy of clusters by successively merging or splitting them, whereas non-hierarchical clustering algorithms, such as K-means and fuzzy C-means, do not build a hierarchy of clusters. [1], [2]\n\n[1] (source: CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt)\n[2] (source: CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt)",
+  "faithful_judge": false,
+  "judge_raw_verdict": "NO",
+  "lexical_support": 0.64,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt",
+    "score": 0.779
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt",
+    "score": 0.75
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt",
+    "score": 0.748
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt",
+    "score": 0.722
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt",
+    "score": 0.721
+   }
+  ]
+ },
+ {
+  "question": "Q11",
+  "question_text": "What is the Model Context Protocol (MCP)?",
+  "expected_answer": "An open standard that lets AI applications connect to tools and data; MCP lets the server expose real capabilities such as database connections, API calls and task execution so models can work with live data.",
+  "answer": "MCP is an open protocol that enables seamless integration between LLM applications and tools & data sources, standardizing how AI applications interact with the backend, specific tools, external systems, and resources. [1]",
+  "faithful_judge": false,
+  "judge_raw_verdict": "NO",
+  "lexical_support": 1.0,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-256__Session9__SJSU_MCP_20261022.txt",
+    "score": 0.889
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-256__Session9__SJSU_MCP_20261022.txt",
+    "score": 0.758
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-256__Session9__SJSU_MCP_20261022.txt",
+    "score": 0.737
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-256__Session9__SJSU_MCP_20261022.txt",
+    "score": 0.69
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-256__Session9__SJSU_MCP_20261022.txt",
+    "score": 0.676
+   }
+  ]
+ },
+ {
+  "question": "Q12",
+  "question_text": "Which clustering methods in sklearn.cluster can be used to find a suitable number of clusters?",
+  "expected_answer": "DBSCAN, mean-shift, and affinity propagation.",
+  "answer": "According to the provided course materials, the clustering methods in sklearn.cluster that can be used to find a suitable number of clusters are DBSCAN, mean-shift, and affinity propagation. [2]",
+  "faithful_judge": false,
+  "judge_raw_verdict": "NO",
+  "lexical_support": 0.765,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt",
+    "score": 0.804
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt",
+    "score": 0.804
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt",
+    "score": 0.788
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt",
+    "score": 0.783
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt",
+    "score": 0.78
+   }
+  ]
+ },
+ {
+  "question": "Q13",
+  "question_text": "What does the ranking module do in an information retrieval system?",
+  "expected_answer": "It scores all the retrieved documents according to a relevance metric.",
+  "answer": "The ranking module scores all the retrieved documents according to a relevance metric. [2]",
+  "faithful_judge": false,
+  "judge_raw_verdict": "NO",
+  "lexical_support": 1.0,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-256__Session4__CMPE256_LargeScaleAnalytics_Session_InformationRetrieval_20260910.txt",
+    "score": 0.697
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-256__Session4__CMPE256_LargeScaleAnalytics_Session_InformationRetrieval_20260910.txt",
+    "score": 0.657
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-256__Session4__CMPE256_LargeScaleAnalytics_Session_InformationRetrieval_20260910.txt",
+    "score": 0.641
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-256__Session4__CMPE256_LargeScaleAnalytics_Session_InformationRetrieval_20260910.txt",
+    "score": 0.64
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-256__Session2__CMPE256_RecommenderSystems_Session_RecommendationSystems_20260827.txt",
+    "score": 0.63
+   }
+  ]
+ },
+ {
+  "question": "Q14",
+  "question_text": "What does the searching module do in an information retrieval system?",
+  "expected_answer": "It retrieves documents that contain given query words, using the inverted index.",
+  "answer": "The searching module retrieves documents that contain given query words, using the inverted index. [2]",
+  "faithful_judge": true,
+  "judge_raw_verdict": "YES",
+  "lexical_support": 1.0,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-256__Session4__CMPE256_LargeScaleAnalytics_Session_InformationRetrieval_20260910.txt",
+    "score": 0.682
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-256__Session4__CMPE256_LargeScaleAnalytics_Session_InformationRetrieval_20260910.txt",
+    "score": 0.66
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-256__Session4__CMPE256_LargeScaleAnalytics_Session_InformationRetrieval_20260910.txt",
+    "score": 0.659
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-256__Session4__CMPE256_LargeScaleAnalytics_Session_InformationRetrieval_20260910.txt",
+    "score": 0.628
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-256__Session1__CMPE256_Recommender Systems_Session_1_20260820.txt",
+    "score": 0.606
+   }
+  ]
+ },
+ {
+  "question": "Q15",
+  "question_text": "What was the CMPE-256 data science hackathon about?",
+  "expected_answer": "Building an Agentic AI Management Consulting company/prototype, held October 17, 2026.",
+  "answer": "The CMPE-256 data science hackathon was about building an Agentic AI Management Consulting Platform, classified as Microsoft Confidential, using a Multi Agent Architecture. The platform was focused on addressing major food insecurity reasons in 2023, as reported in the State of Food Security and Nutrition in the World 2023 report. [1]",
+  "faithful_judge": false,
+  "judge_raw_verdict": "NO",
+  "lexical_support": 0.862,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-256__Hackathon__SJSU_CMPE256_Hackathon_20261017_v7_Release.txt",
+    "score": 0.783
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-256__Hackathon__SJSU_CMPE256_Hackathon_20261017_v7_Release.txt",
+    "score": 0.676
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt",
+    "score": 0.672
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-256__Session2__CMPE256_RecommenderSystems_Session_RecommendationSystems_20260827.txt",
+    "score": 0.669
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-256__Hackathon__SJSU_CMPE256_Hackathon_20261017_v7_Release.txt",
+    "score": 0.668
+   }
+  ]
+ },
+ {
+  "question": "Q16",
+  "question_text": "What does Apache Kafka 4.x run without?",
+  "expected_answer": "Kafka 4.x runs without ZooKeeper.",
+  "answer": "Apache Kafka 4.x runs without ZooKeeper. [1]",
+  "faithful_judge": false,
+  "judge_raw_verdict": "NO",
+  "lexical_support": 1.0,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-272__Lectures__Lecture-07_CMPE-272-Bond_FA26.txt",
+    "score": 0.61
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-272__Lectures__Lecture-03_CMPE-272-Bond_FA26.txt",
+    "score": 0.605
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-272__Lectures__Lecture-10_CMPE-272-Bond_FA26.txt",
+    "score": 0.567
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-272__Lectures__Lecture-10_CMPE-272-Bond_FA26.txt",
+    "score": 0.542
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-272__Lectures__Lecture-03_CMPE-272-Bond_FA26.txt",
+    "score": 0.524
+   }
+  ]
+ },
+ {
+  "question": "Q17",
+  "question_text": "How are existing enterprise APIs being exposed for AI agents, according to the CMPE-272 lecture?",
+  "expected_answer": "Existing enterprise APIs are exposed as Model Context Protocol tools for AI agents, with the gateway handling auth and governance.",
+  "answer": "Existing enterprise APIs are being exposed as Model Context Protocol (MCP) tools for AI agents, with the gateway handling authentication and governance. [1]",
+  "faithful_judge": true,
+  "judge_raw_verdict": "YES",
+  "lexical_support": 0.933,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-272__Lectures__Lecture-03_CMPE-272-Bond_FA26.txt",
+    "score": 0.761
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-272__Lectures__Lecture-02a_CMPE-272-Bond_FA26.txt",
+    "score": 0.745
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-272__Lectures__Lecture-06_CMPE-272-Bond_FA26.txt",
+    "score": 0.741
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-272__Lectures__Lecture-05_CMPE-272-Bond_FA26.txt",
+    "score": 0.737
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-256__Session8__Azure AI Agents - Debugged - L300.txt",
+    "score": 0.733
+   }
+  ]
+ },
+ {
+  "question": "Q18",
+  "question_text": "What arc does the CMPE-272 lecture on APIs cover, from old to new?",
+  "expected_answer": "From CORBA to OpenAPI contracts.",
+  "answer": "The arc covered by the CMPE-272 lecture on APIs is from Legacy Client/Server (RPC, CORBA, SOAP, REST, Web Services, etc.) to Modern Application Frameworks, with a focus on synchronous and asynchronous APIs, and eventually to a single platform for both synchronous and asynchronous APIs. [1] [2]",
+  "faithful_judge": false,
+  "judge_raw_verdict": "NO",
+  "lexical_support": 0.846,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-272__Lectures__Lecture-03_CMPE-272-Bond_FA26.txt",
+    "score": 0.751
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-272__Lectures__Lecture-05_CMPE-272-Bond_FA26.txt",
+    "score": 0.731
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-272__Lectures__Lecture-04_CMPE-272-Bond_FA26.txt",
+    "score": 0.709
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-272__Lectures__Lecture-01_CMPE-272_Bond_FA26.txt",
+    "score": 0.697
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt",
+    "score": 0.694
+   }
+  ]
+ },
+ {
+  "question": "Q19",
+  "question_text": "Which protocol did Camunda 8.9 ship with?",
+  "expected_answer": "Camunda 8.9 shipped with the Agent2Agent protocol.",
+  "answer": "Camunda 8.9 shipped with the Agent2Agent protocol for AI agents and relational databases (PostgreSQL, MySQL and others) as secondary storage, beside Elasticsearch. [1]",
+  "faithful_judge": false,
+  "judge_raw_verdict": "NO",
+  "lexical_support": 1.0,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-272__Lectures__Lecture-07_CMPE-272-Bond_FA26.txt",
+    "score": 0.651
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-272__Lectures__Lecture-07_CMPE-272-Bond_FA26.txt",
+    "score": 0.626
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-272__Lectures__Lecture-07_CMPE-272-Bond_FA26.txt",
+    "score": 0.585
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-272__Lectures__Lecture-03_CMPE-272-Bond_FA26.txt",
+    "score": 0.579
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-272__BRKCOL-1101.txt",
+    "score": 0.575
+   }
+  ]
+ },
+ {
+  "question": "Q20",
+  "question_text": "What message size does Amazon SNS now accept?",
+  "expected_answer": "Amazon SNS now accepts messages up to 1 MiB, four times the old 256 KiB limit.",
+  "answer": "Amazon SNS now accepts messages up to 1 MiB, four times the old 256 KiB limit. [1]",
+  "faithful_judge": false,
+  "judge_raw_verdict": "NO",
+  "lexical_support": 1.0,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-272__Lectures__Lecture-07_CMPE-272-Bond_FA26.txt",
+    "score": 0.63
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-272__Lectures__Lecture-07_CMPE-272-Bond_FA26.txt",
+    "score": 0.614
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-272__SNMP Deep Dive.txt",
+    "score": 0.572
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-272__TECCOL-2982.txt",
+    "score": 0.564
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-272__Lectures__Lecture-03_CMPE-272-Bond_FA26.txt",
+    "score": 0.563
+   }
+  ]
+ },
+ {
+  "question": "Q21",
+  "question_text": "Which agent frameworks are named in the Azure AI Agents material alongside LangGraph?",
+  "expected_answer": "CrewAI, Semantic Kernel and LangChain are named alongside LangGraph (and Foundry SDK).",
+  "answer": "The agent frameworks named in the Azure AI Agents material alongside LangGraph are Microsoft Agent Framework and AutoGen. [4]",
+  "faithful_judge": false,
+  "judge_raw_verdict": "NO",
+  "lexical_support": 0.727,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-256__Session8__Azure AI Agents - Debugged - L300.txt",
+    "score": 0.718
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-256__Session5__SJSU Workshop - LLMOps on Azure - Full.txt",
+    "score": 0.712
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-256__Session8__Foundry Agent Service L300 Pitch Deck.txt",
+    "score": 0.71
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-256__Session8__Foundry Agent Service L300 Pitch Deck.txt",
+    "score": 0.708
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-256__Session5__SJSU Workshop - LLMOps on Azure - Full.txt",
+    "score": 0.705
+   }
+  ]
+ },
+ {
+  "question": "Q22",
+  "question_text": "What is the intuitive cluster-validation method mentioned in the clustering session called?",
+  "expected_answer": "Silhouette analysis.",
+  "answer": "The intuitive cluster-validation method mentioned in the clustering session is called \"Measuring Cluster Validity Via Correlation\". [1], [2], [4], [5]",
+  "faithful_judge": false,
+  "judge_raw_verdict": "NO",
+  "lexical_support": 0.667,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt",
+    "score": 0.758
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt",
+    "score": 0.752
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt",
+    "score": 0.724
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt",
+    "score": 0.714
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt",
+    "score": 0.712
+   }
+  ]
+ },
+ {
+  "question": "Q23",
+  "question_text": "What is an itemset with greater support called in association rule mining?",
+  "expected_answer": "A frequent or large itemset.",
+  "answer": "In association rule mining, an itemset with greater support is called a frequent itemset. [2]",
+  "faithful_judge": false,
+  "judge_raw_verdict": "NO",
+  "lexical_support": 1.0,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-256__Session6__CMPE256_DataMining_Session8_ARM_20261001.txt",
+    "score": 0.804
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-256__Session6__CMPE256_DataMining_Session8_ARM_20261001.txt",
+    "score": 0.802
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-256__Session6__CMPE256_DataMining_Session8_ARM_20261001.txt",
+    "score": 0.799
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-256__Session6__CMPE256_DataMining_Session8_ARM_20261001.txt",
+    "score": 0.791
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-256__Session6__CMPE256_DataMining_Session8_ARM_20261001.txt",
+    "score": 0.771
+   }
+  ]
+ },
+ {
+  "question": "Q24",
+  "question_text": "In the vector space model described in the information retrieval session, what does wij represent?",
+  "expected_answer": "The weight of term ti in document dj.",
+  "answer": "wij represents the weight associated with each term ti of a document, where ti is a term, and quantifies the level of importance of ti in document dj. The weight wij is usually greater than 0 and is 0 if the term ti does not appear in document dj. [1]",
+  "faithful_judge": true,
+  "judge_raw_verdict": "YES",
+  "lexical_support": 0.846,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-256__Session4__CMPE256_LargeScaleAnalytics_Session_InformationRetrieval_20260910.txt",
+    "score": 0.695
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-256__Session2__CMPE256_RecommenderSystems_Session_RecommendationSystems_20260827.txt",
+    "score": 0.684
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-256__Session4__CMPE256_LargeScaleAnalytics_Session_InformationRetrieval_20260910.txt",
+    "score": 0.659
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-256__Session2__CMPE256_RecommenderSystems_Session_RecommendationSystems_20260827.txt",
+    "score": 0.644
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-256__Session2__CMPE256_RecommenderSystems_Session_RecommendationSystems_20260827.txt",
+    "score": 0.635
+   }
+  ]
+ },
+ {
+  "question": "Q25",
+  "question_text": "Why is CRISP-DM described as a general model?",
+  "expected_answer": "Because it can be applied to a wide variety of industries and business problems.",
+  "answer": "The Cross-Industry Standard Process for Data Mining (CRISP-DM) is described as a general model that can be applied to a wide variety of industries and business problems. [1], [2]\n\n[1] (source: CMPE-256__Session1__CMPE256_Recommender Systems_Session_1_20260820.txt)\n[2] (source: CMPE-256__Alternate Files__Session1__CMPE256_Recommender Systems_Session_1_20260820_pdf.txt)",
+  "faithful_judge": true,
+  "judge_raw_verdict": "YES",
+  "lexical_support": 0.724,
+  "cited_sources": [
+   {
+    "rank": 1,
+    "source": "CMPE-256__Session1__CMPE256_Recommender Systems_Session_1_20260820.txt",
+    "score": 0.754
+   },
+   {
+    "rank": 2,
+    "source": "CMPE-256__Alternate Files__Session1__CMPE256_Recommender Systems_Session_1_20260820_pdf.txt",
+    "score": 0.753
+   },
+   {
+    "rank": 3,
+    "source": "CMPE-256__Session1__CMPE256_Recommender Systems_Session_1_20260820.txt",
+    "score": 0.633
+   },
+   {
+    "rank": 4,
+    "source": "CMPE-256__Alternate Files__Session1__CMPE256_Recommender Systems_Session_1_20260820_pdf.txt",
+    "score": 0.63
+   },
+   {
+    "rank": 5,
+    "source": "CMPE-256__Alternate Files__Session1__CMPE256_Recommender Systems_Session_1_20260820_pdf.txt",
+    "score": 0.583
+   }
+  ]
+ }
+]

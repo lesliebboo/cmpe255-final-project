@@ -1,0 +1,17 @@
+# SpongeBob RAG — CMPE-255 final project
+# Python 3.12. Install into a virtual environment:
+#   python -m venv .venv && .venv/bin/pip install -r requirements.txt
+#
+# Note: the `ollama` PyPI package is intentionally NOT listed. In this VM
+# the process environment carries HTTP(S)_PROXY variables that make that
+# package fail at import time (httpx InvalidURL). The code instead talks
+# to the local Ollama server with the standard library (urllib) in
+# src/ollama_client.py, so no Ollama client package is needed.
+streamlit==1.68.0
+scikit-learn==1.10.0
+matplotlib==3.11.2
+numpy==2.5.5
+pandas==3.1.2
+faiss-cpu==1.16.1
+pypdf==7.3.1
+python-pptx==1.0.2
