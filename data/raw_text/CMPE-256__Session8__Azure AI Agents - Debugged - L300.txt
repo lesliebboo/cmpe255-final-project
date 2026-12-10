@@ -1,0 +1,2329 @@
+Deep Dive into Agents in
+Azure AI Foundry
+Chandrasekar Vuppalapati
+Principal Cloud Solution Architect
+chvuppal@microsoft.com
+Chandrasekar.Vuppalapati@microsoft.com
+Contents
+01                              05                            09
+Identifying the Problem         The Agent Factory             Agents Use Cases
+
+
+02                              06                            10
+Introducing Agentic AI          Azure Foundry Agent Service   Demos and Videos
+
+
+
+03                              07                            11
+Customer Stories                Golden Path Architectures     Get Started Today
+
+
+
+04                              08                            12
+Building Agentic Applications   Common Agentic Patterns       Close
+Your business
+processes today
+And how AI agents can help…
+Before AI Agents
+
+                                                                                               A customer is having an issue with
+Today, many customers use                                                                      their washing machine W100 making
+                                                                                               too much noise; can you help me
+generative AI for knowledge                                                                    diagnose the issue?
+
+retrieval (aka RAG)…
+                                                                               Search: W100 manual
+
+
+
+                                                                      It looks like there might be three different issues
+                                                                      that could lead to too much noise:
+           Emails, calls, or                      Searches internal   Unbalanced Load
+             messages                             knowledge base      If the clothes inside are unevenly distributed,
+                                                                      especially during the spin cycle, the drum can
+                                                                      wobble and cause loud banging or thumping
+                                                                      sounds.
+Customer                       Customer Support
+                                                                      Worn Drum Bearings
+                                                                      Over time, the bearings that help the drum spin
+                                                                      smoothly can wear out, leading to grinding or
+                                                                      rumbling noises, particularly during spinning.
+
+                                                                      Loose or Damaged Parts
+                                                                      Items like shock absorbers, suspension springs, or
+                                                                      drive belts can become loose or damaged,
+                                                                      resulting in clunking, squealing, or rattling sounds.
+
+
+                                                                      You should create a ticket for a
+                                                                      technician to take a look
+Before AI Agents
+
+But most downstream processes are still brittle and
+require meaningful human involvement
+
+           Emails, calls, or
+             messages                             Creates ticket
+
+                                                                                                      API
+
+Customer                       Customer Support
+
+
+
+
+                                                                                                             Database
+                                                                   Ticket form                        RPA
+              Searches internal
+              knowledge base
+
+
+
+
+                                                                                 Sends notification
+                                                                                                            Automation
+Before AI Agents
+
+But most downstream processes are still brittle and
+require meaningful human involvement
+  Employees waste time                           RPA breaks whenever UI is                    Automation cannot self-
+  structuring data                               updated or changed                           heal or handle novel cases
+
+
+
+
+  Nearly all automation today starts with form   Teams must constantly monitor existing RPA   Complex logic is needed to handle unexpected
+  over data which is slow and error prone.       scripts to ensure they do not break.         edge cases within automation systems.
+
+
+
+                                                                                                                        Microsoft confidential   6
+After AI Agents
+
+With AI Agents, you can make your automation more
+resilient while removing the drudgery from work
+LLMs spend little time                        LLMs update RPAs if the                     Tool calling LLMs can self-
+structuring data                              UI updates or changes                       heal or handle novel cases
+
+                 Convert the customer                        Click on the submit button                               Assign technician
+                 conversation into a JSON                    for the scheduling form
+                 that looks like this…
+
+
+                                 Transcript        Looks like the ID of the order                        Update work order
+                                                   form is submit-order, I’ll go
+                                                   ahead and click it now.
+                                                                                                Alex declined because they're on leave
+     Here you go!
+                                                                                               Let me try again with an
+      {                                                                                        available technician.
+                                                            Submit form
+          "name" : "John Clar
+          "issue": ”Washing m
+      }
+                                                   The form has been successfully                       Update work order
+     Would you like me to submit                   submitted, is there anything else
+     the JSON to the API?                          you need?
+                                                                                                 Successfully assigned Lindsay
+
+
+
+
+                                                                                                                 Microsoft confidential   7
+After AI Agents
+
+And when combined with system events, you can fully
+automate business processes with AI Agents
+LLMs spend little time             LLMs update RPAs if the                  Tool calling LLMs can self-
+structuring data                   UI updates or changes                    heal or handle novel cases
+
+     Convert the customer               Click on the submit button               Assign technician
+     conversation into a JSON           for the scheduling form
+     that looks like this…
+
+
+             Transcript                 Looks like the ID of the order                     Update work order
+                                        form is submit-order, I’ll go
+                                        ahead and click it now.
+                                                                                  Alex declined because they're on leave
+     Here you go!
+                                                                                 Let me try again with an
+      {                                                                          available technician.
+                                                 Submit form
+          "name" : "John Clar
+          "issue": ”Washing m
+      }
+                                        The form has been successfully                    Update work order
+     Would you like me to submit        submitted, is there anything else
+     the JSON to the API?               you need?
+                                                                                   Successfully assigned Lindsay
+
+
+
+
+                                                                                                   Microsoft confidential   8
+So far, building agents from scratch has been difficult to do
+                                             Creating a cohesive system through complex integration of various
+                      Tool Integration       tools and APIs that have different interfaces, data formats, and
+                                             requirements.
+                                             Achieving interoperability between different tools and platforms to
+                      Interoperability       ensure that data can be shared and understood across different
+                                             systems.
+
+                                             Handling increased data volumes, more complex computations, and
+                      Scalability            higher user loads without degrading performance.
+
+
+                                             Ensuring tools can handle real-time requirements without significant
+                      Real-time Processing   latency.
+
+                                             Making labor–intensive updates to integrated tools for compatibility
+                      Maintenance            with new versions and prevention of obsolescence and security
+                                             vulnerabilities.
+
+                                             Modifying or customizing existing tools or developing new ones to
+                      Flexibility            meet unique requirements.
+
+                                             Ensuring errors are handled gracefully and continue functioning despite
+                      Error Handling         tool failures or unexpected inputs is critical for reliability.
+
+                                             Implementing robust encryption, access controls, and compliance with
+                      Security               privacy regulations to protect sensitive data.
+Organizations need platforms that enable rapid
+development of performant, secure AI Agents
+
+     Current Frameworks                                  What’s Needed
+                                                  Connected complex workflow automation
+    Lack of integrated tools, insecure data
+                                                    grounded by seamless connection to
+    grounding, challenging orchestration
+                                                              enterprise data
+
+
+ Ineffective deployment of AI across websites,     Tools and APIs that seamlessly integrate
+  applications, and production environments             across enterprise applications
+
+
+                                                 Flexible models that enable processing and
+   Restrictive pre-defined models that are        integration of information from multiple
+          challenging to customize                        modalities or types of data
+
+
+                                                     Secure, responsible AI that protects
+     Security and data privacy risks                  sensitive information and behaves
+                                                                  compliantly
+A new frontier – Introducing…
+
+Agentic AI
+                             Agents are becoming more capable
+                             Model-based Agents   Monolithic Agents   Multi-agents (Magnetic-1)   Multi-agents + HIL   Human
+                        90
+
+                        80
+
+                        70
+
+                        60
+Task Completion Rates
+
+
+
+
+                        50
+
+                        40
+
+                        30
+
+                        20
+
+                        10
+
+                         0
+                                                                 WebArena Benchmark (by CMU)
+                                   What is an AI agent?
+
+                                                       Agent
+1                                                                             3
+              Input                                      LLM                            Output
+                                                         +
+                                                   Instructions
+    System
+    events
+               User
+             messages
+                         Agent
+                        messages
+                                                         +                          Agent
+                                                                                   messages
+                                                                                                Tool
+                                                                                               results
+                                                        Tools
+
+
+
+
+                                       2
+                                                   Tool calls              An AI agent is a micro-service that
+                                                                           takes 1 unstructured messages,
+                                                                           optionally 2 invokes other APIs
+                                                                           and 3 returns messages
+                                           Knowledge    Actions   Memory
+ Unlike previous tools, AI Agent can…
+
+reason,        act and            learn
+                                                     Agentic patterns
+                Reasoning                                            Acting                                          Learning
+                aka planning                                         aka tool calling                                aka memory
+
+                   Create a JSON describing                      Fill out and submit the workorder                                Assign technician
+                   the user issues
+
+
+                                        Transcript
+                                                                    Populate field: name
+                                                                                                                    Update work order
+
+     I’ll look at the logs to see what
+                                                                                                            Alex is already booked at this same time
+     happened
+                                                                                                            Saved memory: Alex is OOF next week
+                                                                    Populate field: issue
+
+                                                                                                          Let me try again with an
+                  Check logs
+                                                              Name field populated
+                                                                                                          available technician.
+                                                              Issue field populated
+          Machine is past due for maintenance
+                                                                                                                    Update work order
+    I’ve captured the underlying
+    issue in the details                                             Submit form
+                                                                                                            Successfully assigned technician
+      {
+          "name" : "John Clar
+          "issue": ”Washing m                              The form has been successfully
+
+Go beyond transcriptions and slot filling             Agents can take a simple request and chain     Only make a mistake once. With memory,
+ by allowing agents to deduce the why                   multiple tool calls to complete the ask         agents can recall prior experiences
+                                      An AI agent in action…
+
+          Agent                               User: My washer machine is making weird noises
+                                              Agent: Recall user washing machine
+                                              Tool: User has w100 with sn: 142352
+                                              Agent: I’ll see what could be causing your w100 issues
+LLM                          GPT-4o           Agent: Search manuals
+                                              Agent: It looks like there are three common reasons
+                                              Agent: I’ll check your machine if it has any notices
+Instructions                                  Agent: Check logs for 142352
+                                              Agent: It looks like your machine is due for maintenance and is still under warranty.
+ You’re responsible for helping               Want me to schedule an appointment?
+ customers with their appliances              User: Sure! Let’s target early next week
+                                              Agent: Look for available times
+                                              Agent: Would Monday at 1:00pm work?
+Tools                                         User: Let’s do it!
+                                              Agent: Create workorder
+      Appliance manuals                       Agent: Done! Is there anything else I could help you with?
+
+      Check appliance logs
+
+      Create workorder
+
+      Recall user details
+   At the core are threads
+
+User: My washer machine is making weird noises
+Agent: Recall user washing machine                                                      An agent platform not only
+Tool: User has w100 with sn: 142352
+Agent: I’ll see what could be causing your w100 issues                                  helps manage agents, but the
+Agent: Search manuals
+Agent: It looks like there are three common reasons
+                                                                                        underlying conversation state.
+Agent: I’ll check your machine if it has any notices                                    With threads, you can…
+Agent: Check logs for 142352
+Agent: It looks like your machine is due for maintenance and is still under warranty.
+Want me to schedule an appointment?
+User: Sure! Let’s target early next week
+Agent: Look for available times                                                         ▪    Secure conversation data
+Agent: Would Monday at 1:00pm work?
+User: Let’s do it!                                                                      ▪    Observe agent behavior
+Agent: Create workorder
+Agent: Done! Is there anything else I could help you with?
+                                                                                        ▪    Fine-tune agent models
+              Agents range from simple to complex
+
+         Tasks can vary in level of complexity and capabilities depending on your need
+
+
+Simple                                                                                  Advanced
+
+
+
+             Chatbots                       Copilots                 Automated agents
+   Answer questions for users           Performs actions            Automatically complete
+    with retrieval augmented         on-behalf-of a user with      tasks as background jobs
+           generation                  human supervision              on-behalf-of users
+
+           Knowledge tools                 + Action tools                  + Triggers
+The opportunity    By 2028, at least 15% of day-
+                   to-day work decisions will
+for automated AI
+                   be made autonomously
+is growing…        through agentic AI.
+Customer success stories
+
+Where agents
+are used today
+10,000+ customers are using Foundry Agent Service
+                                         Customer:                                 Size:
+                                         Fujitsu                                   Corporate (10,000+ employees)
+                                         Industry:                                 Country:
+                                         Professional Service                      Japan
+
+
+                                         Business goal
+                                         Fujitsu aimed to revolutionize its internal sales operations by
+                                         developing a sales assistant capable of automating repetitive
+“What I liked about Azure AI Agent
+                                         daily tasks, enabling its sellers to focus on high-value activities.
+ Service is its seamless integration
+ with Azure AI Search, which
+ significantly streamlined the process
+                                         Technology solution
+ of building a knowledge-grounded
+                                         Leveraging Azure AI Agent Service, Fujitsu developed an AI agent
+ agent”                                  named Role AI, designed to incorporate the expertise of top sales
+                      Hirotaka Ito,      professionals. Role AI helps sellers prioritize customer leads, focus
+                    Lead Developer,      their efforts effectively, and craft personalized proposals tailored
+                     Fujitsu Limited     to each lead’s specific needs.
+
+
+                                         Impact                                     Key features
+                                         The Role AI Agent drove a 67%
+                                                                                    Azure AI Search
+                                         increase in productivity for sales
+                                                                                    Grounding with Bing Search
+                                         proposal creation.
+Agent Use Case #1
+Sales and marketing support agent
+
+                                                                                                                        Customer story
+
+
+    User                                                                                     Fujitsu developed an AI agent, designed to incorporate the expertise of top sales
+                                                                                             professionals. It helps sellers prioritize customer leads, focus their efforts
+                                                                                             effectively, and craft personalized proposals tailored to each lead’s specific
+                                                                                             needs. Their AI Agent drove a 67% increase in productivity for sales proposal
+ Planner Agent                                                                               creation.
+
+                                            Orchestration
+
+
+
+
+                                         Market research         Slide creation agent
+            Data analysis agent
+                                             agent
+
+
+
+
+           Analyzes customer and        Gathers competitive       Automatically generates
+           sales performance data     intelligence and market     polished sales proposal
+            to identify trends and   signals to tailor proposals   slides using data and
+              actionable insights          to buyer needs        context provided by other
+                                                                           agents
+                                               Customer:                                Size:
+                                               NTT Data                                 Corporate (10,000+ employees)
+                                               Industry:                                Country:
+                                               Professional Service                     Global
+
+
+                                               Business goal
+                                               NTT DATA aimed to unify data and AI capabilities to drive faster,
+“We see data agents in Microsoft Fabric and    more intuitive business outcomes. Their focus was on
+                                               simplifying AI adoption, bridging data silos, and delivering
+ Azure AI Agent Service as the future beyond   measurable results across HR, finance, sales, and operations.
+ dashboards—enabling us to talk to our data,
+ uncover actionable insights, and accelerate
+                                               Technology solution
+ AI adoption faster, better, and easier.”
+                                               By leveraging Data Agents in Microsoft Fabric for conversational
+                                               data insights, and integrating Azure AI Agent Service, NTT DATA
+                        Maureen Tan,           built autonomous AI solutions. This included an AI Sales Coach
+                       Head of AI CoE,         that speeds proposal creation, surfaces client insights, and scales
+                            NTT Data           AI usage across the organization.
+
+
+                                               Impact                                   Key features
+                                               Accelerated AI deployment by
+                                                                                        Microsoft Fabric data agent
+                                               transforming static dashboards into
+                                                                                        Semantic Kernel
+                                               real-time insights that drive smarter,
+                                                                                        AutoGen
+                                               data-driven decisions.
+Agent Use Case #2
+Internal IT ticket management
+
+                                                                                                      Customer story
+
+
+                         User                                              NTT Data uses a multi-agent system to automate internal IT ticketing. Agents
+                                                                           handle self-service, ticket creation, classification, routing, and resolution—
+                                 Reports technical issues
+                                                                           integrating with ITSM and escalating to support teams when needed. This
+                                                                           streamlines issue resolution and reduces manual workload.
+                    Support Agent
+
+                                  Forwards the request to Ticket
+                                         Creation Agent
+
+                 Ticket Creation Agent
+
+
+                                        Creates a ticket
+
+                 Classification Agent
+
+                                 Analyzes and classified
+                                  tickets by issue type
+
+ Tools              Routing Agent
+
+
+                                                            Support Team
+Agent Use Case #3
+Customer support and engagement
+
+                                                                                                                          Customer story
+
+
+  Customer
+                                                                                                 Commerzbank developed a banking avatar that allows customers to get
+                                                                                                 the questions answered in natural spoken language. The avatar can
+                                                                                                 provide information about the customer’s banking products and enables
+ Planner Agent
+                                                                                                 the digital execution unblocking a current credit card or changing limits.
+                                               Orchestration
+
+
+
+
+                  Scanning Agent               Transfer Tool                Risk Agent
+
+
+
+
+             Scans images for identity      Performs account        Analyzes historical online
+              and billing confirmation   transfers with function      conversation for risk
+                                                 calling           assessment and mitigation
+Agent Use Case #4
+Multi-agent renewal automation
+
+                                                                                                              Customer story
+                                    Strategy Agent
+     Insight Agent
+                                                                                    Gainsight developed a multi-agent solution that involves several agents working
+                                                                    User            together to manage customer license renewals. The orchestration agent initiates
+                                                                                    the process, followed by the insight agent assessing the client’s renewal
+                                                                                    likelihood by connecting to Dynamics 365, and the strategy agent creating a
+                                                                                    renewal plan. Finally, the supervisor and communication agent ensure
+                                                                                    compliance and send the renewal email.
+                                                             Supervisor Agent
+
+
+
+
+  Communication
+     Agent
+
+
+
+                                     Compliance Agent
+
+
+
+
+Agents coordinate to assess renewal risk, generate strategies, ensure compliance,
+and automate customer communications—streamlining the entire license renewal
+process.
+Agent Use Case #5
+AI-Driven Security Automation
+
+                                                                                                                 Customer story
+
+                                             Incident API Tool
+                                                                                       ContraForce built an AI-powered Agentic Security Delivery Platform (ASDP) using
+                                                                                       Azure AI Agent Service to help security service providers automate multi-tenant
+        Customer
+                                                                                       operations and scale incident response. Their first agent, an AI-driven MDR
+                                                                                       agent, filters false positives, executes responses, and preserves institutional
+                                                                                       knowledge—80% of repetitive triage tasks automated, freeing analysts to
+                                                                                       focus on high-impact work.
+        MDR Agent                            Impact Mapping
+                                                  Tool
+
+
+
+
+                                                                                                                         Azure AI Agent Service
+
+
+
+
+                                              Response Tool
+
+
+
+
+The MDR agent coordinates multiple tools to automate incident detection, impact
+analysis, and response actions—filtering false positives, mapping impacted entities,
+and executing playbooks at scale.
+                                         Customer:                              Size:
+                                         Bristol Myers Squibb                   Corporate (10,000+ employees)
+                                         Industry:                              Country:
+                                         Healthcare                             United States
+
+
+                                         Business goal
+                                         BMS sought to enhance productivity for researchers and
+                                         analysts involved in medical research by automating repetitive
+“By leveraging Azure AI Agent            tasks, aiming to simplify spreadsheet analysis and improve
+                                         access to critical documents, enabling employees to focus on
+ Service, we’re able to shift our        high-value activities such as deriving insights and driving
+ engineering time away from custom       innovation.
+ development and support the
+ differentiators that matter to us”
+                                         Technology solution
+                                         BMS leveraged Azure AI Agent Service to build two AI-powered
+                         Ethan Sena,     tools. The first, using a code-interpreter agent, automates the
+         Executive Director, AI, Cloud   analysis of spreadsheets and CSV files by processing data,
+        Engineering and Enablement,      generating visualizations, and conducting in-depth analysis. The
+                                         second tool is a chatbot designed to query documents and
+                Bristol Myers Squibb     content stored in SharePoint, providing researchers with seamless
+                                         access to information through conversational interactions.
+                                         Together, these solutions streamline workflows, reduce manual
+                                         effort, and empower medical researchers to achieve more in less
+                                         time.
+
+                                                                                   Key features
+                                                                                   Code Interpreter
+                                                                                   Grounding with SharePoint
+                                                                                   Grounding with Bing Search
+Making it real
+
+How to build AI
+Agents today
+Microsoft has different ways of building agents
+                   Platform Integrations, ease-of-use, and development speed
+
+
+
+
+               IaaS                                 PaaS                        SaaS
+     Infrastructure-as-a-service              Platform-as-a-service         Software-as-a-service
+
+
+
+      Bring your own
+
+      GPUs & Containers                        Azure AI Foundry                Copilot Studio
+      OSS LLMs and frameworks                      Agent Service               Agents
+
+
+
+
+                                   Control, visibility, and customization
+          In each case, you provide a model,
+                instructions, and tools
+GPUs & Containers         Azure AI Foundry              Copilot Studio
+OSS LLMs and frameworks    Agent Service                Agents
+
+
+
+
+                                             Copilot Studio manages the model for you
+               Each provides different level of
+                   flexibility and control
+ GPUs & Containers                    Azure AI Foundry                   Copilot Studio
+ OSS LLMs and frameworks                Agent Service                    Agents
+
+                                 Tool calling orchestration
+
+    Full control                 Choose your AI model               Fully-managed
+                                Conversation thread storage
+                                       BYO-storage
+  Custom storage                                                    Fully-managed
+                                          Cosmos DB
+
+                                          Pricing
+Per token + compute                     Per token                    Per message
+                                 Development environment
+
+ VS Code + GitHub          VS Code +GitHub + Foundry portal         Copilot Studio
+
+
+
+                           Control, visibility, and customization
+SaaS
+Copilot Studio
+Quickly build agents in a fully managed
+service on top of Microsoft 365.
+                                               Copilot Studio
+
+
+          Copilot Studio is the
+          solution to build agents
+          that extend Microsoft
+          365 Copilot or operate
+          standalone.
+
+
+
+
+Meet your users where   Access everything in     Automate your   Integrate with your   Connect to your data
+  they already are           one place             workflows        external apps        in Microsoft 365
+PaaS
+Agent Service
+Build agents on a managed service on top of
+your own Azure resources.
+                                                    Azure AI Foundry
+                                                                                                                                   Cloud
+Copilot
+Studio                                                    Foundry Models
+                                                                                                                                           Azure
+Visual
+Studio                                                Foundry Agent Service
+                                                                                                                                           Azure Arc
+
+GitHub              Azure AI                         Azure AI                    Azure                     Azure AI
+                    Search                           Services               Machine Learning             Content Safety                    Foundry Local
+
+Foundry
+                                                          Foundry Observability
+SDK
+                                                                                                                                   Edge
+
+                                                    Security • Identity • Management
+
+
+
+          Control        Azure Kubernetes Service       Azure App Service    Azure Container Apps   Azure Functions   Serverless
+                        Generally Available
+
+
+
+
+Azure AI Foundry Agent Service
+Securely customize, orchestrate, and deploy AI agents with ease
+
+     Multi-Agent              Open and         Trust & Enterprise
+     Orchestration       Interoperable Tools       Readiness
+
+
+
+                            AI.Azure.com
+Foundry                       Azure AI Foundry
+                                                                                          Development frameworks and toolkits
+
+Agent Service                                                                      Foundry SDK              LangGraph           CrewAI
+                                                                                   Semantic Kernel          LangChain           And more…
+                                      Foundry Observability
+                                                                                   AutoGen                  LlamaIndex
+
+                                   Tracing         Evaluation
+                                   Logging         Experimentation
+                                                                                                     Foundry Agent Service
+                                   Monitoring
+
+                                                                                         Managed orchestration Network isolation
+                                                                                         Managed threads        OBO-auth integration
+Combine the best
+models, services, and
+tools in Azure AI Foundry     Foundry Models                                Knowledge & Tools                          Agent integrations
+
+into reusable, testable       Hosted & sold by                  OpenAPI tools          SharePoint                         Assistants API
+agentic components.           Microsoft & others                MCP tools              Microsoft Fabric                   Activity protocol
+                              Fine-tuned models                 Bing                   Logic Apps                         A2A
+                              BYO-models                        Azure AI Search        Azure Functions                    Agent protocol
+
+
+
+
+                            Azure AI Content Safety             Content filters   Cost management         Governance        Enterprise Security
+                The Agent Factory
+
+                       Models
+                           1
+
+
+
+Observability    6                   2   Customization
+
+
+
+
+                       Azure AI
+                       Foundry           Knowledge & Tools
+         Trust   5                   3
+
+
+
+
+                           4
+
+                     Orchestration
+             Model choice
+             Don’t lock yourself into a
+              single model provider
+
+
+
+               Azure OpenAI Service
+
+1   Models     o3-mini, o3, o4-mini, GPT-
+               4.1, 4o, etc
+
+               Models-as-a-Service
+
+               Llama 3.1-405B-Instruct
+
+               Mistral Large
+
+               Cohere-Command-R-Plus
+                             Customization
+                             Use the data in your threads to
+                              fine-tune and distill models
+
+1   Models
+
+
+
+
+        2    Customization
+                                                 AI tools
+                                        Give your agents the skills to
+    Models                                  retrieve data and act
+1                                                 Knowledge
+
+
+
+             2   Customization
+                                                     Actions
+
+
+                                        Logic       Azure OpenAPI       MCP*
+                                        Apps      functions
+                        Knowledge and
+                  3     tools                   Connected agents
+                                                Agent service       A2A*
+
+                                                       Copilot Studio
+                                         Orchestration
+                                        We’ll automatically invoke tools
+1                                       and store results in your thread
+
+
+    2   Customization
+
+                                                     Agent
+
+            3     Knowledge and tools
+
+                                                  Tool calls
+
+
+                 4      Orchestration
+                                           Knowledge Actions   Memory
+                                               Trust
+                                     Reduce risk by controlling your
+1                                      data and by leveraging RAI
+    2
+            Knowledge and tools      ▪ BYO-thread storage
+        3
+                                     ▪ BYO-file storage
+
+                                     ▪ BYO-search index
+             4       Orchestration
+                                     ▪ BYO-virtual network
+
+                                     ▪ OBO authentication
+
+                        Trust        ▪ Content filtering
+                 5
+                                         Observability
+                                         Watch everything your agent
+1   2                                       does within a thread
+
+
+        3   Knowledge and tools
+
+
+
+               4    Orchestration
+
+
+
+                   5    Trust
+
+
+
+
+                    6    Observability
+                 Foundry Agent Service will work
+                   with the top agent protocols
+    Import external agents                 Expose your agent externally
+
+   Assistants API                                       Assistants API
+
+  Responses API*                                        Responses API✧
+
+Activity protocol*                                      Activity protocol✧
+                              Azure AI
+            A2A*              Foundry                   A2A
+
+ Agent protocol✧                                        Agent protocol✧
+
+            MCP*                                        MCP*
+
+                                           * Available with Semantic Kernel   ✧ Coming soon
+ And you can integrate agents into your
+existing apps with our Agent frameworks
+                                    Your app
+
+
+
+
+    Azure AI
+    Foundry
+  Agent Service       Foundry SDK   Semantic Kernel         AutoGen
+
+
+
+
+                                           * Available with Semantic Kernel   ✧ Coming soon
+Multi-Agent
+Orchestration
+         Typical Multi-Agent Architectures
+Hierarchical           Network         Maker-Checker
+
+                                             worker
+
+
+
+
+                                             reviewer
+
+
+
+Supervisor             Hand-Off           Custom
+Multi-agent capabilities in Foundry Agent Service
+
+     Connected Agents                                   Multi Agent Workflow
+        In Foundry Agent Service            Powered by Semantic Kernel, Deployed in Foundry Agent Service
+
+
+
+
+ Give one agent the abilities of another…       Declaratively orchestrate multiple agents together
+                                            Multi-agent
+
+
+
+
+Add agent as a tools
+in the workflow
+•   Allow developers to create modular,
+    task-specific sub-agents that can
+    seamlessly interact with a primary
+    agent. This modularity enables the
+    efficient composition of multi-agent
+    workflows without the need for
+    external orchestrators.
+•   Provide robust tools for defining and
+    managing interactions between main
+    agents and sub-agents.
+•   Fine-grained access controls are
+    implemented to restrict sub-agent
+    usage based on roles and permissions.
+    This ensures that sub-agents only
+    access data and services they are
+    authorized to use
+                                            Multi-agent
+
+
+
+
+Multi-agent
+workflows
+•   Empower developers to build multi-
+    step, cross-agent logic with explicit
+    transitions, state control, and
+    structured data sharing
+•   Offer server-managed persistence,
+    enabling agents to:
+     •   Resume after a crash or scale
+         event
+     •   Run for minutes, hours, or days
+     •   Track history, retries, and
+         progress
+•   Support rule-based or LLM-assisted
+    transitions, offering traceable,
+    testable, and governable flows
+Converging the two popular OSS frameworks
+
+                                Microsoft Agent Framework
+                                      (coming soon)
+
+            Semantic Kernel                                  AutoGen
+     Full SDK designed to build AI agents with   Powerful multi-agent research
+     ease, excellent for single agents and can   framework with prebuild conversation
+     be extended for multi-agents with           orchestration patterns for handling
+     integrations to AutoGen                     complex agent systems
+      Better-together: Semantic Kernel/AutoGen + Azure AI Foundry Agent Service
+
+
+                                                                Need flexibility, openness, and bleeding-edge features       Need fully managed, secure, scalable deployment
+
+
+
+1   Build agent apps with the converged runtime
+    Use a unified library that combines the agility of
+    AutoGen with the enterprise-grade runtime of Semantic   1                     Client                                        3                  Server
+    Kernel. It connects with models, tools, and agents
+    across multi-clouds
+
+2   Publish workflows to Azure AI Agent Service
+    Publish workflows to Foundry Agent Service for
+    managed orchestration. Anything built with the
+    converged runtime should be deployable within
+                                                                                  +                                      2
+
+
+    Foundry Agent Service                                         AutoGen              Semantic Kernel                              Azure AI Foundry Agent Service
+3   Integrate with Microsoft services
+    Connect agents to Bing, Fabric, SharePoint, and more
+    with built-in tools in Foundry Agent Service – plus             One unified runtime & API                                        “Multi-agent workflows” via
+    managed tracing, monitoring, and evaluation                          (coming soon)                                              Foundry SDK and VSC Extension
+     Open and
+Interoperable Tools
+                                            Open and Interoperable
+
+Easily get started
+with Agent Catalog
+• Accelerated Development and
+  Deployment: agent code samples
+  provide a ready-to-use foundation,
+  allowing developers to rapidly
+  prototype and deploy AI agents without
+  extensive setup. Each code sample
+  comes with integrated tools and APIs,
+  such as file search, code interpreters,
+  and grounding with Bing, which
+  streamline the development process
+  and reduce the need for additional
+  configuration.
+• Enhanced Customization and
+  Flexibility: The code samples are
+  designed to be easily customizable,
+  allowing developers to modify and
+  extend the agent's capabilities to meet
+  specific business needs.
+                                             Open and Interoperable
+
+A2A API head for
+open-source
+orchestrators
+• Enable seamless, multi-turn
+  communication between agents across
+  Foundry Agent Service and open-source
+  frameworks using the A2A protocol.
+• Leverage the power of Semantic Kernel
+  with the new A2A wrapper, allowing
+  developers to create A2A servers and
+  expose agents externally for broader
+  ecosystem integration.
+• Empower developers to integrate and
+  orchestrate agents from various
+  environments, including Azure AI
+  Foundry, through standardized, open
+  protocols, ensuring scalable, context-
+  driven interactions without vendor lock-
+  in.
+                                             Open and Interoperable
+
+A2A API head for
+open-source
+orchestrators
+• Enable seamless, multi-turn
+  communication between agents across
+  Foundry Agent Service and open-source
+  frameworks using the A2A protocol.
+• Leverage the power of Semantic Kernel
+  with the new A2A wrapper, allowing
+  developers to create A2A servers and
+  expose agents externally for broader
+  ecosystem integration.
+• Empower developers to integrate and
+  orchestrate agents from various
+  environments, including Azure AI
+  Foundry, through standardized, open
+  protocols, ensuring scalable, context-
+  driven interactions without vendor lock-
+  in.
+                                             Open and Interoperable
+Build standardized
+custom tools with
+OpenAPI 3.0
+specifications
+• Connect your AI agent to an external
+  API using an OpenAPI 3.0 specified tool,
+  allowing for scalable interoperability
+  with various applications
+• Build an organization-side tools library
+  specified with the OpenAPI 3.0 standard
+• Enable your custom tools to
+  authenticate access and connections
+  with managed identities (Microsoft
+  Entra ID) for added security, making it
+  ideal for integrating with existing
+  infrastructure or web services
+                                            Open and Interoperable
+
+
+1,400 built-in
+connectors through
+Azure Logic Apps
+• Create and run automated workflows
+  with Azure Logic Apps with little to no
+  code using the visual designer and
+  selecting from prebuilt operations.
+• Simply define the business logic for
+  your workflow to connect your agent to
+  external systems, tools, and APIs.
+• Microsoft connectors include Microsoft
+  products such as Azure App Service,
+  Dynamics365 Customer Voice,
+  Microsoft Teams, M365 Excel
+• Non-Microsoft connectors
+  include enterprise services such as
+  MongoDB, Dropbox, Jira, Gmail, Twilio,
+  SAP, Stripe, ServiceNow and many
+  more.
+                                            Open and Interoperable
+Implement stateless
+or stateful code-
+based actions with
+Azure Functions
+• Enable your agent to perform external
+  interactions with the world, such as
+  calling APIs or asynchronously sending
+  and waiting for events.
+• Azure Functions and Azure Durable
+  Actions enable you to execute
+  serverless code for synchronous,
+  asynchronous, long-running, and
+  event-driven actions such as
+  approving invoices with human-in-the-
+  loop, monitor an end-to-end product
+  supply chain over long periods of time,
+  and many more.
+                                            Open and Interoperable
+
+
+Perform advanced
+data analysis with
+Code Interpreter
+
+• Code Interpreter allows your agent to
+  write and run Python code in a
+  sandboxed execution environment,
+  handling diverse data formats and
+  generate files with data and visuals.
+• With Code Interpreter enabled, your
+  agent can run code iteratively to solve
+  more challenging code, math, and data
+  analysis problems.
+• Unlike the Assistants API, you can
+  integrate data in your storage to use
+  with this tool.
+                                             Open and Interoperable
+
+
+Extend Llama Stack
+agents with cloud-
+based tools
+
+• Supports the agent protocol for
+  developers that are using Llama Stack
+  SDKs
+• Natively offer a scalable, cloud-hosted,
+  enterprise grade tools
+• Wireline compatible with Llama Stack
+• Protocol adapter will be a standalone
+  distributable, discoverable from the
+  llama-stack OSS repo directly
+                                              Open and Interoperable
+
+Leverage serverless
+endpoint
+• Support a variety of models from Azure
+  AI Foundry model catalog to power
+  your agent’s reasoning. The models
+  below are supported with tool-calling:
+     • GPT-4o/4o-mini
+     • GPT-4.1/4.1-mini/4.1-nano
+     • o1
+     • o3-mini
+     • Llama 3.1
+     • Mistral Large
+     • Cohere Command R+
+• All MaaS models are now supported for
+  scenarios that don’t support tool-calling
+  in API & SDK.
+                                            Open and Interoperable
+
+Bring your own
+models
+
+• Connect to any chat completion model
+  endpoint from external model providers
+  like Anthropic, Google, and Perplexity.
+    1.Create a connection to your model
+    provider’s chat completion API. Click
+    on ‘Connected Resources’ page,
+    select ‘Serverless Connection’, then
+    enter your model’s Target URI and
+    Key (from your model provider’s
+    site).
+
+    2.Model can now be referenced in
+    your code (Target URI + ‘@’ + Model                    Coming soon
+    Name)
+                                                                                        Open and Interoperable
+
+Use fine-tuned
+models for your
+agents
+
+• Customize AI models to address your
+  unique business needs with fine-tuning,
+  enabling you to build task-specific
+  agents while optimizing token costs.
+• Through collaborations with partners
+  like Scale AI, you can efficiently label
+  training data and create fine-tuned
+  models that integrate seamlessly with
+  Azure AI Foundry Agent Service.
+• This process enhances the performance      Foundry Agent Service supports fine-tuned gpt-35-turbo (0125) as of Jan 2025
+
+  of AI agents, streamlining development
+  and reducing time to production.
+                                            Open and Interoperable
+
+Real-time, web data
+grounding with Bing
+Search
+• Create more reliable and trustworthy
+  applications with real-time public
+  information from Bing
+• Grounding with Bing Search allows your
+  agents to integrate real-time public
+  web data, ensuring their response is
+  accurate and up to date.
+• By including supporting URLs and
+  search query links, Grounding with Bing
+  Search enhances trust and
+  transparency, empowering the users to
+  verify responses with the original
+  sources.
+                                             Open and Interoperable
+
+Grounding with
+private data in
+Microsoft SharePoint
+
+• Grounding with SharePoint makes your
+  SharePoint content more accessible to
+  your end users.
+• Enterprise-grade security features, such
+  as On-behalf-of (OBO) authentication
+  for SharePoint, ensure secure and
+  controlled access for end users.
+                                               Open and Interoperable
+Chat with your
+structured data in
+Microsoft Fabric
+ •   Integrate your agents with Fabric AI
+     Skill to unlock powerful data analysis
+     capabilities.
+ •   Fabric AI Skills can transform
+     enterprise data into conversational
+     Q&A systems, allowing users to
+     interact with data through chat and
+     uncover data-driven and actionable
+     insights effortlessly.
+ •   On-behalf-of (OBO) authentication
+     simplifies access to enterprise data in
+     Fabric while maintaining robust
+     security, ensuring proper access
+     control and enterprise-grade
+     protection.
+                                          Open and Interoperable
+
+
+Incorporate private
+data in Azure AI
+Search, Blob, and
+your local files
+•   Bring your existing Azure AI Search
+    index or create a new one using
+    the improved File Search tool.
+
+•   This tool leverages a built-in
+    ingestion pipeline to process files
+    from your local system or Azure
+    Blob Storage.
+
+•   Maintain complete control over
+    your data as your files remain in
+    your own storage, and your Azure
+    AI Search resource ingests them
+                                                Open and Interoperable
+
+Gain a competitive
+advantage with
+licensed data
+
+ •   Empower your agents to deliver
+     nuanced, informed answers tailored to
+     specific use cases
+ •   Integrate licensed data from
+     specialized data providers, such as
+     Tripadvisor, to enrich agent responses
+ •   Tripadvisor enhances the quality of
+     your agent’s responses to travel
+     related queries with high-quality, fresh
+     data, such as travel guidance and
+     reviews
+Enterprise
+Readiness
+Background
+
+
+
+Motivation for Azure AI Foundry Agent Service
+Azure customers have unique enterprise needs and requirements including:
+     BYO Storage for customer data including:
+         Thread Storage (Conversation History): stored in Cosmos DB
+         Files Storage: stored in Azure Blob Storage
+         Vector Index Storage: stored in Azure AI Search
+     Customer-Managed Keys (CMK)
+     BYO Virtual Network (Vnet)
+
+  To address this issue, we have two setups in Azure AI Foundry Agent Service
+
+
+                           Basic Setup                                               Standard Setup
+
+           This setup is compatible with OpenAI Assistants             Includes everything in the basic setup as well as fine-
+           and manages agent states using the platform's               grained control over your data by allowing you to use
+                            built-in storage                                        your own Azure resources.
+Background
+                        Azure OpenAI Service                              Azure AI Foundry Agent Service
+
+                           Assistants API                 Basic Agent Setup                    Standard Agent Setup
+
+ Overview             Azure-hosted implementation of   Basic wrapper on Assistants API +     Wrapper on Assistants API + enterprise
+                      OpenAI Assistants API            new tools                             features and new tools
+
+
+ Service Scope        AOAI resource                    Cognitive Services project resource   Cognitive Services project resource
+
+
+
+ Resources Required   AOAI resource                        •   (optional) AOAI                   •   (optional) AOAI
+                                                           •   Project                           •   (optional) Key Vault
+ (customer-owned)                                          •   Cognitive Services Account        •   Azure Storage account
+                                                                                                 •   Azure AI Search
+                                                                                                 •   Cosmos DB account
+                                                                                                 •   Project
+                                                                                                 •   Cognitive Services Account
+
+ Models               Azure OpenAI Service only        Azure OpenAI Service + Serverless     Azure OpenAI Service + Serverless API
+                                                       API (MaaS)                            (MaaS)
+
+
+ Tools                Code Interpreter                 Code Interpreter                      Code Interpreter
+                      File Search                      File Search                           File Search
+                      Function Calling                 Function Calling                      Function Calling
+                                                       + New Tools: Bing, SharePoint,        + New Tools: Bing, SharePoint, Azure
+                                                       Azure Functions, Azure AI Search,     Functions, Azure AI Search, etc.
+                                                       etc.
+Microsoft confidential
+
+       Background
+
+       Resources used to store customer data
+
+                                                                                                          Private Virtual
+                                   File Storage:          Search Indexes:          Thread Storage:
+                                                                                                             Network
+                                Azure Blob Storage        Azure AI Search         Azure Cosmos DB
+                                                                                                             Support
+
+
+       AOAI Assistants         Managed, multi-tenant   Managed, multi-tenant    Managed, multi-tenant    N/A
+
+
+       Basic Agent Setup       Managed, multi-tenant   Managed, multi-tenant    Managed, multi-tenant    No
+
+
+                               Customer-owned,         Customer-owned, Single   Customer-owned, Single
+       Standard Agent Setup    Single tenant           tenant                   tenant                   Yes
+
+
+
+       Key Takeaway: The BYO features (storage-files, search, storage-threads) are bundled together—Agents
+       must have all or none. If Azure Blob Storage is connected without Azure AI Search, the system defaults to
+       using all managed resources.
+Hero Scenarios and Customers
+
+When to use basic vs standard setup
+Scenario                         Customer           Customer Needs                                                Agent Setup
+                                 State
+1. New Customer–Startup          No prerequisites   Enterprise features and network isolation are not             Basic Agent Setup
+                                                    important. Wants an easy way to experiment and assess
+                                                    value.
+
+2. Existing Customer – Startup   AOAI resource      Enterprise guarantees are not a priority, but I want to use   Basic Agent Setup
+                                                    my existing AOAI resource that already has quota
+                                                    allocated. Prioritizes flexibility and quick deployment.
+
+
+3. New Customer–Large            No prerequisites   Needs enterprise features such as fine-grained control of     Standard Setup with
+Enterprise                                          their data but does not need network isolation. Typically,    public networking
+                                                    this scenario involves an organization exploring the
+                                                    product, focusing on non-confidential workloads..
+
+4. Existing Customer – Large     AOAI resource,     Needs enterprise features and private networking with         Standard Setup with
+Enterprise                       many storage and   secure access. May want to use existing AOAI, search, or      private networking
+                                 search resources   storage resources (otherwise these are auto-provisioned).
+                                                    Typically, this scenario involves a production environment
+                                                    handling confidential workloads.
+                                           Enterprise Readiness
+
+Bring your own
+storage and search
+
+
+• Bring your own Azure AI Search
+  resource for custom data handling.
+• All files you upload will be stored in
+  your storage account, ensuring you
+  maintain complete control over your
+  data.
+• All indexes get created using your
+  connected Azure AI Search resource.
+                                              Enterprise Readiness
+
+Bring your own
+thread storage
+• Full Data Ownership and Control:
+  Store conversation threads in customer-
+  owned, single-tenant Cosmos DB
+  accounts, ensuring complete control
+  over data, security, and compliance.
+• Enterprise-Grade Security and
+  Compliance: Isolate customer data
+  within their own Azure resources,
+  supporting strict compliance
+  requirements for industries like finance,
+  healthcare, and government.
+• Flexible, Scalable Architecture
+  Optimize performance and scalability
+  by integrating dedicated Cosmos DB
+  instances, allowing fine-grained control
+  over data retention, access, and
+  encryption.
+                                            Enterprise Readiness
+
+Bring your own
+virtual network
+
+• No public egress foundational
+  infrastructure ensures the right
+  authentication and security for your
+  agents and tools, without you having to
+  do trusted service bypass
+• Container injection allows the platform
+  network to host APIs and inject a
+  subnet into your network, enabling
+  local communication of your Azure
+  resources within the same virtual
+  network (VNet).
+• If your resources are marked as private
+  and non-discoverable from the Internet,
+  the platform network can still access
+  them, provided the necessary
+  credentials and authorization are in
+  place
+                                            Enterprise Readiness
+
+Monitor agent
+performance with
+OpenTelemetry-
+based tracing
+• Gain insights into your AI agent's
+  performance and reliability
+• OpenTelemetry-compatible metrics for
+  offline and online evaluation of agent
+  outputs through the Azure AI Foundry
+  SDK
+• View local variables and intermediate
+  results in trace decorator for detailed
+  tracing capabilities for user defined
+  functions
+• Options to prevent sensitive or large
+  data logging as per OpenTelemetry
+  standards
+                                            Enterprise Readiness
+
+Evaluation metrics
+for agents
+• New metrics assess agentic applications
+  for quality include:
+     • Intent Resolution
+     • Tool Call Accuracy
+     • Task Adherence
+     • Response Completeness
+• Assess agents for risk and safety
+     • Risk and Safety Metrics
+     • Performance and Quality Metrics
+     • Custom Metrics
+• Developers using Azure AI Agent
+  Service can seamlessly evaluate their
+  agents via our converter support for
+  Azure AI agent threads
+                                            Enterprise Readiness
+
+Build responsibly
+with content filters
+and XPIA mitigation
+
+• Supports prebuilt and custom content
+  filters that detect harmful content at
+  varying severity levels.
+• Prompt shields protect agents against
+  cross-prompt injection attacks from
+  malicious actors.
+• As with Azure OpenAI Service, prompts
+  and completions processed by the
+  Azure AI Agent Service are not used to
+  train, retrain, or improve Microsoft or
+  3rd party products or services without
+  your permission. Customers can delete
+  their stored data when they see fit.
+IaaS
+Semantic Kernel
+Host your own agent with Microsoft’s
+open-source AI SDK
+             AI Services
+                                                                                         Agent Services
+
+Azure OpenAI               Foundry Catalog                                    Azure AI Agent               Bedrock
+                                                                              Service                      Agents
+                           Hugging
+OpenAI
+                           Face                                               AutoGen                      Crew AI
+
+NVIDIA                     Deepseek
+
+Google
+Gemini
+                           AWS Bedrock                                                     Plugins
+
+                                                                               OpenAPI                    MCP
+
+
+         Local models                                                          A2A                        Logic Apps
+
+Ollama                     ONNX
+
+                           Phi SLM
+LM Studio                                                                                   Prompts
+                           Model Family
+
+
+                                              Semantic Kernel                  YAML
+                                                                                                           Semantic
+                                                                                                           Kernel
+         Memory Services
+                                             AI and Agent Orchestration
+  Azure AI                  Azure
+  Search                    CosmosDB                                                 Filters and telemetry
+
+                                                                          Z                               Azure
+  Elasticsearch                                                               OpenTelemetry
+                                                                                                          Monitor
+
+
+  MongoDB                   Pinecone                                                                      Azure AI
+                                                                              Aspire
+                                                                                                          Content
+                                             .NET      Python      Java       Dashboard
+                                                                                                          Safety
+  Qdrant                    Redis
+Semantic Kernel
+
+These connectors let you bring AI to
+                                       Improve your existing
+your existing apps and services        APIs with agents…
+                                        1•   Generate content
+                                             Prepopulate content for
+                                             form fields
+
+                                       2•    Search
+                                             Retrieve results using
+                                             knowledge retrieval
+
+                                       3•    Error messages
+                                             Make human readable
+                                             error messages for users
+
+
+
+
+                                                     Microsoft confidential   90
+                                            The Semantic Kernel Frameworks
+
+                                                                                                                                        Compile and
+                                                                          Generate Outline         Research and Generate Sections
+                                                                                                                                         Generate
+                                        history of work
+
+
+
+
+  conversation
+                                                                  conversation
+
+
+
+
+input   output   query   data        data
+
+
+
+                                                                                                                         Subprocess
+                                databases
+                                                      docker
+                         docs
+
+
+
+
+ Agent Framework                                                       Process Framework
+ LLM-driven orchestration                                              Workflow-driven orchestration
+ Creative reasoning and decision-making                                Deterministic and predictable execution pattern
+
+ Ex: Propose 2 Instagram marketing campaigns including                 Ex: Execution the Deep Research process to generate a
+ assets that would leverage the top 2 recent trends in our past        document outline, write and refine section and synthesize into
+ quarter US Sales to boost our mailing list user base and              final document
+ predict the impact of each campaign
+Semantic Kernel
+                                         Python
+
+
+Semantic Kernel is lightweight,
+open-source, production-
+ready, orchestration
+middleware that lets you easily
+add AI to your apps.
+
+
+                                  Java            .NET
+Semantic Kernel Agent Framework
+
+
+
+
+          The Semantic Kernel Agent
+          Framework, provides a platform          Benefits of AI agents,
+          within the Semantic Kernel eco-         o Modular Components
+          system that allow for the creation of
+                                                  o Collaboration
+          AI agents and the ability to
+          incorporate agentic patterns into       o Human-Agent Collaboration
+          any application based on the same       o Process Orchestration
+          patterns.
+                                             reflection-multi-agents.cs
+Semantic                              string    writerInstructions          =
+Kernel Agents                           """
+                                      You are a blog writer helping to create blog post draft. Consider
+                                      suggestions when refining an idea.
+                                      """ ;
+Reflection multi-agent
+•   Coding agents
+                                      ChatCompletionAgent         blogWriter      = new()
+•   Digital content creation agents
+                                               { Name = “writer”,
+                                                   Instructions =       writerInstructions           ,
+
+ChatCompletionAgent
+                                                   kernel = …}
+
+•   Name                              string      reviewerInstructions           =
+•   Instructions                        """
+•   Kernel (Services, Plugins)          determine if the blog post can be published.
+                                        If so, state that it is approved.
+                                        If not, provide insight on how to refine the draft.
+Reflection loop with 2 agents             """ ;
+
+•   Blog post writer
+                                      ChatCompletionAgent         blogReviewer       = new()
+•   Blog post reviewer                         { Name = “reviewer”,
+                                                   Instructions =       reviewerInstructions              ,
+                                                   kernel = …}
+                                           reflection-multi-agents.cs
+Semantic                        // Create a chat for agents interaction.
+
+Kernel Agents                    AgentGroupChat                     chat =     new( blogWriter,blogReviewer        )
+                                      { ExecutionSettings                      = new()
+                                                {
+                                                    TerminationStrategy                  = new ApprovalTerminationStrategy              ()
+
+Agents participate in                                   {
+
+conversations in a                                          Agents = [         blogReviewer      ],
+
+AgentGroupChat                                              // Limit total number of turns
+                                                            MaximumIterations             = 3,
+                                                            }
+Termination based on reviewer                       }
+agent response evaluation                 };
+
+
+
+Agents loop is bound by max
+                                private         sealed          class        ApprovalTerminationStrategy         : TerminationStrategy
+
+
+iterations limit
+                                 {             // Terminate when the reviewer message contains the term "approve"
+                                      protected   override   Task <bool > ShouldAgentTerminateAsync                              (..,
+                                IReadOnlyList   <ChatMessageContent    > history,..) =>
+                                Task .FromResult                (
+                                history[        history.Count                 - 1]. Content?.Contains      ( "approve"   ) ??   false    );
+                                 }
+                                            reflection-multi-agents.cs
+
+Semantic                           // Put user request as message in the chat group
+
+
+Kernel Agents
+                                ChatMessageContent            input =         new( AuthorRole.User        , “write a blog post on multi   - agents
+                               architecture."   );
+
+
+
+                               chat. AddChatMessage          (input);
+
+
+
+
+User task as user message      await       foreach     ( ChatMessageContent          response    in      chat. InvokeAsync     ())
+
+
+in the chat                         {
+
+                                        Console .WriteLine    ($" \ n#
+
+                                                                     { message.AuthorName            }
+                                                     { message.content    }"
+Multi-turn agent loop starts                                             );
+with chat.InvokeAsync()        }
+
+
+
+                               Console .WriteLine         ( $" \ n[IS COMPLETED:         { chat. IsComplete       } ]" );
+Chat is complete when
+the agents loop is ended by
+termination strategy
+Microsoft’s Agent frameworks
+
+Orchestrate agents with AutoGen and Semantic Kernel      Deploy them to
+                                                      Foundry Agent Service
+
+
+
+
+  State-of-the-art              Production-ready      Supports both single and
+   research SDK                  and stable SDK        multi-agent workflows
+
+      Research                      Production
+
+                 Shared Agent Runtime
+     With flexibility comes non-determinism
+
+How can you control the AI
+ applications you build?
+Bringing it all together
+
+
+Golden Path
+Architectures
+Guardrails
+
+
+
+There are several techniques you can use
+
+
+
+
+   Human-in-the-loop              Multi-agent workflows            Responsible AI
+   The easiest solution: have a   Programmatically implement the   Further reduce risk with and
+   human babysit an agent         checks a human would place on    other responsible AI techniques
+                                  an AI as part of a workflow
+
+
+
+
+                                                                               Microsoft confidential   101
+Recommended “Golden
+Path” Architecture
+BYO resources
+                                                      Azure AI Foundry
+            Cosmos DB                                 Standard setup
+            Thread storage
+
+         Key vault                                  Built-in AI tools             Agents                 Models
+         Connections
+
+                                                        File search
+            Azure Storage
+            File storage
+                                                     Code interpreter                                                                  Bot Service
+                                                                                                                                       Channels
+         Azure AI Search
+         File search index
+
+
+AI tool resources
+
+       Azure AI Search                  Grounding with Bing Search
+                                                                                                                    Semantic Kernel
+                                                                                                                    Multi-agent orchestrator
+       Logic Apps                 Azure Functions
+
+
+
+                                                                                                                  Azure Container Apps
+   Fabric                  SharePoint
+                                                  External APIs         MCP servers        A2A Servers
+                                                  OpenAPI specs
+Agentic AI System Architecture Logical View
+
+
+     Hosted Foundation Models           AI Safety Services      AI Services       Hosted Custom AI/ML Models
+
+
+                                        Agent Orchestration Service
+                                                   Policy
+
+                                                  Memory
+
+                                Tools Calling           Code execution environment
+                                                                                             User Experience
+External Systems                          Multi-Agent orchestration                            (Text, Voice,
+                                                                                                  Video)
+                                            Application Platform
+                        Front end                Backend               Database
+
+
+                                           Infrastructure Platform
+System Architecture: Component View
+
+
+                                    Hosted Foundation Models                                           Custom ML Models                               Responsible AI                             Azure AI Services
+                                                                                                          Cloud AI Services
+
+                     Internet Services: Bing, Google, SERPAPI                                             External SystemsEnterprise Applications: CRM, FinanceEnterprise DB
+
+
+
+
+                                                                                                                       Kubernetes
+                                                                                                                                    Function Apps                   Kubernetes                                                  Text
+                                                                                                           App Services Services
+                                                                                                                                                        App Services Services    Function Apps                                  Voice
+                Kubernetes
+ App Services    Services     Function Apps                                                                                                                                                                                     vision
+                                                         Azure AI
+                                                       Agent Service
+                                                                       Semantic Kernel   AutoGen           App Backend Services                        App Frontend Service
+ Code Execution Service                            Agent Orchestration Services
+                                                                                                                                                                                                          Client Applications            Users
+
+                                                                                                                                                                  Cache Redis
+                                                                                                                        Azure Cosmos DB Azure SQL                                                        Small Language Model
+                Cache Redis      Azure Cosmos DB
+                                                   Storage Accounts    AI Search
+                Current Memory                     Long Term Memory                                                                            App Databases
+
+                                    Agent Services                                                                                                                                                            User Experience
+                                                                                                                             Application Services
+
+                                                                                                          API Management
+
+                                                                                               Network Security and Access Management
+                                                                                                       Logging and Monitoring
+           Agent Sample #1
+           Web Search and Extraction
+                                                                                                                                                                    Page 2
+
+
+
+
+                                                                                 Site Analyzer
+                                        Query                                                                                                                       Page 1
+                                                                                                                                        Web Result 1
+                                    Decomposition                                      Azure AI
+                                                                                       Agent
+                                                                                       Service
+                                     Retrieve Web
+                                         Sites
+                                                                               Extract HTML                                                                       Verifier
+                                                                                   Body                                                                                            Doc Search
+                                        Web Search                                                                                                     Text            Azure AI
+                                                                                                                                                                       Agent
+                                                                                                                                                       Text            Service          Azure
+        Search                                 Azure AI                                                                                                                                 AI
+        Query                                  Agent                                                                                                          Memory    Thoughts        Search
+                                               Service
+
+                                                                                 Screenshot
+                                                                                  Analysis
+
+                                                                                                                                                               Error Handling
+
+                                                                                 * Azure AI
+                                                                                  Content                                                                      Page Transition
+                                                                               Understanding
+
+                                                                                                                                                                 Convert to
+                                                                                 Screenshot                                                                      Markdown
+                                                                                 Generator
+
+
+
+
+* We can use the Azure AI Content Understanding service to extract images and videos, and transform them from unstructured to structured data
+           Agent Sample #2                                                                            Dynamic Plan
+                                                                                                1. Doc Agent → Search internal support
+                                                                                                documentation for error code "E-22" and Wi-Fi
+           Call Center Agent Assist                                                             troubleshooting.
+                                                                                                2. Video Agent → Locate and timestamp
+                                                                                                troubleshooting video content related to Wi-Fi
+                                                                                                connection and error code E-22.
+                                                                                                3. Web Search Agent → Search external sources
+                                                                                                for recent discussions, tips, or product-specific
+                                                                                                issues regarding Wi-Fi and the error code.
+
+
+    Customer Query                                                                                                                                                                                     Internal Steps
+                                                                         { Wi-Fi }
+    My SmartHome                              Query Parsing                                                   Planner Agent                                                                            from Documents
+    thermostat isn’t                                                                                                                                                                                   Video Link
+    connecting to Wi-Fi,                                                                                            Azure AI                                                                           and Timestamps
+                                                      LLM                { Error: E-22 }
+    and I keep seeing an                                                                                            Agent                                    AutoGen or                                from Videos
+    error code E-22. How                                                                                            Service                                  Semantic Kernel
+    can I fix this?                                                      { Thermostat X10 }
+                                                                                                                                                                                                       Recent Online
+                                                                                                                                                                                                       Findings
+                                                                                                                                                                                                       from Web
+
+
+                                                                                                                                         Video Agent            Doc Agent          Web Agent
+
+                                                                                                         * Abstraction                        Azure AI             Azure AI              Azure AI
+                                                                                                                                              Agent                Agent                 Agent
+                                                                                                                                              Service              Service               Service
+
+
+
+
+                                                                                                                       Gathers internal                  Summarizes video clips   Finds the latest external
+                                                                                                                    troubleshooting steps.                related to Wi-Fi and    resources related to the
+                                                                                                                                                            error code E-22.                issue
+* We can use the Azure AI Content Understanding service to extract images and videos, and transform them from unstructured to structured data
+Agent Sample #3                            Collaborate with AI Teammate
+AI Teammates powered by multi-agents
+
+   Create an AI Teammate                                    Marketing Director
+
+                                                                      Invite AI Teammate to
+                                                                          Teams meeting
+
+
+
+           Marketing Director
+
+
+                      Create AI Teammate
+
+
+
+        Role: Social Media Manager
+                                                                  AI Teammate
+
+
+           Qualification: Expert
+
+                                            Conversation AI          Coding Agent             Content Gen
+         Skills: Content creation
+                  Coding...                      Azure AI                 Azure AI                 Azure AI
+                                                 Agent                    Agent                    Agent
+                                                 Service                  Service                  Service
+
+
+
+
+                                                                      Publish to
+              AI Teammate
+                                                                      Linked In
+Agent Sample #4
+Video Analysis and Short Clip Generator
+
+
+                                                       B. Processing                           D. Querying
+                                                                                                  AI Foundry
+                                                               3. Enrichment
+
+
+                                                                      Azure AI Agent Service
+
+
+                                                                                                 Prompt flow
+                                                        LLM
+
+
+                                                      GPT-4o
+
+
+
+          A. Ingestion                                                                          C. Serving
+                                               2. Extraction
+              Video Store                                                                         Video Store
+
+
+
+
+                                                               1. Orchestration
+
+
+
+                                   Microsoft Fabric
+Patterns and Applications
+
+
+Common Agentic
+Patterns
+                            Agentic Pattern - Tools Calling
+                                                       LLM
+                   What electronics do you            Model                                                         Tool Invocation
+                  have between $10 and $50                           Tool Calling   { tool_name: ‘product_search’      Request
+                                                                                      tool_args :
+                                                                                    {
+                             3                                                4       min_price : 10 ,                    5
+                                                                                      max_price: 50,
+                                                                                      category: ‘electronics’
+Users                                                                               }
+
+
+
+                                                                   Tool
+                                                             2
+                                                                 Binding                                                App
+
+
+
+ AppCode.class                               AppCode.class
+                          Tool Creation
+                                             @Tool( name =‘product_search‘,
+ Search ( minPrice,
+ maxPrice, category )
+                                 1                        description                                                     6
+                                             =‘search for available
+
+                                                                                                                        Tool
+                                             products’ )
+                                             Search ( minPrice, maxPrice,
+                                             category )                                                               Execution
+  Agentic Pattern - ReAct Planning with Tools Calling
+                                   Payment Agent                              while ( new tools execution request )
+
+        Pay this bill for me   Tools:
+                               •   scanImage ( filename )
+                               •   transactionHistory ( billId )
+Users                                                                                   scanImage
+                               •   paymentService ( billId,                         1
+                                   Amount, Payee)
+                                                                                        ( bill-abc123.jpeg )
+                                                                                              abc123, 100$, payeename
+
+                               Instructions:                       Planning             transactionHistory
+                                                                                    2
+          bill-abc123.jpeg     •   You are a home banking                               ( abc123 )
+                                   assistant allowing users                                 no results
+                                   to pay the bill uploading
+                                   a picture                                            paymentService
+                                                                                    3
+                               •   Always check if a bill has                           (abc123, 100$,payeename)
+            Bill abc123
+                                   already been paid before                                 ok
+         successfully paid
+                                   submitting a payment
+                               •   Confirm the payment result
+Agentic Pattern - Memory
+Short Term
+                                          First Chat Session        Second Chat Session
+• Access steps info in
+  one loop iteration                                         Chat                      Chat
+• Shared state context                 User                  App    User               App
+• Chat history
+
+Long Term
+• Access steps info in long            Write to                                      Read from
+  running conversation                 memory store,                              memory store,
+                                       scoped to user_id                       scoped to user_id
+• State persistence
+
+Conversation History Truncation
+• Trim by tokens
+• Trim by message count
+• Trim + summary (LLM call required)                Memory                 Memory
+                                                     Store                  Store
+Agentic Pattern -
+Flow control                                                    Payment Agent
+
+                                        Pay this bill
+                                          for me
+Looping Termination                                     Tools Call
+                                                                       scanImage
+• MaxIterations                                         Loop           transactionService
+• Message termination                  Please approve
+                                                        Run 1
+• Human step /Human in                    payment
+  the loop                                                                   Stop
+
+                               User       Proceed
+Human in the loop
+                              Review
+• Action execution approval                             Tools Call     scanImage
+
+• Escalation                                            Loop           transactionService
+                                                                       paymentService
+• Data review                                           Run 2
+                                          Bill paid
+                                                                          Completed
+                  Common Design Patterns
+
+
+
+
+            Code Generation       Multi-agent   Multi-domain
+RAG Agent
+                Agent              Systems      Agent Systems
+Retrieval Augmented Generation Agent
+Translates questions into a research problem with human in the loop to produce high quality answers
+to complex questions within the scope of its domain
+
+
+
+
+                                                      Plan
+                  question
+                                                      Query
+                                                                                   Knowledge
+                                                                                     Graph
+                             discussion             Observe
+
+                                                   Update plan
+                    final
+                   answer                        Compile answer
+                                                                                  Search Tools
+                                          Intelligent RAG Agent
+Code Generation Agent
+Generates code based on natural language requirements, leveraging existing code base, templates,
+guidelines, libraries to match policies and best practices while interacting with humans to clarify,
+validate and deliver functionality as intended.
+
+
+                         Code w/ Tests, Doc,            Dev Task
+                          DevOps code, etc        (spec / bug / feature)
+
+
+
+
+                           Coordinator           Human interaction
+
+        Planning &
+                           Multi-turn reasoning and action (ReAct)
+         tracking
+                              Session and memory management
+
+                                  Toolsets & coding interface                    Constraints
+          Code                                                                   Existing Codebase
+         Executor                                                                Coding Guidelines
+                                   Dynamic context look-up
+                                                                                 (docs)
+                                                                                 Internal SDKs
+Multi-Agent System
+A complex problem is decomposed into smaller, manageable parts, each addressed by specialized
+agents, effectively a micro-service (MS). These agents work together in a coordinated manner within
+a workflow to efficiently solve the overall problem.
+                                                                                    Critical Design Elements
+
+                                                                                    Adaptive planning within scope of
+                                                 history of work            MS #3   existing tightly scoped skills (agents)
+
+                                                                                    Handles ambiguity by discussing and
+     conversation
+                                                                                    refining requirements with human
+
+                                                                                    Memory to handle complex long
+                    query     data
+                                                                                    running execution of a plan
+
+                                                                                    Effective inter agent communications
+                                                                   docker
+                             Coding Guidelines
+                                                                                    Test, monitor, release & maintain each
+                            MS #1                                  MS #2            agent independently to quickly
+                                                                                    handle quality & safety issues
+Multi-Domain Agents System
+Multiple domain-specific agents are orchestrated by an Agent Runner to scale across multiple
+domains while appearing as a single agent to users.
+                                                                                 Critical Design Elements
+
+                                                                                         Agents capability descriptors
+                Role/goals                   Role/goals                     Role/goals
+                + skills                     + skills                       + skills
+                Run                          Run                            Run          Scalable Agent Runner able
+                                                                            + Back-off
+                                                                                         to manage 10s to 100s of
+                + Back-off                   + Back-off
+      Agent 1                     Agent 2                       Agent n
+                                                                                         agents
+                                             Agent pool
+                                                                                         Ability to manage domain
+                                                                                         switching with proper
+                                        Shared context memory
+                                                                                         memory management
+
+                                                                                         Avoid single interceptor
+                                             Active Agent
+                                                                                         problem as individual agents
+                                                                                         maintain direct
+                      Revaluate agent
+                         assignment
+                                                Transfer              Run                communication with user and
+                                            Agent Runner                                 can hand off when needed
+Business Level
+
+
+Common AI
+Agents Use Cases
+                                                    Key Use Cases Across Industries
+
+                                   AI Agent workflows can enhance efficiency, accuracy, and customer
+                                                             satisfaction
+
+
+
+  Travel Booking &                                                         Personalized Customer                 Data Analytics and
+                                              Employee Onboarding                 Support                            Reporting
+Expense Management
+•   Assists employees in                  •    Personalized onboarding     •   Diagnoses issues by           •   Analytics data from data
+    booking business trips                     assistant for new hires         referencing history and           lake and data warehouse
+                                                                               product manuals
+•   Integrates with Tripadvisor,          •    Uses LLMs grounded in HR                                      •   Responds to user requests
+    Outlook, and SharePoint                    data from SharePoint        •   Provides tailored solutions       in natural language
+                                                                               or escalates through
+•   Books via Teams chat or               •    Provide relevant training       automated workflows           •   Generates insights,
+    email                                      materials                                                         visualization, and sends via
+                                                                           •   Creates tickets and               Teams or email
+•   Uses OCR to gather receipts           •    Schedule orientations and       schedules follow-ups
+                                               set up software accounts                                      •   Automates data handling
+•   Automates expense report                                               •   Updates CRM records,              for real-time, effortless
+    submission and tracking               •    Monitor task completion         enhancing future support          decision-making
+                                               and ensure efficient
+                                               onboarding
+                                Top Use Cases of Foundry Agent Service by Industry
+
+                                AI Agent workflows can have a wide range of uses in industries
+
+
+
+
+                                             Energy &                    Travel & Hospitality                  Retail
+        Healthcare
+                                           Manufacturing
+•   Supporting medical               •   Implementing predictive     •   Automating booking,       •   Assisting app users to
+    research workflows and               maintenance for energy          itinerary planning, and       locate products and
+    improving operational                production equipment            customer inquiries            providing personalized
+    efficiency                                                                                         shopping
+                                     •   Enhancing plan operations   •   Automating customer           recommendations
+•   Automating data entry and            through automated agent         support and providing
+    retrieval for clinical               workflows                       personalized travel       •   Enhancing inventory and
+    operations                                                           recommendations               store operations with
+                                     •   Automating processes like                                     agents
+•   Enhancing drug                       supplier coordination and   •   Enhancing customer
+    development research                 maintenance tracking            engagement through        •   Multi-agent systems for
+    through data analysis                                                Agent-powered concierge       managing diverse store
+    automation                                                           services                      operations
+Showcasing
+
+
+
+
+Demos and Videos
+Foundry Agent Service demos
+ Agent Setup                                        Tools
+
+  Agent Setup Overview Video                        Azure AI Search
+
+  Threads vs Memory Overview                        Grounding with Bing Search Tool
+
+  Create Your First 1RP Project Using a template    Grounding with Bing Custom Search Tool
+
+  Create Your First FDP Project using the UX        Microsoft Fabric Data Agent
+
+                                                     OpenAPI Spec Tool
+ AgentOps
+                                                     Logic App Trigger
+  Tracing
+                                                     Connected Agents
+ 
+Get started with Azure AI Agent Service today
+ Get started with the Azure AI Foundry:   Watch the sessions on-demand
+
+ ai.azure.com                              Build 2025 Breakout Session
+
+                                           Build 2025: Bes Practices of Building
+                                            Agent Applications
+
+ Learn more about Azure AI Agent           Build 2025: Multi-Agent Orchestration
+ Service on Microsoft Learn:                with Foundry Agent Service
+
+ https://aka.ms/MicrosoftLearn_Age
+ nts
+                                          Read the GA announcement blog:
+
+                                          aka.ms/Build25/AgentService_GA
+Thank You
+

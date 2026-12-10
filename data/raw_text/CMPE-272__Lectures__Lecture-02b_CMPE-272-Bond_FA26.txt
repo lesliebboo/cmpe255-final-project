@@ -1,0 +1,2536 @@
+          CMPE-272
+Enterprise Software Platforms
+Enterprise Software Platforms
+
+    Instructor: Andrew Bond
+                                      IT News
+•   Speaking to The Logan Bartlett Show on Friday,
+    Salesforce CEO Marc Benioff said the use of AI agents
+    had enabled him to "rebalance" his headcount in the
+    customer support division by trimming 4,000 jobs.
+     –    "I've reduced it from 9,000 head to about 5,000
+         because I need less heads," Benioff said. Benioff called
+         the first eight months of 2025, during which an
+         estimated 10,000 jobs have been lost to AI, "eight of the
+         most exciting months of my career.“
+•   MS DocumentDB joins the Linux Foundation
+     – DocumentDB— a MongoDB compatible open
+       source document database built on PostgreSQL
+     – execute complex workloads, including full-text
+       searches, geospatial queries, and vector search
+UNIT 1 · ENTERPRISE INFRASTRUCTURE
+• OSI Model & IP Data Networks
+    – 7 Layers of OSI Model
+                                             Basic Networking Concepts
+    – Basic Purpose and functions of        What you should already know
+      various network devices such as
+      routers, switches, bridges and hubs
+    – Common services and network
+      functions
+• Network Utilities (ping, telnet, ssh,
+  ifconfig, ip – and how to use them)
+• IP Addressing (v4)
+    – Classes, Subnet, Mask, Multicast,
+      VLSM, Notation Reference Sheets:
+      IPv4 IPv6
+MODERN NETWORKING
+QUIC (Quick UDP Internet
+      Connections)
+Key Characteristics of QUIC
+    – QUIC is designed to address several limitations in TCP and provide better
+      support for the modern web, where low-latency connections and secure
+      communication are essential. The major characteristics of QUIC include:
+• UDP-Based Transport
+    • Unlike TCP, which operates at the transport layer of the OSI model and is
+      widely used for reliable transmission of data, QUIC operates over UDP (User
+      Datagram Protocol).
+    • UDP is a lightweight, connectionless protocol. However, UDP lacks features
+      like connection management, reliability, and congestion control. QUIC builds
+      these features on top of UDP, effectively adding reliability, ordering, and
+      encryption to a connectionless transport layer.
+    • The use of UDP allows QUIC to bypass many of the limitations of TCP,
+      especially those related to latency and slow connection setup, while
+      preserving the advantages of reliability.
+   Multiplexing Without Head-of-Line
+                Blocking
+• One of the significant problems with HTTP/2 over TCP
+  is head-of-line blocking. If one packet is lost in TCP, all
+  subsequent packets must wait for that lost packet to be
+  retransmitted, causing delays across all streams using
+  the same TCP connection.
+• QUIC solves this by multiplexing multiple streams over
+  a single connection and handling packet loss on a per-
+  stream basis. This means that if a packet is lost for one
+  stream, other streams can continue without delay,
+  significantly improving performance in environments
+  with packet loss.
+     Integrated Security (TLS 1.3)
+• QUIC has encryption and security baked into the
+  protocol itself. Unlike TCP, which relies on
+  separate layers for security (such as TLS), QUIC
+  integrates TLS 1.3 directly into its handshake
+  process.
+• This integration simplifies the security model and
+  reduces latency because both the transport and
+  security negotiations happen in a single step,
+  rather than in separate layers.
+         Connection Migration
+• One of QUIC’s key innovations is its ability to
+  handle connection migration. This allows a QUIC
+  connection to continue even if the client's IP
+  address changes (for example, if a user switches
+  from Wi-Fi to cellular data).
+• In TCP, changing the IP address or network
+  interface would typically require a new
+  connection, but QUIC uses connection IDs, which
+  allow a connection to remain active even when
+  the underlying network path changes.
+ Faster Connection Establishment
+• QUIC aims to reduce the time it takes to establish
+  a secure connection. With TCP, setting up a
+  secure connection requires several round trips
+  due to the separate handshakes for TCP and TLS.
+• QUIC can establish a secure connection in a single
+  round trip (or even 0-RTT in certain cases, where
+  clients can send data immediately upon resuming
+  a previous connection), significantly reducing the
+  latency involved in setting up a connection.
+                    HTTP/3
+• HTTP/3 is the third major version of the
+  Hypertext Transfer Protocol (HTTP), the protocol
+  used for transferring data on the World Wide
+  Web
+• It represents a significant evolution of the
+  protocol, aiming to improve performance,
+  reliability, and security over its predecessors
+  (HTTP/1.1 and HTTP/2)
+• One of the key innovations in HTTP/3 is its
+  reliance on QUIC protocol.
+HTTP Usage on the Internet
+NETWORKING IN THE ENTERPRISE
+         Enterprise Network Architecture
+Network designs vary depending on the size and
+requirements of the organizations
+• Hierarchy: A hierarchical network model is a
+    useful high-level tool for designing a reliable
+    network infrastructure.
+• Modularity: By separating the various functions
+    that exist on a network into modules, the
+    network is easier to design
+• Resiliency: The network must remain available
+    for use under both normal and abnormal
+    conditions:
+     –   normal or expected traffic flows and traffic patterns
+     –   scheduled events such as maintenance windows
+     –   hardware or software failures
+     –   extreme traffic loads, unusual traffic patterns, denial-of-
+         service (DoS) events
+•   Flexibility: The ability to modify portions of the
+    network, add new services, or increase capacity
+    without going through a major forklift upgrade
+    (i.e., replacing major hardware devices).
+                   Enterprise Data Center
+An enterprise Data Center is a computer
+network built by a business to interconnect
+its various company sites (such as
+production sites, offices and shops) in order
+to share computer resources.
+
+The most common model used in the
+enterprise today, is a “multi-tier”
+architecture as shown here.
+
+LAYERS
+• DC Core (fabric for high-speed packet
+   switching)
+• DC Aggregation/Distribution and
+   Services
+• DC Access
+                    Access Layer Features
+•   Layer 2 Switching
+•   High availability (Link Aggregation)
+•   Port security
+•   QoS classification and marking and trust boundaries
+•   Address Resolution Protocol (ARP) inspection
+•   Virtual access control lists (VACLs) – all packets, bridged with, or routed in/out of a VLAN
+•   Spanning Tree Protocol
+•   Power over Ethernet (PoE) and auxiliary VLANs for VoIP
+•   PXE
+     –   The PXE environment relies on a combination of industry-standard Internet protocols, namely UDP/IP, DHCP
+         and TFTP. These protocols have been selected because they are easily implemented in the client's NIC
+         firmware, resulting in standardized small-footprint PXE ROMs
+•   BOOTP
+     –   When a computer that is connected to a network is powered up, the system software broadcasts BOOTP
+         messages onto the network to request an IP address assignment. A BOOTP configuration server assigns an IP
+         address based on the request from a pool of addresses configured by an administrator.
+     –   BOOTP is implemented using the User Datagram Protocol (UDP) as transport protocol, port number 67 is
+         used by the (DHCP) server to receive client requests and port number 68 is used by the client to receive
+         (DHCP) server responses. BOOTP operates only on IPv4 networks
+    Aggregation/Distribution Features
+•   Aggregation of LAN or WAN links.
+•   Policy-based security in the form of access control lists
+    (ACLs) and filtering.
+•   Routing & Network services between LANs and VLANs and
+    between routing domains Redundancy and load balancing.
+•   A boundary for route aggregation and summarization
+    configured on interfaces toward the core layer.
+•   Broadcast domain control, because routers or multilayer
+    switches do not forward broadcasts. The device acts as the
+    demarcation point between broadcast domains.
+
+Link Aggregation Types:
+     –   EtherChannel/PortChannel - a port link aggregation
+         technology or port-channel architecture used primarily on
+         Cisco switches
+     –   vPC (Virtual Port-Channel), also known as multichassis
+         EtherChannel (MEC) is a feature on the Cisco Nexus switches
+         that provides the ability to configure a PortChannel across
+         multiple switches (i.e vPC peers)
+     –   LACP (802.3ad): bundles individual Gigabit Ethernet links into
+         a single logical link that provides the aggregate bandwidth.
+         When you change the number of active bundled ports on a
+         port channel, traffic patterns will reflect the rebalanced state
+         of the port channel
+                       Core Features
+•   Aggregation: The top degree of aggregation
+•   High-speed, low latency, low jitter, packet transport
+•   Providing reliability and fault tolerance
+•   Scaling by using faster, and not more, equipment
+
+
+
+• Terms: P, PE, CE, CPE
+
+
+
+NOTE: Avoid CPU-intensive packet manipulation caused by security,
+inspection, quality of service (QoS) classification, or other processes
+             Enterprise Campus
+• Builds on the Architectures shown
+  – HA/DR (No SPoF)
+  – Wired & Wireless Convergence
+  – Application Optimization / Protection
+  – Virtualization
+  – Security Services (infra, perimeter, endpoint,
+    distributed, backup/restore)
+  – Operations and Management (FCAPS)           Fault
+                                                Configuration
+  – Cloud Interconnects                         Accounting
+
+  – Monitoring                                  Performance
+                                                    Security
+Access networks and physical media
+Q: How to connect end systems                         mobile network
+
+ to edge router?                                                              national or global ISP
+
+▪ residential access nets
+▪ institutional access networks (school,
+  company)
+▪ mobile access networks (WiFi, 4G/5G)                             local or
+                                                                   regional
+                                                                   ISP
+
+What to look for:                                 home network                         content
+                                                                                       provider
+▪ transmission rate (bits per second) of access                                        network      datacenter
+  network?                                                                                          network
+
+
+▪ shared or dedicated access among users?
+
+                                                  enterprise
+                                                       network
+
+
+
+
+                                                                                                Introduction: 1-21
+Access networks: cable-based access
+                                                            cable headend
+
+                                            …
+
+           cable splitter
+          modem
+
+
+
+
+                                                            C
+                                                            O
+                            V   V   V   V   V   V           N
+                            I   I   I   I   I   I   D   D   T
+                            D   D   D   D   D   D   A   A   R
+                            E   E   E   E   E   E   T   T   O
+                            O   O   O   O   O   O   A   A   L
+
+                            1   2   3   4   5   6   7   8    9
+                                    Channels
+
+
+   frequency division multiplexing (FDM): different channels transmitted in
+   different frequency bands
+
+                                                                              Introduction: 1-22
+Access networks: cable-based access
+                                             cable headend
+
+                                         …
+
+              cable splitter                                      cable modem
+             modem                              CMTS         termination system
+     data, TV transmitted at different
+      frequencies over shared cable                          ISP
+                  distribution network
+
+
+
+▪ HFC: hybrid fiber coax
+   • asymmetric: up to 40 Mbps – 1.2 Gbs downstream transmission rate, 30-100 Mbps
+     upstream transmission rate
+▪ network of cable, fiber attaches homes to ISP router
+   • homes share access network to cable headend
+
+                                                                                  Introduction: 1-23
+Access networks: digital subscriber line (DSL)
+                                                   central office   telephone
+                                                                    network
+
+
+                        DSL splitter
+                       modem                       DSLAM
+
+
+                 voice, data transmitted                                   ISP
+          at different frequencies over     DSL access
+         dedicated line to central office    multiplexer
+
+
+
+   ▪ use existing telephone line to central office DSLAM
+      • data over DSL phone line goes to Internet
+      • voice over DSL phone line goes to telephone net
+   ▪ 24-52 Mbps dedicated downstream transmission rate
+   ▪ 3.5-16 Mbps dedicated upstream transmission rate
+
+                                                                                 Introduction: 1-24
+Access networks: home networks
+                wireless
+                devices
+
+
+
+
+                                                       to/from headend or
+                                                           central office
+    often combined
+        in single box
+
+
+                                           cable or DSL modem
+
+    WiFi wireless access       router, firewall, NAT
+          point (54, 450
+                  Mbps)    wired Ethernet (1 Gbps)
+
+
+                                                                     Introduction: 1-25
+Wireless access networks
+Shared wireless access network connects end system to router
+▪ via base station aka “access point”
+
+Wireless local area networks            Wide-area cellular access networks
+  (WLANs)                                ▪ provided by mobile, cellular network
+▪ typically within or around               operator (10’s km)
+  building (~100 ft)                     ▪ 10’s Mbps
+▪ 802.11b/g/n (WiFi): 11, 54, 450        ▪ 4G cellular networks (5G coming)
+  Mbps transmission rate
+
+
+
+
+                                                            to Internet
+                      to Internet
+
+
+                                                                          Introduction: 1-26
+Access networks: enterprise networks
+
+                                              Enterprise link to
+                                                ISP (Internet)
+                                             institutional router
+                         Ethernet     institutional mail,
+                          switch         web servers
+
+
+
+▪ companies, universities, etc.
+▪ mix of wired, wireless link technologies, connecting a mix of switches
+  and routers (we’ll cover differences shortly)
+   ▪ Ethernet: wired access at 100Mbps, 1Gbps, 10Gbps
+   ▪ WiFi: wireless access points at 11, 54, 450 Mbps
+
+
+                                                                    Introduction: 1-27
+Host: sends packets of data
+host sending function:
+ ▪ takes application message
+ ▪ breaks into smaller chunks,                                       two packets,
+   known as packets, of length L bits                                L bits each
+
+ ▪ transmits packet into access
+                                                        2 1
+   network at transmission rate R
+    • link transmission rate, aka link               host
+      capacity, aka link bandwidth                            R: link transmission rate
+
+                  packet       time needed to       L (bits)
+            transmission   =    transmit L-bit    =
+                   delay       packet into link     R (bits/sec)
+
+                                                                                Introduction: 1-28
+Links: physical media
+▪ bit: propagates between         Twisted pair (TP)
+  transmitter/receiver pairs
+                                  ▪ two insulated copper wires
+▪ physical link: what lies           • Category 5: 100 Mbps, 1 Gbps Ethernet
+  between transmitter &              • Category 6: 10Gbps Ethernet
+  receiver
+▪ guided media:
+   • signals propagate in solid
+     media: copper, fiber, coax
+▪ unguided media:
+   • signals propagate freely,
+     e.g., radio
+
+
+                                                                        Introduction: 1-29
+Links: physical media
+Coaxial cable:                              Fiber optic cable:
+▪ two concentric copper conductors          ▪ glass fiber carrying light pulses, each
+                                              pulse a bit
+▪ bidirectional
+                                            ▪ high-speed operation:
+▪ broadband:                                   • high-speed point-to-point
+   • multiple frequency channels on cable        transmission (10’s-100’s Gbps)
+   • 100’s Mbps per channel                 ▪ low error rate:
+                                               • repeaters spaced far apart
+                                               • immune to electromagnetic noise
+
+
+
+
+                                                                                Introduction: 1-30
+Links: physical media
+Wireless radio                  Radio link types:
+▪ signal carried in             ▪ terrestrial microwave
+  electromagnetic spectrum        • up to 45 Mbps channels
+▪ no physical “wire”            ▪ Wireless LAN (WiFi)
+▪ broadcast and “half-duplex”     • Up to 100’s Mbps
+ (sender to receiver)           ▪ wide-area (e.g., cellular)
+▪ propagation environment         • 4G cellular: ~ 10’s Mbps
+  effects:                      ▪ satellite
+   • reflection
+                                   • up to 45 Mbps per channel
+   • obstruction by objects
+                                   • 270 msec end-end delay
+   • interference
+                                   • geosynchronous versus low-
+                                     earth-orbit
+
+
+                                                                  Introduction: 1-31
+The network core
+▪mesh of interconnected
+                                           mobile network
+                                                                   national or global ISP
+ routers
+▪packet-switching: hosts break
+ application-layer messages
+                                                        local or
+ into packets                                           regional
+                                                        ISP
+ • forward packets from one router     home network                         content
+   to the next, across links on path                                        provider
+                                                                            network      datacenter
+   from source to destination                                                            network
+
+
+ • each packet transmitted at full
+   link capacity                       enterprise
+                                            network
+
+
+
+
+                                                                                     Introduction: 1-32
+ Packet-switching: store-and-forward
+
+         L bits
+         per packet
+                      3 2 1
+            source                                              destination
+                              R bps            R bps
+
+▪ Transmission delay: takes L/R seconds to
+  transmit (push out) L-bit packet into link at R      One-hop numerical example:
+  bps                                                  ▪ L = 10 Kbits
+▪ Store and forward: entire packet must arrive at      ▪ R = 100 Mbps
+  router before it can be transmitted on next link     ▪ one-hop transmission delay
+▪ End-end delay: 2L/R (above), assuming zero             = 0.1 msec
+  propagation delay (more on delay shortly)
+
+                                                                              Introduction: 1-33
+Packet-switching: queueing delay, loss
+                    R = 100 Mb/s
+            A                                                C
+
+
+                                                            D
+                B                        R = 1.5 Mb/s
+                                                                  E
+                          queue of packets
+                        waiting for output link
+
+
+  Packet queuing and loss: if arrival rate (in bps) to link exceeds
+  transmission rate (bps) of link for a period of time:
+  ▪ packets will queue, waiting to be transmitted on output link
+  ▪ packets can be dropped (lost) if memory (buffer) in router fills
+    up
+
+                                                                       Introduction: 1-34
+  Two key network-core functions
+
+                                    routing                Routing:
+                                   algorithm
+Forwarding:                   local forwarding table
+                                                           ▪ global action:
+                                header       output          determine source-
+▪ local action:                  value
+                                     0100   3 link
+                                                             destination paths
+                                     0101   2
+  move arriving                      0111   2
+                                                             taken by packets
+                                     1001   1
+  packets from
+  router’s input link                                      ▪ routing algorithms
+  to appropriate                                       1
+  router output link                            3 2
+
+
+
+
+                  destination address in arriving
+                  packet’s header
+
+
+                                                                         Introduction: 1-35
+     L2 vs. L3 – Bridging/Switching vs.
+                   Routing
+• Bridging is an L2 decision; Routing is L3
+• Bridging doesn’t change the packet; routing will rewrite the MAC
+  address
+• Both require a forwarding decision, to determine destination port
+• 802.1d MAC learning is done for both bridged and routed packets.
+• Bridging and routing are both switching
+• Modern Ethernet switches provide both switching (L2) and routing (L3)
+  capabilities by a software command (e.g., switchport vs. no
+  switchport in Cisco IOS)
+ Unicast, Broadcast and Multicast
+• Unicast: transmission of a data package or an
+  audiovisual signal to a single recipient.
+• Broadcast: transmitting a packet that will be
+  received by every device on the network
+• Multicast: is group communication where data
+  transmission is addressed to a group of
+  destination computers simultaneously. Multicast
+  can be one-to-many or many-to-many
+  distribution
+SWITCHING IN THE ENTERPRISE
+                 What is Switching?
+• A “switch” is a hard-wired connection between 2 wires
+• A switch in a network device is a nailed-down connection between
+  input and output
+• A packet is switched if the forwarding decision is pre-determined, i.e.
+  trivial per-packet processing necessary
+• Switching in packet world implies label switching
+• Label switching (ATM) was an early h/w forwarding implementation
+• Switching therefore came to mean forwarding in h/w, as opposed to
+  s/w
+• Switching has morphed into a marketing term
+                What is a VLAN?
+• Virtual LAN (VLAN) – a group of interfaces on one or more
+  LANs that are configured to communicate as if they were
+  attached to the same wire, when in fact they are located on a
+  number of different LAN segments:
+• VLANs are logical partitions of flooding domains
+• Many different ways to partition VLANs.
+Some examples are:
+   – MAC address
+   – Port
+   – Protocol
+     Multilayer Switching
+  Concepts Virtual LAN (VLAN)
+VLAN = Broadcast Domain
+
+                                       Collision
+                                       Domain
+ 1                                 3
+                                       Broadcast
+     VLAN 1               VLAN 2       Domain
+
+ 2                                 4   STP
+                                       Domain
+
+
+
+
+               X
+              VLAN architecture
+• VLAN Port Types (generally)
+   – Port based vlans (switchport mode access)
+   – Tagged vlans (dot1q/802.1q) (switchport mode trunk)
+
+
+
+
+• VLAN numbers - maximum number of VLANs on a given
+  Ethernet network is 4,094 (4,096 values provided by the 12-
+  bit VID field minus reserved values 0x000 and 0xFFF
+• Forwarding between VLANs (SVI)
+• Management Domain (STP domain)
+                    VLAN Trunk
+• A port which carries the traffic of multiple VLANs through
+  the use of encapsulation or other explicit technique.
+  Examples are ISL, IEEE802.1q, LANE
+• Normally used as a link between forwarding devices such
+  as switches and routers
+• Each frame transmitted on a trunk link is "tagged" as
+  belonging to one and only one VLAN
+                      IEEE 802.1q
+• AKA, “dot1q”
+• 4 byte “Tag” inserted after the regular Ethernet SA and
+  before EtherType/Length field
+• First 2 bytes shows a value of 0x8100; serves as a 802.1q
+  EtherType
+• Next 16 bits encapsulate:
+   – 12-bit VLAN ID
+   – 3 bits of priority
+   – 1bit of Canonical Format Identifier (CFI) - compatibility
+     between Token Ring type and Ethernet type networks
+             IEEE 802.1q cont’d
+• Both tagged and untagged frames are allowed on dot1q
+• Untagged frames transmitted and received on dot1q are
+  associated with the Native VLAN
+• Null VLAN id with priority tagged frames are considered
+  as untagged frames
+             VLAN Identification
+• Both for management purposes and as a part of the
+  encapsulations used on trunk links, VLANs need to be
+  identified - numbers or ASCII names
+• All the VLAN ids and names make up a VLAN database
+• Plug-n-Play: a new VLAN needs to be created/configured
+  on only one device in the network, and the information is
+  automatically learned by all the other devices
+                 Layer 2 Features
+             VLAN Trunk Protocol (VTP)
+•   VTP is a Layer 2 messaging protocol that maintains VLAN configuration
+    consistency by managing the addition, deletion, and renaming of VLANs on a
+    network-wide basis
+•   Switches must be in the same VTP domain to share VLAN information
+•   VTP mode transparent is recommended in DCs
+•   VTP communicates VLAN database of names and ids and NOT membership
+• Trunk is automatically member of all VLANs in the VTP database
+
+
+                Switch-1(config-if)#vlan 10
+                                          VTP Domain is DCN→
+
+
+                                              VLAN 10 →
+                               Switch-1                         Switch-2
+                      VTP Modes
+• Server - default mode
+   – stores VLAN database in NVRAM; transmits VTP
+     advertisements
+• Client
+   – similar to server mode except NVRAM storage
+   – at start up, no VTP advertisement transmission until it hears
+     from network
+• Transparent
+   – VTP is disabled; VLAN database used locally
+                    Layer 2 Features
+                     EtherChannel
+•   A logical aggregation of similar
+    links (up to 8)—
+    10/100/1000/10GE ports
+•   Operates between switches,
+    routers, and certain vendors’
+    NICs                                EtherChannel
+•   Channel always point-to-point
+    and viewed as one logical link by
+    protocols
+•   Known Distributed Etherchannel
+    and Classic Cards/DFC IO cards
+    issues in Cat6500
+•   Two flavors: Cisco’s PAgP and
+    IEEE 802.3ad—
+    we support both
+                               Layer 2 Features
+                                Ethernet Trunk
+•   Most LAN topologies consist of
+    multiple VLANs
+•   How to carry multiple VLANs on a
+    single physical link, while maintaining
+    isolation?
+•   Trunking Protocols:
+     –   IEEE 802.1q
+     –   ISL (Cisco Proprietary)
+                                                  X
+
+
+
+
+                                              10 VLANS
+             Layer 3 Features
+      Switched Virtual Interface (SVI)
+• Software-based virtual interface
+• Configure SVIs for any VLANs for which you
+  want to route traffic
+• SVI VLAN1 is created by default
+
+            VLAN10
+                                  Fa0/1
+                                                       5.0.0.1
+                                  Fa0/2
+              3.0.0.6             Fa0/3             Fa0/5
+                        3.0.0.8
+                                          vlan10                  5.0.0.4
+                                          3.0.0.1
+                                                            SVI
+                    Layer 3 Features
+           Switched Virtual Interface (SVI) /Routed Port Configuration
+
+             VLAN10
+                                     Fa0/1
+                                                          5.0.0.1
+                                     Fa0/2
+               3.0.0.6               Fa0/3             Fa0/5
+                           3.0.0.8
+                                             SVI 10                 5.0.0.4
+                                             3.0.0.1
+
+     SVI                                        Routed Port
+!                                        !
+interface Vlan10                         interface FastEthernet0/5
+ ip address 3.0.0.1 255.0.0.0             no switchport
+end                                       ip address 5.0.0.1 255.0.0.0
+                                         end
+              Layer2 Forwarding
+
+• Unlike IGPs (Interior Gateway Layer3 Routing
+  Protocols), Layer2 switching does not have a protocol
+  to setup forwarding tables
+• Layer2 Forwarding table (CAM table/MAC table) is
+  build by watching source MAC address in data
+  packets
+• Layer2 Forwarding happens based on destination
+  MAC, if entry not present in CAM then Unknown
+  Unicast flooding is used
+                      Spanning Tree
+• The Spanning Tree Protocol (STP) is a network protocol that builds a
+  logical loop-free topology for Ethernet networks. The basic function
+  of STP is to prevent bridge loops and the broadcast radiation that
+  results from them. Spanning tree also allows a network design to
+  include backup links to provide fault tolerance if an active link fails.
+• As the name suggests, STP creates a spanning tree within a network
+  of connected layer-2 bridges, and disables those links that are not
+  part of the spanning tree, leaving a single active path between any
+  two network nodes. STP is based on an algorithm that was invented
+  by Radia Perlman while she was working for Digital Equipment
+  Corporation.[1][2]
+• In 2001, the IEEE introduced Rapid Spanning Tree Protocol (RSTP) as
+  802.1w. RSTP provides significantly faster spanning tree convergence
+  after a topology change, introducing new convergence behaviors and
+  bridge port roles to do this. RSTP was designed to be backwards-
+  compatible with standard STP.
+Spanning Tree Standards and Features
+                Spanning Tree Toolkit, 802.1D, 802.1s, 802.1w
+
+           A
+
+                                                                              B
+
+
+•   802.1D/1998: legacy standard for bridging and Spanning Tree (STP)
+•   802.1D/2004: updated bridging and STP standard; includes 802.1s, 802.1t,
+    and 802.1w
+•   802.1s: Multiple Spanning Tree Protocol (MSTP)—maps multiple VLANs into the
+    same Spanning Tree instance
+•   802.1t: MAC address reduction/extended system ID—moves some BPDU
+    bits to high-numbered VLANs from the priority field, which constrains the possible
+    values for bridge priority; unique “MAC” per chassis not port
+•   802.1w: Rapid Spanning Tree Protocol (RSTP)—improved convergence
+    over 1998 STP by adding roles to ports and enhancing BPDU exchanges
+•   Cisco Features: Per VLAN Spanning Tree (PVST), PVST+, UpLinkFast, BackboneFast,
+    BPDU Guard, RootGuard, LoopGuard, UDLD
+    Algoryhme by Radia Perlman
+I think that I shall never see
+A graph more lovely than a tree.
+A tree whose crucial property
+Is loop-free connectivity.
+A tree that must be sure to span
+So packets can reach every LAN.
+First, the root must be selected.
+By ID, it is elected.                    Just don't call her
+Least-cost paths from root are traced.   the mother of the
+In the tree, these paths are placed.     internet
+A mesh is made by folks like me,
+Then bridges find a spanning tree.
+                     Spanning Tree Features
+•   PortFast*: bypass listening-learning phase for   Root     Distribution
+    access port                                                Switches
+•   UplinkFast: three to five seconds convergence
+    after link failure                                      F            F
+                                                      Si                     Si
+•   BackboneFast: cuts convergence time by
+    Max_Age for indirect failure
+•   LoopGuard*: prevents alternate                   F                       F
+    or root port from becoming designated in
+    absence of BPDUs
+•   RootGuard*: prevents external switches from
+    becoming root
+•   BPDUGuard*: disable PortFast enabled port if a
+    BPDU is received
+•   BPDUFilter*: do not send or receive BPDUs on                         Wiring
+    PortFast-enabled ports
+                                                              F      B   Closet
+                                                                         Switch
+
+
+
+
+      *Also Supported with MST and Rapid PVST+
+          Spanning Tree Scalability
+                      Spanning Tree Protocol Scaling
+                                                 RPVST+                  PVST+
+                          MST (Multiple       (Rapid per-VLAN          (Per-VLAN
+                         Spanning Tree)        spanning tree)         spanning tree)
+
+Total Active STP       50,000 total          10,000 total          13,000 total
+Logical Interfaces
+
+Total Virtual Ports    6,000 per switching   1,800 per switching   1,800 per switching
+per LineCard           module                module                module
+Design Model with Layer 2 Access
+               Looped Design (V-Shaped Topology)
+•   VLANs are extended
+    between aggregation              Primary Root            Secondary Root
+    switches, creating the           Primary HSRP            Secondary HSRP
+    looped topology
+•   Spanning Tree is used to                     F                F
+                                                     F        F
+    prevent actual loops                         .1Q Trunk
+                                         F               F        F
+    (Rapid PVST+, MST)                           F F               F F F
+•   Redundant path exists
+    through a second uplink    F B           F       B        F B          F   B
+    that is blocking
+•   The backup link goes
+    forwarding when the
+    primary link is lost
+Design Model with Layer 2 Access
+             Loop Free Design (U-Shaped Topology)
+•   Each pair of access switches                      DC Core
+    are assigned a set of VLANs
+    specific
+    to that pair
+                                                  Layer 3 Link
+•   No VLANs are trunked
+    between aggregation
+    switches                           VLAN 10                   VLAN 20
+•   Spanning Tree is enabled
+    but no port is blocking
+•   All links are forwarding
+•   NIC teaming and clustering
+    can be supported within
+    access layer modules            10.10.10.0                        10.10.20.0
+                                   VLAN 10       Gateway 10.10.10.1
+                                   VLAN 20       Gateway 10.10.20.1
+                  Linux bonding driver
+•   The Linux bonding driver[10] provides a method for aggregating multiple network
+    interface controllers (NICs) into a single logical bonded interface of two or more so-
+    called (NIC) slaves. The majority of modern Linux distributions come with a Linux kernel
+    which has the Linux bonding driver integrated as a loadable kernel module
+
+IEEE 802.3ad Dynamic link aggregation (802.3ad, LACP)
+•      Creates aggregation groups that share the same speed and duplex settings. Utilizes all
+    slave network interfaces in the active aggregator group according to the 802.3ad
+    specification. This mode is similar to the XOR mode above and supports the same
+    balancing policies. The link is set up dynamically between two LACP-supporting peers.
+• https://wiki.linuxfoundation.org/networking/bonding
+LAYER 3: IP ROUTING
+OSI vs. TCP
+
+              GET /index.html HTTP/1.1\r\n
+              Host: www-net.cs.umass.edu\r\n
+              User-Agent: Firefox/3.6.10\r\n
+              Accept: text/html,application/xhtml+xml\r\n
+              Accept-Language: en-us,en;q=0.5\r\n
+              Accept-Encoding: gzip,deflate\r\n
+              Accept-Charset: ISO-8859-1,utf-8;q=0.7\r\n
+              Keep-Alive: 115\r\n
+              Connection: keep-alive\r\n
+              \r\n
+                             TCP vs. UDP
+•   UDP uses a simple connectionless         • TCP provides reliable, ordered,
+    communication model with a                 and error-checked delivery of a
+    minimum of protocol mechanism              stream of octets (bytes) between
+    that emphasizes reduced latency            applications running on hosts
+    over reliability                           communicating via an IP network
+•   UDP provides checksums for data          • Major internet applications such
+    integrity, and port numbers for            as the World Wide Web, email,
+    addressing different functions at the
+    source and destination of the              remote administration, and file
+    datagram                                   transfer rely on TCP
+•   UDP has no handshaking dialogues,        • TCP Sliding Window protocol
+    and thus exposes the user's program        allows reliable in-order delivery or
+    to any unreliability of the underlying     packets by buffering and queueing
+    network                                    acknowledgment packets.
+•   There is no guarantee of delivery,         (animation)
+    ordering, or duplicate protection
+                          IGP vs. EGP
+•   An AS (Autonomous System) is a single SP’s network
+•   The IGP protocols in use today are: RIP/RIPNG, IGRP, EIGRP, IS-IS, OSPF
+•   There is only 1 EGP: BGP
+•   IGP’s route with an AS or enterprise
+•   EGP’s route between AS’s
+                          IGP Overview
+•   RIP/RIPNG: oldest, in legacy systems, easiest to implement, most known,
+    employs ‘hop count’ as a routing metric. Prevents routing loops by
+    implementing a limit on the number of hops allowed in a path from source to
+    destination.
+•   OSPF: the protocol-of-choice for enterprises - It uses a link state routing (LSR)
+    algorithm and falls into the group of interior gateway protocols (IGPs),
+    operating within a single autonomous system (AS). It is defined as OSPF
+    Version 2 in RFC 2328 (1998) for IPv4.
+•   IS-IS: not as well known in the enterprise, but a lot of SP’s prefer it in their
+    networks. It is architecturally similar to OSPF (also link-state based), but is
+    quite different in implementation.
+•   IGRP: proprietary Cisco, being phased out
+•   EIGRP: proprietary Cisco, still popular. Based in ‘improved’ distance vector
+    algorithm called ‘DUAL’: Diffusing Update Algorithm (ensures that a given
+    route is recalculated globally whenever it might cause a routing loop)
+    Distance Vector vs. Link State Routing
+•   "Distance Vector" and "Link State" are terms used to describe routing protocols which are used by
+    routers to forward packets between networks.
+•   The purpose of any routing protocol is to dynamically communicate information about all network
+    paths used to reach a destination and to select the from those paths, the best path to reach a
+    destination network.
+•   DISTANCE VECTOR
+     Determines the best route for data packets based on distance
+      Distance
+      – Distance is the cost of reaching a destination, usually based on the number of hosts the path passes
+          through, or the total of all the administrative metrics assigned to the links in the path.
+      Vector
+      – From the standpoint of routing protocols, the vector is the interface traffic will be forwarded out in order to
+          reach an given destination network along a route or path selected by the routing protocol as the best path
+          to the destination network.
+•   LINK STATE
+     Link State protocols track the status and connection type of each link and produces a calculated metric based on
+     these and other factors, including some set by the network administrator. Each node constructs a map of the
+     connectivity to the network, in the form of a graph, showing which nodes are connected to which other nodes.
+     Each node then independently calculates the next best logical path from it to every possible destination in the
+     network. Each collection of best paths will then form each node's routing table.
+         Classful vs. Classless Routing
+•   First implementation of IP had fixed class A, B, C, D subnet sized.
+•   Subnetting allows Class A addresses to be subdivided into < 24 bit subnets
+•   Classless routing is subnetting + almost complete elimination of A,B,C,D distinctions
+Classful routing protocols do not send subnet mask information with their routing
+updates.
+•   A router running a classful routing protocol will react in one of two ways when receiving a
+    route:
+     –   If the router has a directly connected interface belonging to the same major network, it will apply
+         the same subnet mask as that interface.
+     –   If the router does not have any interfaces belonging to the same major network, it will apply the
+         classful subnet mask to the route
+•   Examples of classful routing protocols include RIPv1 and IGRP.
+Classless routing protocols do send the subnet mask with their updates.
+     –   Variable Length Subnet Masks (VLSMs) are allowed when using classless routing protocols.
+•   Examples of classless routing protocols include RIPv2, EIGRP, OSPF, and IS-IS
+
+     https://supportforums.cisco.com/legacyfs/online/legacy/6/6/3/15371366-
+     Classful%20vs%20Classless%20Routing.pdf
+           CIDR, Classless Inter-Domain Routing
+•    CIDR is an IP addressing scheme that improves the allocation of IP addresses.
+     It replaces the old system based on classes A, B, and C
+•    Extends the life of IPv4 + slow the growth of routing tables.
+•    The classful routing system included classes A, B, and C:
+
+      Class A – Over 16 million host identifiers
+      Class B – 65,535 host identifiers
+      Class C – 254 host identifiers
+
+CIDR is based on variable-length subnet masking (VLSM)                                              Example
+                                                                                                    CIDR to IP Range
+•    Allows it to define prefixes of arbitrary lengths making it much more efficient
+     than the old system                                                                            Result
+•    CIDR addresses are composed of two sets of numbers:                                            CIDR Range 192.168.128.0/28
+       –    Network address is written as a prefix, like you would see a normal IP address (e.g.    Netmask        255.255.255.240
+            192.168.128.0)                                                                          Widlcard Bits 0.0.0.15
+       –    The second part is the suffix which indicates how many bits are in the entire address   First IP 192.168.128.0
+            (e.g. /28).                                                                             Last IP 192.168.128.15
+                                                                                                    Total Host     16
+Putting it together, a CIDR IP address would look like the following:
+
+      192.168.128.0/28
+
+•    CIDR Calculation tool
+                                         RFC 1918
+    • The Internet Engineering Task Force (IETF) has
+      directed the Internet Assigned Numbers
+      Authority (IANA) to reserve the following IPv4
+      address ranges for private networks:[1](p4)
+                                                                                             classful
+               IP address    number of    largest CIDR block (subnet   host id
+RFC1918 name                                                                     mask bits   description[Note
+               range         addresses    mask)                        size                  1]
+
+
+
+               10.0.0.0 –                                                                    single class A
+24-bit block                  16777216    10.0.0.0/8 (255.0.0.0)       24 bits   8 bits
+               10.255.255.255                                                                network
+                                                                                             16 contiguous
+               172.16.0.0 –               172.16.0.0/12
+20-bit block                  1048576                                  20 bits   12 bits     class B
+               172.31.255.255             (255.240.0.0)
+                                                                                             networks
+               192.168.0.0 –                                                                 256 contiguous
+                                          192.168.0.0/16
+16-bit block   192.168.255.25 65536                                    16 bits   16 bits     class C
+                                          (255.255.0.0)
+               5                                                                             networks
+            Routing Protocol Algorithms
+•   RIP/RIPNG: one of the oldest distance-vector routing protocols which employ the hop count as
+    a routing metric. RIP prevents routing loops by implementing a limit on the number of hops
+    allowed in a path from source to destination.
+•   OSPF: is a link state routing (LSR) algorithm and falls into the group of interior gateway
+    protocols (IGPs), operating within a single autonomous system (AS). It uses Dijkstra's algorithm
+    for computing the best path through the network.
+•   IS-IS: is a link-state routing protocol, operating by reliably flooding link state information
+    throughout a network of routers. Each IS-IS router independently builds a database of the
+    network's topology, aggregating the flooded network information. Like the OSPF protocol, IS-IS
+    uses Dijkstra's algorithm for path computation. Packets (datagrams) are then forwarded, based
+    on the computed ideal path, through the network to the destination. - “the de facto standard
+    for large service provider network backbones."[3]
+•   IGRP: proprietary Cisco, being phased out
+•   EIGRP: proprietary Cisco, still popular. Based in ‘improved’ distance vector algorithm called
+    ‘DUAL’: Diffusing Update Algorithm (ensures that a given route is recalculated globally
+    whenever it might cause a routing loop)
+Internet approach to scalable routing
+
+aggregate routers into regions known as “autonomous
+systems” (AS) (a.k.a. “domains”)
+
+intra-AS (aka “intra-domain”):                inter-AS (aka “inter-domain”):
+routing among within same AS                    routing among AS’es
+(“network”)                                   ▪ gateways perform inter-domain
+▪ all routers in AS must run same intra-        routing (as well as intra-domain
+  domain protocol                               routing)
+▪ routers in different AS can run different
+  intra-domain routing protocols
+▪ gateway router: at “edge” of its own AS,
+  has link(s) to router(s) in other AS’es
+Interconnected ASes
+                                                      forwarding table configured by
+                                                      intra- and inter-AS routing
+                                                      algorithms
+                       Intra-AS       Inter-AS
+                       Routing        Routing          ▪ intra-AS routing determine entries for
+                             forwarding                  destinations within AS
+                                table
+                                                       ▪ inter-AS & intra-AS determine entries
+                                                          for external destinations
+
+     intra-AS
+       3c
+      routing3a     inter-AS routing                  2c
+                                                   intra-AS
+    3b                                           2a routing
+                                                          2b
+                      1c
+    AS3              intra-AS
+                  1a routing 1b                                AS2
+                      1d
+                                          AS1
+ Inter-AS routing: a role in intradomain forwarding
+▪ suppose router in AS1 receives             AS1 inter-domain routing must:
+  datagram destined outside of AS1:              1. learn which destinations reachable
+  • router should forward packet to                 through AS2, which through AS3
+    gateway router in AS1, but which             2. propagate this reachability info to all
+    one?                                            routers in AS1
+
+
+
+             3c
+                  3a                                                other
+                                                  2c
+           3b                               2a                      networks
+                                                       2b
+                            1c
+           AS3
+other                  1a        1b                         AS2
+networks
+                            1d
+                                      AS1
+Intra-AS routing: routing within an AS
+most common intra-AS routing protocols (AKA, IGP):
+▪ RIP/RIPng for IPv6: Routing Information Protocol [RFC 1723 / 2080]
+  • classic DV: DVs exchanged every 30 secs
+  • no longer widely used
+▪ EIGRP: Enhanced Interior Gateway Routing Protocol
+  • DV based
+  • very low usage of network resources during normal operation; only hello packets are
+    transmitted on a stable network
+  • when a change occurs, only routing table changes are propagated, not the entire
+    routing table; this reduces the load the routing protocol itself places on the network
+  • rapid convergence times for changes in the network topology (in some situations
+    convergence can be almost instantaneous)
+  • formerly Cisco-proprietary for decades (became open in 2013 [RFC 7868])
+▪ OSPF: Open Shortest Path First [RFC 2328]
+  • link-state routing
+  • widely used IGP in large enterprise networks
+▪ IS-IS: Open Shortest Path First [defined in ISO/IEC 10589:2002]
+  • link-state routing
+  • "de facto standard for large service provider network backbones” citation
+                                                                                  Network Layer: 5-76
+OSPF (Open Shortest Path First) routing
+▪ “open”: publicly available
+▪ classic link-state
+   • each router floods OSPF link-state advertisements (directly over IP
+     rather than using TCP/UDP) to all other routers in entire AS
+   • multiple link costs metrics possible: bandwidth, delay
+   • each router has full topology, uses Dijkstra’s algorithm to compute
+     forwarding table
+▪ security: all OSPF messages authenticated (to prevent malicious
+  intrusion)
+▪ To operate with IPv6 networks, the OSPF protocol was rewritten in
+  OSPF v3 (as specified in RFC 2740)
+
+
+                                                                    Network Layer: 5-77
+    Hierarchical OSPF
+    ▪ two-level hierarchy: local area, backbone.
+       • link-state advertisements flooded only in area, or backbone
+       • each node has detailed area topology; only knows direction to reach
+         other destinations
+                                                              autonomous system
+                                                              border router (ASBR):
+area border routers (ABR):                                    connects to other ASes
+“summarize” distances to                backbone
+destinations in own area,                                               backbone router:
+advertise in backbone                                                   runs OSPF limited
+                                                                        to backbone
+local routers:
+• flood LS in area only                                        area 3
+• compute routing within
+  area
+                                                   internal
+• forward packets to outside                       routers
+                             area 1
+  via area border router
+                                          area 2
+
+                                                                              Network Layer: 5-78
+        Internet inter-AS routing: BGP
+▪ BGP (Border Gateway Protocol): the de facto inter-domain routing
+  protocol
+   • “glue that holds the Internet together”
+▪ allows subnet to advertise its existence, and the destinations it can
+  reach, to rest of Internet: “I am here, here is who I can reach, and
+  how”
+▪ BGP provides each AS a means to:
+   •   eBGP: obtain subnet reachability information from neighboring ASes
+   •   iBGP: propagate reachability information to all AS-internal routers.
+   • determine “good” routes to other networks based on reachability
+     information and policy
+
+
+
+
+                                                                        Network Layer: 5-79
+                           BGP basics
+▪ BGP session: two BGP routers (“peers”) exchange BGP messages over
+  semi-permanent TCP connection:
+   • advertising paths to different destination network prefixes (BGP is a “path
+     vector” protocol)
+▪ when AS3 gateway 3a advertises path AS3,X to AS2 gateway 2c:
+   • AS3 promises to AS2 it will forward datagrams towards X
+                                                          AS 3         3b
+   AS       1b                                              3a              3c
+   1
+     1a           1c          AS 2                                     3d
+                                      2b
+            1d                                    BGP advertisement:
+                               2a           2c                                                  X
+                                                  AS3, X
+                                      2d
+
+
+                                                                                 Network Layer: 5-80
+                 eBGP, iBGP connections
+A BGP
+session                                                                                  A BGP
+between                                             2b                                   session
+two BGP                                                                                  between
+peers is said                               2a               2c
+                                                              ∂                          two BGP
+                          1b                                                 3b
+to be an                                                                                 peers is said
+                                                     2d                                  to be an
+external        1a                  1c                                ∂
+                                                                      3a            3c
+BGP (eBGP)                                                                               internal
+                                                   AS 2                                  BGP (iBGP)
+session if                1d                                                 3d
+the BGP                                                                                  session if
+                          AS 1                   eBGP connectivity           AS 3        the BGP
+peers are in
+                                                 logical iBGP connectivity               peers are in
+different
+autonomous                                                                               the same
+systems (AS)                   gateway routers run both eBGP and iBGP protocols
+                                                                                         autonomous
+                     1c
+The                                                                                      systems
+
+
+
+                                                                                          Network Layer: 5-81
+                   BGP messages
+▪ BGP messages exchanged between peers over TCP connection
+▪ BGP messages:
+ • OPEN: opens TCP connection to remote BGP peer and authenticates
+   sending BGP peer
+ • UPDATE: advertises new path (or withdraws old)
+ • KEEPALIVE: keeps connection alive in absence of UPDATES; also ACKs
+   OPEN request
+ • NOTIFICATION: reports errors in previous msg; also used to close
+   connection
+
+
+                                                               Network Layer: 5-82
+Why different Intra-, Inter-AS routing ?
+policy:
+▪ inter-AS: admin wants control over how its traffic routed, who
+  routes through its network
+▪ intra-AS: single admin, so policy less of an issue
+scale:
+ ▪ hierarchical routing saves table size, reduced update traffic
+performance:
+ ▪ intra-AS: can focus on performance
+ ▪ inter-AS: policy dominates over performance
+
+
+
+                                                                   Network Layer: 5-83
+BGP For Enterprise Networks
+Single-homed network
+• As your company
+  grows, you might have
+  additional offices to
+  connect to the
+  Internet. If these
+  offices are connected
+  in a similar fashion,
+  you will still be using
+  “Single-Homed”
+  implementation
+• You can use different
+  Service Providers to
+  connect different
+  branches, yet all your
+  connections will still
+  be “Single-Homed.”
+Multi-Homing
+Scenario 1 – Same PE / CE
+Scenario 2 – Different PEs / Single CE
+Scenario 3 – Different PEs and CEs
+Scenario 4 – Multiple ISPs
+QOS
+             Quality of Service (QoS)
+• Throughput: A minimum or average throughput, in bytes per second or
+  bits per second, for a given logical connection or traffic flow
+• Delay: The average or maximum delay. Also called latency
+• Packet Jitter: the variance in time delay between data packets
+• Error rate: the number of bit errors is the number of received bits of a
+  data stream over a communication channel that have been altered due
+  to noise, interference, distortion or bit synchronization errors.
+• Bit Error Rate or Bit Error Ratio (BER) is the number of bit errors divided
+  by the total number of transferred bits during a studied time interval
+• Packet loss: Measured as the percentage of packets that should have
+  been forwarded by a network but were not.
+• Priority: A network may offer a given number of levels of priority. The
+  assigned level for various traffic flows influences the way in which the
+  different flows are handled by the network (vs. Network Neutrality)
+• Availability: Expressed as a percentage of time available.
+How do packet loss and delay occur?
+packets queue in router buffers
+▪ packets queue, wait for turn
+▪ arrival rate to link (temporarily) exceeds output link capacity: packet loss
+
+                                       packet being transmitted (transmission delay)
+
+               A
+
+               B
+                                        packets in buffers (queueing delay)
+                         free (available) buffers: arriving packets
+                         dropped (loss) if no free buffers
+
+                                                                              Introduction: 1-95
+Packet delay: four sources
+             transmission
+     A                        propagation
+
+     B
+                nodal
+              processing queueing
+
+    dnodal = dproc + dqueue + dtrans + dprop
+
+ dproc: nodal processing     dqueue: queueing delay
+ ▪ check bit errors          ▪ time waiting at output link for transmission
+ ▪ determine output link     ▪ depends on congestion level of router
+ ▪ typically < msec
+
+
+                                                                         Introduction: 1-96
+Packet delay: four sources
+               transmission
+      A                              propagation
+
+      B
+                  nodal
+                processing queueing
+
+     dnodal = dproc + dqueue + dtrans + dprop
+ dtrans: transmission delay:                 dprop: propagation delay:
+ ▪ L: packet length (bits)                   ▪ d: length of physical link
+ ▪ R: link transmission rate (bps)           ▪ s: propagation speed (~2x108 m/sec)
+ ▪ dtrans = L/R                              ▪ dprop = d/s
+                        dtrans and dprop                       * Check out the online interactive exercises:
+                                                               http://gaia.cs.umass.edu/kurose_ross
+                        very different
+
+                                                                                            Introduction: 1-97
+“Real” Internet delays and routes
+▪ what do “real” Internet delay & loss look like?
+▪ traceroute program: provides delay measurement from
+  source to router along end-end Internet path towards
+  destination. For all i:
+  • sends three packets that will reach router i on path towards
+    destination (with time-to-live field value of i)
+  • router i will return packets to sender
+  • sender measures time interval between transmission and reply
+
+             3 probes         3 probes
+
+                   3 probes
+
+
+
+
+                                                                   Introduction: 1-98
+    Real Internet delays and routes
+            traceroute: gaia.cs.umass.edu to www.eurecom.fr
+                                                  3 delay measurements from
+                                                  gaia.cs.umass.edu to cs-gw.cs.umass.edu
+1 cs-gw (128.119.240.254) 1 ms 1 ms 2 ms                                               3 delay measurements
+2 border1-rt-fa5-1-0.gw.umass.edu (128.119.3.145) 1 ms 1 ms 2 ms
+3 cht-vbns.gw.umass.edu (128.119.3.130) 6 ms 5 ms 5 ms                                 to border1-rt-fa5-1-
+4 jn1-at1-0-0-19.wor.vbns.net (204.147.132.129) 16 ms 11 ms 13 ms                      0.gw.umass.edu
+5 jn1-so7-0-0-0.wae.vbns.net (204.147.136.136) 21 ms 18 ms 18 ms
+6 abilene-vbns.abilene.ucaid.edu (198.32.11.9) 22 ms 18 ms 22 ms                     trans-oceanic link
+7 nycm-wash.abilene.ucaid.edu (198.32.8.46) 22 ms 22 ms 22 ms
+8 62.40.103.253 (62.40.103.253) 104 ms 109 ms 106 ms
+9 de2-1.de1.de.geant.net (62.40.96.129) 109 ms 102 ms 104 ms
+10 de.fr1.fr.geant.net (62.40.96.50) 113 ms 121 ms 114 ms                            looks like delays
+11 renater-gw.fr1.fr.geant.net (62.40.103.54) 112 ms 114 ms 112 ms                   decrease! Why?
+12 nio-n2.cssi.renater.fr (193.51.206.13) 111 ms 114 ms 116 ms
+13 nice.cssi.renater.fr (195.220.98.102) 123 ms 125 ms 124 ms
+14 r3t2-nice.cssi.renater.fr (195.220.98.110) 126 ms 126 ms 124 ms
+15 eurecom-valbonne.r3t2.ft.net (193.48.50.54) 135 ms 128 ms 133 ms
+16 194.214.211.25 (194.214.211.25) 126 ms 128 ms 126 ms
+17 * * *
+18 * * *                                                                             * means no
+19 fantasia.eurecom.fr (193.55.113.142) 132 ms 128 ms 136 ms                         response (probe
+            * Do some traceroutes from exotic countries at www.traceroute.org        lost, router not
+                                                                                     replying)
+                                                                                                         Introduction: 1-99
+Packet loss
+▪ queue (aka buffer) preceding link in buffer has finite capacity
+▪ packet arriving to full queue dropped (aka lost)
+▪ lost packet may be retransmitted by previous node, by source end
+  system, or not at all
+                                       buffer
+                                    (waiting area)      packet being transmitted
+                    A
+
+
+                        B
+                                             packet arriving to
+                                             full buffer is lost
+
+  * Check out the Java applet for an interactive animation on queuing and loss
+
+
+                                                                                   Introduction: 1-100
+ Throughput
+   ▪ throughput: rate (bits/time unit) at which bits are being sent from
+     sender to receiver
+      • instantaneous: rate at given point in time
+      • average: rate over longer period of time
+
+
+
+
+                        link capacity
+                        pipe  that can carry     linkthat
+                                               pipe     capacity
+                                                            can carry
+                          Rsfluid
+                             bits/sec
+                                  at rate          Rfluid
+                                                      c bits/sec
+                                                           at rate
+serverserver,
+         sendswith
+                 bits
+ (fluid)                    (Rs bits/sec)           (Rc bits/sec)
+      fileinto
+            of Fpipe
+                 bits
+ to send to client
+
+                                                                        Introduction: 1-101
+Throughput
+ Rs < Rc What is average end-end throughput?
+
+              Rs bits/sec            Rc bits/sec
+
+
+ Rs > Rc What is average end-end throughput?
+
+              Rs bits/sec             Rc bits/sec
+
+
+    bottleneck link
+  link on end-end path that constrains end-end throughput
+
+
+                                                            Introduction: 1-102
+Throughput: network scenario
+                                       ▪ per-connection end-
+            Rs                           end throughput:
+     Rs                    Rs            min(Rc,Rs,R/10)
+                                       ▪ in practice: Rc or Rs is
+                     R                   often bottleneck
+    Rc                      Rc
+               Rc
+                                        * Check out the online interactive exercises for more
+                                        examples: http://gaia.cs.umass.edu/kurose_ross/
+
+    10 connections (fairly) share
+ backbone bottleneck link R bits/sec
+
+
+                                                                                           Introduction: 1-103
+             Datacenter Billing
+• Committed Information Rate (CIR)
+  – CIR is a guarantee that the port will always have the
+    bandwidth you’re paying for available to it
+  – Traditional TDM circuits such as Frame Relay use this
+    method for provisioning so a customer always knows they
+    are going to get
+  – Has a hard cap without any allowance for bursting
+  – This allows the ISP to tightly control the amount of
+    bandwidth entering and leaving their network, which is
+    required on large broadband networks where a given
+    segment is likely oversubscribed rather than
+    overprovisioned
+  – Often Asymmetric B/W (Up/Down)
+      P95: 95th Percentile Metering
+• P95 is a bandwidth usage metering scheme that allows a
+  customer to burst beyond their committed base rate, and still
+  provides the carrier with the ability to scale their billing with
+  the cost of the infrastructure and transit commits (if any)
+• Carriers sample the amount of data transferred on a
+  customer’s port(s) every 5 minutes and use that value to derive
+  a data rate (typically in megabits per second or Mbps) for that
+  5 minute interval
+BREAK
+Modern Datacenter Networks
+                Router/Switch Hardware
+•   To provide performance required by modern enterprises, networking devices use specialized
+    hardware and components
+•   Content-addressable memory (CAM) is a special type of computer memory used in certain very-
+    high-speed searching applications
+     –   when a network switch receives a data frame from one of its ports, it updates an internal table with the
+         frame's source MAC address and the port it was received on. It then looks up the destination MAC address
+         in the table to determine what port the frame needs to be forwarded to, and sends it out on that port. The
+         MAC address table is usually implemented with a binary CAM so the destination port can be found very
+         quickly, reducing the switch's latency
+•   Ternary CAMs (TCAM) is a special type of CAM, used to speed up searches - A MAC Address is
+    always an exact match and uses Binary CAM, but matching an IP Route or Access List requires
+    partial matching
+     –   In network devices where each address has two parts: (network prefix, host address), routing is done by
+         consulting a routing table which contains each known destination network prefix, the associated network
+         mask, and the information needed to route packets to that destination
+     –   The term “ternary” refers to the memory's ability to store and query data using three different inputs: 0, 1
+         and X. The “X” input, which is often referred to as a “don’t care” or “wildcard” state, enables TCAM to
+         perform broader searches based on pattern matching, as opposed to binary CAM, which performs exact-
+         match searches using only 0s and 1s
+     –   TCAM is commonly found in networking equipment, such as high-performance routers and switches, to
+         increase the speed of route look-up, packet classification, packet forwarding and access control list-based
+         commands by enabling search on variable length prefixes
+
+•   https://etherealmind.com/basics-what-is-ternary-content-address-memory-tcam/
+   Management, Control Plane & Data Plane
+Control Plane                                                Data Plane
+•   Makes decisions about where traffic is sent              •   Also known as Forwarding Plane
+•   Control plane packets are destined to or                 •   Forwards traffic to the next hop along the path
+    locally originated by the router itself                      to the selected destination network according
+•   The control plane functions include the                      to control plane logic
+    system configuration, management, and                    •   Data plane packets go through the router
+    exchange of routing table information                    •   The routers/switches use what the control
+•   The route controller exchanges the                           plane built to dispose of incoming and outgoing
+    topology information with other routers                      frames and packets
+    and constructs a routing table based on a
+    routing protocol, for example, RIP, OSPF or
+    BGP
+•   Control plane packets are processed by the
+    router to update the routing table
+    information.
+•   It is the Signalling of the network
+•   Since the control functions are not
+    performed on each arriving individual
+    packet, they do not have a strict speed
+    constraint and are less time-critical
+
+
+       http://sdntutorials.com/difference-between-control-plane-and-data-plane/
+                             Clos networks
+•   First researched in the mid-1950s as a method to switch
+    telephone calls. Clos networks evolved into crossbar
+    topologies and eventually into chassis-based Ethernet
+    switches using a crossbar switching fabric. Now Clos
+    networks are being used in modern data center networking
+    architectures to achieve high performance and resiliency
+•   Charles Clos was a researcher at Bell Laboratories in the
+    1950s. He published a paper titled "A Study of Non-blocking
+    Switching Networks" in the Bell System Technical Journal in
+    1953
+•   Clos networks evolved into crossbar topologies and
+    eventually into chassis-based Ethernet switches using a
+    crossbar switching fabric
+•   Now Clos networks are being used in modern data center
+    networking architectures to achieve high performance and
+    resiliency
+•   Crossbar fabrics fell out of favor because they were subject
+    to Head Of Line (HOL) blocking due to input queue
+    limitations. Over time, Ethernet switches were developed
+    that had input and output queues on all the interfaces
+•   Modern Ethernet switches have more advanced fabric
+    technologies, output queuing and priority-based flow control
+    so they can now achieve non-blocking performance
+
+              https://www.networkworld.com/article/2226122/cisco-subnet/clos-networks--what-s-old-is-new-again.html
+     Traditional Data Center Architecture
+•      Modern Ethernet switches have more advanced fabric technologies, output
+       queuing and priority-based flow control so they can now achieve non-blocking
+       performance. With these technical enhancements, switches can now support
+       guaranteed bandwidth connectivity for protocols like Fiber Channel over Ethernet
+       (FCoE) using 10 Gigabit Ethernet linksues on all the interfaces
+•      the "fat tree" model
+
+
+
+
+    The problem with traditional networks built using the spanning-tree protocol or layer-3 routed core networks is
+    that a single "best path" is chosen from a set of alternative paths. All data traffic takes that "best path" until the
+    point that it gets congested then packets are dropped. The alternative paths are not utilized because they
+    topology algorithm deemed them to be less desirable or removed to prevent loops from forming.
+         Leaf/Spine Clos Architecture
+•   Clos networks have now made their second reappearance in modern data center
+    switching topologies
+•   Rather than being a fabric within a single device, the Clos network now manifests
+    itself in the way that the switches are interconnected
+•   Data center networks now comprised of top of rack (ToR) switches are the leaf
+    switches attached to the core switches which represent the spine
+•   Leaf switches are not connected to each other and spine switches only connect to
+    the leaf switches (or an upstream core device)
+•   In this Spine-Leaf architecture, the number of uplinks from the leaf switch equals
+    the number of spine switches. Similarly, the number of downlinks from the spike
+    equal the number of leaf switches.
+    Commercial Clos Implementations
+•   Transparent Interconnect of Lots of Links (TRILL) is a layer-2 data center protocol
+    that creates flat networks on top of a layer-3 routed network for the purposes of
+    simplified server networking
+•   Cisco's implementation of FabricPath is an extension of the TRILL standard. Cisco
+    data center switches like Nexus 7000 switches are connected in a Clos network to
+    Nexus 5000 and/or Nexus 2000 switches and FabricPath can be run within that
+    data center and to connect to other data centers
+•   Cisco ACI Fabric consists of spine and leaf switches that are connected in a Clos
+    topology
+•   Juniper's QFabric System is actually not TRILL-based, but instead utilizes an interior
+    fabric protocol developed by Juniper that is based on IEEE RFC1142, otherwise
+    known as the IS-IS routing protocol
+•   Brocade Virtual Cluster Switching (VCS) Fabric is their implementation of the TRILL
+    standard that allows for a Clos network topology to utilize multiple links
+•   Arista Spline architecture where the terms leaf and spine are combined into a new
+    word that represents a collapsed architecture that uses a single tier
+                     Example: Cisco ACI
+•   ACI fabric decouples the tenant
+    endpoint address, its identifier, from
+    the location of the endpoint that is
+    defined by its locator or VXLAN
+    tunnel endpoint (VTEP) address
+•   Forwarding within the fabric is
+    between VTEPs
+•   Mapping of the internal tenant MAC
+    or IP address to a location is
+    performed by the VTEP using a
+    distributed mapping database
+•   With this model, we can have a full
+    mesh, loop-free topology without
+    the need to use the spanning-tree
+    protocol to prevent loops
+Example Continued.. (more later)
+           Other Implementations
+• Cisco's implementation of FabricPath is an extension of the TRILL
+  standard. Cisco data center switches like Nexus 7000 switches are
+  connected in a Clos network to Nexus 5000 and/or Nexus 2000
+  switches and FabricPath can be run within that data center and to
+  connect to other data centers
+• Juniper's QFabric System is actually not TRILL-based, but instead
+  utilizes an interior fabric protocol developed by Juniper that is
+  based on IEEE RFC1142, otherwise known as the IS-IS routing
+  protocol
+• Brocade Virtual Cluster Switching (VCS) Fabric is their
+  implementation of the TRILL standard that allows for a Clos
+  network topology to utilize multiple links
+• Arista Spline architecture where the terms leaf and spine are
+  combined into a new word that represents a collapsed architecture
+  that uses a single tier
+           Virtual Networking
+• A virtual network is a computer network that
+  consists, at least in part, of virtual network
+  links. A virtual network link is a link that does
+  not consist of a physical (wired or wireless)
+  connection between two computing devices
+  but is implemented using methods of network
+  virtualization
+    Virtual Networking Components
+•   Virtual NIC (VNIC)
+•   Virtual LAN (VLAN)
+•   Virtual Routing & Forwarding (VRF)
+•   Virtual Network Function (VNF)
+     –   Load Balancer
+     –   Firewall/VPN/Security
+     –   Switch
+     –   Router
+•   Virtual Private Network (VPN)
+
+•   User-network interface (UNI) – a demarcation point between the responsibility of
+    the service provider and the responsibility of the subscriber
+•   Network-to-network interface (NNI) – an interface that specifies signaling and
+    management functions between two networks
+•   Multiprotocol Label Switching (MPLS) – a type of data-carrying technique for
+    high-performance telecommunications networks. MPLS directs data from one
+    network node to the next based on short path labels rather than long network
+    addresses, avoiding complex lookups in a routing table.
+                                            L2 VPNs
+•   Virtual LANs (VLANs) on an IEEE 802.3 Ethernet network:
+     –   Dot1q (802.1Q)
+     –   Ethernet virtual circuits (EVC)
+     –   VLAN Trunking Protocol (VTP) –Virtual private LAN service (VPLS) – multiple sites in a single bridged domain
+         over a managed IP/MPLS network
+•   Pseudowire (PW) – end-to-end services across an MPLS network (Building block for VPLS)
+•   Virtual Private LAN Service (VPLS) – enables enterprises to link together their Ethernet-based
+    LANs from multiple sites via the infrastructure provided by their service provider. From the
+    enterprise perspective, the service provider's public network looks like one giant Ethernet LAN
+                             L3 VPN
+• Border Gateway Protocol (BGP) VPNs (RFC 2547)
+• Virtual Routing Forwarding instances constructed by Multiprotocol-Border
+  Gateway Protocol (MP-BGP) provide adequate routing separation on a
+  shared multi-service edge
+• Integration between MP-BGP and MPLS technology allows users to
+  maintain separation between traffic from multiple subscriber networks as
+  the traffic is switched through a single shared core
+• Enables Service Providers to offer any-to-any connectivity services that
+  can be implemented over either an MPLS or an IP infrastructure
+                    VPN Topology
+• Hub-and-Spoke - multiple VPN
+  routers (spokes) communicate
+  securely with a central VPN
+  router (hub)
+   – (DMVPN)
+
+
+
+
+• Point-to-Point VPN Topologies
+
+
+
+• Full Mesh VPN Topologies
+                    Layered Security
+Communication layers Security protocols
+
+
+Application layer       ssh, S/MIME, PGP, Kerberos, WSS
+
+Transport layer         TLS, [SSL]
+
+Network layer           IPsec
+
+Data Link layer         [PPTP, L2TP], IEEE 802.1X,
+                        IEEE 802.1AE, IEEE 802.11i
+Physical layer          (WPA2)
+                        Quantum Communications
+       VPN Encryption and Authentication
+Encryption
+•    Internet Protocol Security (IPsec) was initially developed by the Internet Engineering Task Force (IETF) for IPv6, which was required in all
+     standards-compliant implementations of IPv6 before RFC 6434 made it only a recommendation.[7] This standards-based security protocol is
+     also widely used with IPv4 and the Layer 2 Tunneling Protocol.
+       –    Its design meets most security goals: authentication, integrity, and confidentiality
+       –    IPsec uses encryption, encapsulating an IP packet inside an IPsec packet
+       –    De-encapsulation happens at the end of the tunnel, where the original IP packet is decrypted and forwarded to its intended destination
+•   Transport Layer Security (SSL/TLS) can tunnel an entire network's traffic (as it does in the OpenVPN project and SoftEther VPN project[8]) or
+    secure an individual connection. A number of vendors provide remote-access VPN capabilities through SSL. An SSL VPN can connect from
+    locations where IPsec runs into trouble with Network Address Translation and firewall rules
+•   Datagram Transport Layer Security (DTLS) – used in Cisco AnyConnect VPN and in OpenConnect VPN[9] to solve the issues SSL/TLS has with
+    tunneling over UDP.
+•   Microsoft Point-to-Point Encryption (MPPE) works with the Point-to-Point Tunneling Protocol and in several compatible implementations
+    on other platforms.
+•   Microsoft Secure Socket Tunneling Protocol (SSTP) tunnels Point-to-Point Protocol (PPP) or Layer 2 Tunneling Protocol traffic through an SSL
+    3.0 channel. (SSTP was introduced in Windows Server 2008 and in Windows Vista Service Pack 1.)
+•   Multi Path Virtual Private Network (MPVPN). Ragula Systems Development Company owns the registered trademark "MPVPN".[10]
+•   Secure Shell (SSH) VPN – OpenSSH offers VPN tunneling (distinct from port forwarding) to secure remote connections to a network or to
+    inter-network links. OpenSSH server provides a limited number of concurrent tunnels. The VPN feature itself does not support personal
+    authentication.[11][12][13]
+Authentication
+•   Tunnel endpoints must be authenticated before secure VPN tunnels can be established. User-created remote-access VPNs may use
+    passwords, biometrics, two-factor authentication or other cryptographic methods. Network-to-network tunnels often use passwords or
+    digital certificates. They permanently store the key to allow the tunnel to establish automatically, without intervention from the
+    administrator.
+ENTERPRISE WAN ARCHITECTURES
+Public enterprise WAN is managed
+ entirely by the service provider
+         Hybrid Overlay Enterprise WAN
+The hybrid overlay network lets the
+enterprise consolidate and control WAN
+resources where it makes financial and
+geographical sense
+
+For example, overlaying private WAN
+securely over the Internet to augment a
+carrier-provided private MPLS service.
+
+In a hybrid overlay network, regions
+with a high density of enterprise offices
+are aggregated onto an aggregation
+router that the enterprise controls.
+
+This aggregation router has a high-
+speed transport to the rest of the
+enterprise
+                  Private Enterprise WAN
+Often, the hybrid approach is
+not sufficient, and the enterprise
+wants to build and manage the
+entire MPLS network.
+
+In these solutions, the carrier
+provides core services to
+regional aggregation hubs and
+acts only as logical transport.
+
+The enterprise performs all
+MPLS, class of service, and other
+configurations.
+
+This model gives the greatest
+control to the enterprise, but
+often at great expense.
+                          WAN Aggregation
+In hybrid overlay and private enterprise WAN
+deployments, the key to the solution are the WAN
+aggregation routers
+• often co-located at the carrier office.
+• a key focus of the overall enterprise WAN
+    solution.
+
+WAN aggregation is a network architecture that
+consolidates multiple networks, such as the
+campus, branch, and data center networks, onto
+the enterprise WAN network.
+
+WAN aggregation stitches together networks and
+site types to enable seamless communication
+between the enterprise’s locations.
+                                Internet Edge
+The Internet edge acts as a centralized
+gateway for the enterprise, providing
+connectivity to the Internet for branch
+offices as well as enabling connection
+of remote workers and partners to
+enterprise resources.
+
+You can also use the Internet edge to
+provide:
+• Backup connectivity to the WAN for
+branch offices when the primary WAN
+connectivity fails.
+• Transport for remote workers to
+access the enterprise, either using
+software (SSL VPN) or hardware
+gateways (firewall with IPsec VPN).
+• Access to services the enterprise
+hosts.
+                           The Internet gateway
+The Internet edge module of the larger
+WAN aggregation solution provides cloud-
+grade routing and security to regional
+enterprise sites that require local Internet
+access.
+The local access either provides:
+• Direct Internet connection to the
+    remote sites, or it provides a transit
+    network to allow intra-enterprise
+    IPsec VPN connectivity.
+• The aggregation hub providing
+    Internet edge services is services
+    ready and can be easily configured
+    with services that enhance the
+    security of the enterprise remote
+    sites.
+• Services such as:
+      –   dynamic NAT
+      –   access lists to whitelist or blacklist-
+          specific destinations
+      –   stateful firewall and IDP services
+      –   active/active load balancing to
+          multiple ISPs
+NETWORK FUNCTIONS AND SERVICES
+• Domain Name System (DNS) is a
+  hierarchical decentralized naming
+  system for computers, services, or
+                                         DNS
+  other resources connected to the
+  Internet or a private network
+• DNS name resolution converts a
+  hostname (FQDN such as
+  www.example.com) into a IP
+  address (such as
+  10.114.236.103)
+• The most common types of records
+  stored in the DNS:
+    – Start of Authority (SOA)
+    – IP addresses: (A and AAAA)
+    – SMTP: mail exchangers (MX)
+    – Name servers (NS)
+    – Pointers for reverse DNS lookups
+      (PTR)
+    – Domain name aliases (CNAME)
+                                                      NTP
+•   Network Time Protocol (NTP) is a networking protocol for
+    clock synchronization between computer systems over packet-
+    switched, variable-latency data networks. In operation since
+    before 1985, NTP is one of the oldest Internet protocols in
+    current use
+•   intended to synchronize all participating computers to within a
+    few milliseconds of Coordinated Universal Time (UTC)
+•   NTP uses a hierarchical, semi-layered system of time sources.
+    Each level of this hierarchy is termed a stratum and is assigned
+    a number starting with zero for the reference clock at the top.
+     –   Stratum 0 – high-precision timekeeping devices such as atomic
+         clocks, GPS or other radio clocks
+     –   Stratum 1 – computers whose system time is synchronized to
+         within a few microseconds of their attached stratum 0 devices
+     –   Stratum 2 – computers that are synchronized over a network to
+         stratum 1 servers
+     –   Etc..
+•   The 64-bit timestamps used by NTP consist of a 32-bit part for
+    seconds and a 32-bit part for fractional second, giving a time
+    scale that rolls over every 232 seconds (136 years) and a
+    theoretical resolution of 2−32 seconds (233 picoseconds). NTP
+    uses an epoch of January 1, 1900 so the first rollover will be on
+    February 7, 2036
+                     Firewall
+• A Firewall is a network security device that monitors and controls
+  incoming and outgoing network traffic based on security rules or
+  algorithms
+• Generally categorized as network-based or host-based
+• Technology:
+    – First generation: packet filters based on rules (ACL).
+    – Second generation: stateful filters – tracks the operating state and
+      characteristics of network connections traversing it. The firewall is
+      configured to distinguish legitimate packets for different types of
+      connections. Only packets matching a known active connection are
+      allowed to pass the firewall
+    – Third generation: application layer
+        • IDS, ID mgmt., etc..
+        • Web Application Firewall (applies a set of rules to an HTTP conversation.
+          Generally, these rules cover common attacks such as cross-site scripting (XSS)
+          and SQL injection)
+        Access List
+• Blacklist
+   – Accept all data, except for what is explicitly blocked
+   – Tends to be more resource-intensive
+   – Lower maintenance, lower security
+• Whitelist
+   – Deny all data, except for what is explicitly allowed
+   – Inherently more secure than Blacklist, but higher
+     maintenance
+• NIST recommends the use of whitelisting in high-
+  risk security environments, where the integrity of
+  individual or connected systems is critical and takes
+  precedence over any restrictions that users might
+  suffer in their choice or access to software
+         Network Access Translation (NAT)
+NAT Concepts
+•   Inside and Outside Addresses
+     –   inside local address: This is the inside address as it is seen and
+         used within the organizational network.
+     –   inside global address: This is the inside address as it is seen
+         and used on the outside of the organizational network.
+     –   outside local address: This is the outside address as it seen and
+         used within the organizational network.
+     –   outside global address: This is the outside address as it is seen
+         and used on the outside of the organizational network.
+•   NAT Types
+     –   Static address translation (Static NAT): This type of NAT is used
+         when a single inside address needs to be translated to a single
+         outside address or vice versa.
+     –   Dynamic address translation (Dynamic NAT): This type of NAT
+         is used when an inside address (or addresses) need to be
+         translated to an outside pool of addresses or vice versa.
+     –   Overloading (Port Address Translation (PAT)): This type of NAT
+         is a variation on dynamic NAT. With dynamic NAT, there is
+         always a one to one relationship between inside and outside
+         addresses; if the outside address pool is ever exhausted, traffic
+         from the next addresses requesting translation will be dropped.
+         With overloading, instead of a one to one relationship, traffic is
+         translated and given a specific outside port number to
+         communicate with; in this situation, many internal hosts can be
+         using the same outside address while utilizing different port
+         numbers.
+NETWORKING STANDARDS
+    Government and Industry Organizations
+•   International Telecommunication Union (ITU) - a specialized agency of the United Nations (UN) that
+    is responsible for issues that concern information and communication technologies
+•   International Organization for Standardization (ISO/ANSI) is an international standard-setting body
+    composed of representatives from various national standards organizations
+•   Telecommunications Industry Association (TIA) is accredited by the American National Standards
+    Institute (ANSI) to develop voluntary, consensus-based industry standards for a wide variety of
+    Information and Communication Technologies (ICT) products, and currently represents nearly 400
+    companies.
+•   National Institute of Standards and Technology (NIST) is a physical sciences laboratory, and a non-
+    regulatory agency of the United States Department of Commerce. Its mission is to promote
+    innovation and industrial competitiveness.
+•   Open Networking Foundation (ONF). ONF is an industry consortium dedicated to the promotion and
+    adoption of SDN through open standards development. Its most important contribution to date is
+    the OpenFlow protocol and API. The OpenFlow protocol is the first standard interface specifically
+    designed for SDN and is already being deployed in a variety of networks and networking products,
+    both hardware based and software based. The standard enables networks to evolve by giving
+    logically centralized control software the power to modify the behavior of network devices through a
+    well-defined “forwarding instruction set.”
+•   Linux Foundation – supports the creation of sustainable open source ecosystems by providing
+    financial and intellectual resources, infrastructure, services, events, and training. Working together,
+    The Linux Foundation and its projects form the most ambitious and successful investment in the
+    creation of shared technology
+•   Apache Software Foundation – an American non-profit to support Apache software projects
+      Internet Standards Organizations
+•   Internet Engineering Task Force (IETF) an open standards organization,[2] which develops and promotes
+    voluntary Internet standards, in particular the standards that comprise the Internet protocol suite
+    (TCP/IP).
+•   Internet Corporation for Assigned Names and Numbers (ICANN) - a nonprofit organization responsible
+    for coordinating the maintenance and procedures of several databases related to the namespaces and
+    numerical spaces of the Internet, ensuring the network's stable and secure operation
+•   Internet Assigned Numbers Authority (IANA) - a function of ICANN, a nonprofit organization that
+    oversees global IP address allocation, autonomous system number allocation, root zone management in
+    the Domain Name System (DNS), media types, and other Internet Protocol-related symbols and Internet
+    numbers
+•   Internet Society (ISOC) - provides leadership in Internet-related standards, education, access, and policy.
+    Its mission is "to promote the open development, evolution and use of the Internet for the benefit of all
+    people throughout the world“
+•   Internet Architecture Board (IAB) – a committee of the Internet Engineering Task Force (IETF) and an
+    advisory body of the Internet Society (ISOC). Its responsibilities include architectural oversight of IETF
+    activities, Internet Standards Process oversight and appeal, and the appointment of the Request for
+    Comments (RFC) Editor. The IAB is also responsible for the management of the IETF protocol parameter
+    registries.
+•   North American Network Operators' Group (NANOG) is an educational and operational forum for the
+    coordination and dissemination of technical information related to backbone/enterprise networking
+    technologies and operational practices.[1] It runs meetings, talks, surveys,[2] and an influential mailing list
+    for Internet service providers
+•   World Wide Web Consortium (W3C) is the main international standards organization for the World Wide
+    Web (abbreviated WWW or W3)
+•   Institute of Electrical and Electronics Engineers Standards Association (IEEE-SA) is an organization within
+    IEEE that develops global standards in a broad range of industries, including: power and energy,
+    biomedical and health care, information technology and robotics, telecommunication and home
+    automation, transportation, nanotechnology, information assurance, and many more
+                        Open Networking
+                      Development Initiatives
+•     OpenDaylight
+OpenDaylight is an open source software activity under the auspices of the Linux foundation. Its
+member companies provide resources to develop an SDN controller for a wide range of
+applications
+•     Open Platform for NFV
+Open Platform for NFV (OPNFV) is an open source project dedicated to acceleration the adoption
+of standardized NFV elements. OPNFV will establish a carrier-grade, integrated, open source
+reference platform that industry peers will build together to advance the evolution of NFV and to
+ensure consistency, performance, and interoperability among multiple open source components
+•     OpenStack
+OpenStack is an open source software project that aims to produce an open source cloud
+operating system. It provides multitenant Infrastructure as a Service (IaaS), and aims to meets the
+needs of public and private clouds regardless of size, by being simple to implement and massively
+scalable. SDN technology is expected to contribute to its networking part, and to make the cloud
+operating system more efficient, flexible, and reliable.
+•     ONOS
+Open Network Operating System (ONOS) is an open source SDN network operating system
+designed for building next-generation SDN/NFV solutions
+•     ONAP
+ONAP brings together Open ECOMP and Open-O projects as a comprehensive platform for real-
+time, policy-driven orchestration and automation of physical and virtual network functions that will
+enable software, network, IT and cloud providers and developers to rapidly create new services. By
+consolidating member resources, ONAP will deliver a unified architecture and implementation,
+with an open standards focus, faster than any one product could on its own
+NETWORK MANAGEMENT PROTOCOLS
+                            SNMP
+• Simple Network Management Protocol (SNMP) is an Internet
+  Standard protocol for collecting and organizing information about
+  managed devices on IP networks and for modifying that
+  information to change device behavior
+
+
+
+
+• SNMP Deep Dive
+                                    NETCONF and YANG
+•   The IETF Network Configuration Protocol,
+    NETCONF (RFC 6241) and YANG (RFC 6020),
+    a data modeling language used to model
+    configuration and state data manipulated by
+    NETCONF remote procedure calls, and
+    notifications
+•   NETCONF is the standard for installing,
+    manipulating and deleting configuration of
+    network devices
+     –   Extensible Markup Language (XML)-based
+         data encoding for configuration data and
+         protocol messages
+     –   Operations are realized as remote procedure
+         calls (RPCs)
+•   YANG is a model for both conﬁguration and
+    state data of network elements.
+     –   YANG structures the data definitions into
+         tree structures and provides many modeling
+         features
+           •   Extensible type system
+           •   Formal separation of state and configuration
+               data
+           •   Syntactic and Semantic constraints
+     –   YANG data deﬁnitions are contained in
+         modules and provide a strong set of features         https://www.networkworld.com/article/2173842/te
+         for extensibility and reuse                          ch-primers/understanding-netconf-and-yang.html
+NETWORK MANAGEMENT TOOLS
+              Popular Server and Network
+               Monitoring Software Tools
+•   snmp
+•   Puppet/Chef/Ansible
+•   Bluecat IPAM and DNS
+•   Netcool
+•   Netbrain
+•   Cisco Cloud and Systems Management
+•   Solarwinds (Network/System Mgmt, ITSec, DB Mgmt, IT Service Mgmt)
+•   ZenOSS
+•   SCALR
+•   Moogsoft - monitor of monitors (MoM) across your entire IT stack - video
+•   Free:
+     –   Cacti (RRDTool)
+     –   Nagios/Icinga
+     –   Rancid
+     –   ZenOSS Community Edition
+     –   TICK, ELK, Prometheus, etc.
+
+http://www.networkworld.com/article/2880536/network-management/best-open-source-monitoring-
+tools.html
+http://www.scalr.com/blog/a-taxonomy-of-the-cloud-management-ecosystem
+                                   CLI Tools
+-   ping
+     - Sends ICMP echo-request packets to network hosts (servers, routers, etc)
+     - Helps us “poke” a certain point in our network to see if it is active/running
+     - ctrl + c to stop sending packets
+-   dig
+     - Maps domain names to IP addresses and vice versa
+     - DNS lookup utility, parse output with flags
+-   whois
+     - Returns information about a domain such as current owner, admin and other contact info
+-   traceroute
+     - Used to trace the network packet paths, from its source to its destination
+-   netstat
+     - Helps us know what ports and services are open on a machine which is especially useful
+         when trying to attack the machine
+-   Wireshark
+     - An application used to monitor network traffic. Not a command.
+-   tcpdump
+     - Alternative to Wireshark but not as powerful.
+                   IT Asset Management
+•   Inventory Management: Keeping an accurate record of all IT assets (computers, servers, software
+    licenses, etc.). This involves tracking the location, owner, usage, and condition of each asset.
+•   Lifecycle Management: IT assets have a lifecycle from procurement, deployment, maintenance, and
+    retirement. ITAM ensures that assets are optimally managed at every stage to avoid downtime,
+    over-purchasing, or under-utilizing resources.
+•   License Management: Software licenses are a critical area of ITAM. Proper management helps
+    avoid non-compliance with software licensing agreements, which could lead to legal penalties or
+    additional costs.
+•   Cost Control: By tracking IT assets, companies can make data-driven decisions about purchasing,
+    upgrading, or disposing of assets. This reduces unnecessary expenditures, optimizes
+    hardware/software performance, and helps in budgeting for future needs.
+•   Security and Compliance: Proper ITAM helps organizations maintain secure configurations by
+    ensuring that software updates and patches are applied promptly. It also helps in compliance with
+    regulations such as GDPR by tracking data handling and storage on specific assets.
+•   Contract Management: ITAM involves managing contracts related to IT assets, such as service
+    agreements, warranties, and leasing terms. This ensures that the organization remains compliant
+    and that assets are maintained within budget and service parameters.
+•   Asset Discovery Tools: ITAM tools are used to automate asset discovery, enabling real-time tracking
+    of IT resources. These tools provide dashboards, alerts, and reports on asset utilization and health.
+     IP Address Management (IPAM)
+•   IP Address Allocation: IPAM helps manage and allocate both IPv4 and IPv6 address spaces, ensuring that every device on a
+    network has a unique IP address and that there are no conflicts. This process is especially crucial as networks grow in size
+    and complexity.
+•   IP Address Tracking: IPAM tools track the assignment and usage of IP addresses in real-time. This includes monitoring which
+    IP addresses are in use, which are reserved, and which are available for assignment. It also provides visibility into IP address-
+    related issues, such as duplication or improper configuration.
+•   DNS and DHCP Integration: IPAM systems are often integrated with DNS (Domain Name System) and DHCP (Dynamic Host
+    Configuration Protocol) services, which are essential for resolving IP addresses to hostnames and automatically assigning IP
+    addresses to devices. This integration allows for streamlined and efficient network management, reducing the risk of
+    misconfigurations.
+•   Subnet Management: IPAM helps administrators define, segment, and manage IP address subnets. As organizations use
+    multiple subnets, IPAM tools help keep track of how those subnets are used and ensure efficient IP address allocation across
+    different departments, offices, or data centers.
+•   Capacity Planning: IPAM tools provide historical and real-time data about IP address utilization, helping organizations plan
+    for future network growth. This ensures that there is always sufficient capacity for new devices and services, and prevents
+    shortages of IP addresses.
+•   IP Address Assignment Policies: Administrators can define policies for how IP addresses are assigned and managed,
+    including dynamic vs. static IP assignment, leasing durations, and ensuring compliance with organizational or regulatory
+    guidelines.
+•   Reporting and Analytics: IPAM solutions often include reporting and analytics features that allow network administrators to
+    generate reports on IP usage, subnets, network health, and trends in IP address utilization. These insights can be used for
+    audits, compliance checks, and network optimization.
+•   Security and Compliance: IPAM helps enhance network security by preventing IP address conflicts, tracking rogue devices,
+    and ensuring that IP addresses are allocated according to strict rules. It also supports compliance by tracking and
+    documenting IP address allocations, which may be required for audits or regulatory purposes.
+NETWORK TRAFFIC MEASUREMENT
+AND METRIC
+     Measurement vs. Metrics
+                               end-to-end
+                               performance
+  active
+                               average download
+  measurements                 time of a web page
+
+                                   TCP bulk
+                                   throughput
+topology,
+                                                                     packet and flow
+configuration,                  end-to-end delay
+                                and loss                             measurements,
+routing, link
+                                                                     link load
+properties               link bit
+                         error rate      link utilization
+
+             active topology                        traffic matrix
+
+      active routes                                         demand matrix
+
+
+    state
+                                                                                       150
+                                                                        traffic
+Reducing Measurement Overhead
+
+  Filtering, Aggregation, and Sampling
+
+
+
+                                         151
+Reducing Measurement Overhead
+• Measurement overhead
+  – In some areas, you could measure everything
+  – Information processing not the bottleneck
+  – Networking: thinning is crucial!
+• Reducing measurement traffic:
+  – Filtering
+  – Aggregation
+  – Sampling
+  – ...and combinations thereof
+
+                                                  152
+                 Filtering
+• Measure selectively
+  – Only record statistics for a subset of traffic
+• Examples
+  – Matching a destination prefix
+  – For a certain service class
+  – Violating an access control list
+  – TCP SYN or RST packets (attacks,
+    abandoned http download)
+                                                     153
+                 Aggregation
+• Coarse-grained statistics
+  – Combine related traffic together
+• Example: src and dest ip address (flow)
+       src       dest      # pkts   # bytes
+       a.b.c.d   m.n.o.p   374      85498
+       e.f.g.h   q.r.s.t   7        280
+       i.j.k.l   u.v.w.x   48       3465
+       ....      ....      ....
+
+                                              154
+                       Sampling
+• Select a “random” subset of traffic
+  – Representative of all traffic
+• Examples
+  – Random
+  – Round-robin
+  – Hash-based
+        X                                   X X X
+
+             16 packets: estimate ¾ blue and ¼ red
+                                                     155
+                   Comparison
+                  Filtering       Aggregation         Sampling
+
+
+
+Precision         exact             exact           approximate
+
+               constrained        constrained
+Generality                                            general
+               a-priori           a-priori
+Local         filter criterion table update        only sampling
+Processing    for every object for every object    decision
+Local                          one bin per
+                none                                   none
+memory                         value of interest
+                 depends          depends
+Compression                                         controlled
+                 on data          on data
+                                                                   156
+Traffic Monitoring Techniques
+
+     Links, Flows, and Packets
+
+
+
+                                 157
+    Traffic Monitoring Techniques
+• Link monitoring
+  – Group all packets on the same link
+  – Average load, loss, corruption, …
+• Flow monitoring
+  – Group similar packets into flows
+  – Same header fields and close in time
+• Packet monitoring
+  – Capture first n bytes of a packet
+
+                                           158
+                       IP Flows
+
+flow 1   flow 2                      flow 3                 flow 4
+
+
+• Set of packets that “belong together”
+    – Source/destination IP addresses and port numbers
+    – Same protocol, ToS bits, …
+    – Same input/output interfaces at a router (if known)
+• Packets that are “close” together in time
+    – Max spacing between packets (e.g., 15 sec, 30 sec)
+    – Example: flows 2 and 4 are different flows due to time
+                                                                     159
+       Netflow: Traffic Data
+• Packet header information
+  – Src/dst IP, src/dst port numbers, ToS bits, …
+• Summary statistics
+  – Start and finish times
+  – Number of bytes and packets
+  – TCP flags (logical OR over all packets)
+
+      SYN    ACK   ACK   FIN      4 packets
+                                  1436 bytes
+                                  SYN, ACK, & FIN
+                                                    160
+     start               finish
+ Netflow: Routing Information
+• Routing information
+    – Input and output ports
+    – Source and destination prefix
+    – Source and destination Autonomous System
+
+forwarding table           Processor      BGP table
+
+               Line card               Line card
+                           Switching
+               Line card               Line card
+                           Fabric
+               Line card               Line card      161
+  Netflow: Measuring in Passing
+
+ source                                                  dest
+
+                      input     output
+
+
+ source                                                 dest
+ prefix                                                 prefix
+
+source AS                     intermediate AS           dest AS
+
+
+Source and destination: IP header
+Source and dest prefix: forwarding table or BGP table
+Source and destination AS: BGP table                              162
+    Netflow: Implementation
+• Maintain a cache of active flows
+   – Storage of byte/packet counts, timestamps, etc.
+• Compute a key per incoming packet
+   – Concatenation of source, destination, port #s, etc.
+• Index into the flow cache based on the key
+   – Creation or updating of an entry in the flow cache
+
+                     key #bytes, #packets, start, finish
+              key
+     heade
+     r
+
+
+     packet          key #bytes, #packets, start, finish   163
+    Netflow: Implementation
+• Flow timeout
+   – Remove flows that have not received a packet recently
+   – Periodic sequencing through the cache to time out flows
+• Cache replacement
+   – Remove flow(s) when the flow cache is full
+   – Evict existing flow(s) upon creating a new cache entry
+   – Apply eviction policy (LRU, random flow, etc.)
+• Long-lived flows
+   – Remove flow(s) that persist for a long time (e.g., 30 min)
+   – … otherwise flow statistics don’t become available
+   – … and the byte and packet counters might overflow
+                                                                  164
+            Sampled Netflow
+• Packet sampling
+   – Perform operations on 1/m packets
+• Reducing overhead
+   – Avoid per-packet overhead on (m-1)/m packets
+   – Avoid creating records for the many small flows
+• May split some long flows
+
+                                                 time
+
+                not sampled
+
+                       timeout
+                                            two flows   165
+                  Netflow vs. sFlow
+• Netflow
+  – Aggregates (sampled) IP packets into flows
+  – (Data-plane overhead of storing flow state)
+  – Originally only on Cisco routers
+• sFlow
+  – Exports packet samples directly
+  – Measures layer-two packets (ARP, DHCP)
+  – Polls on-switch counters
+    http://blog.sflow.com/2011/10/comparing-sflow-and-netflow-in-vswitch.html
+                                                                                166
+NETWORK TOOLS AND PLATFORMS
+           Wireshark
+                                application
+                             (www browser,
+ packet
+                               email client)
+analyzer
+                                         application
+
+                                            OS
+packet                      Transport (TCP/UDP)
+capture      copy of all        Network (IP)
+              Ethernet         Link (Ethernet)
+ (pcap)        frames
+            sent/received         Physical
+                                      Prometheus
+An open-source systems monitoring and alerting toolkit that is designed for reliability and scalability,
+particularly in dynamic environments like cloud-native infrastructure.
+• Time-Series Data Model:
+      –   Prometheus stores all its data as time-series, meaning data points are collected over time. Each data point is
+          associated with a metric name, optional key-value pairs (labels), and a timestamp.
+      –   This data model is ideal for tracking real-time and historical performance metrics across distributed systems.
+•   Pull-Based Metrics Collection:
+      –   Unlike some monitoring systems that push metrics to a central server, Prometheus uses a pull model, where
+          the Prometheus server scrapes metrics from instrumented services at predefined intervals.
+      –   This model ensures that Prometheus can efficiently monitor large numbers of services without
+          overwhelming the central server.
+•   PromQL (Prometheus Query Language):
+      –   PromQL is a powerful and flexible query language that allows users to filter, aggregate, and manipulate time-
+          series data.
+      –   With PromQL, users can generate on-the-fly queries to analyze performance data, create dashboards, or
+          trigger alerts based on complex conditions.
+•   Multi-Dimensional Data:
+      –   Prometheus metrics are highly flexible and are tagged with labels (key-value pairs). This enables a multi-
+          dimensional data model, where metrics can be sliced and diced by different labels (e.g., by application,
+          environment, or instance).
+      –   This allows for granular queries and more specific insights into system performance.
+                                         Prometheus
+•   Service Discovery:
+     –    Prometheus can dynamically discover targets (services, nodes, or containers) to monitor through integrations with
+          service discovery tools like Kubernetes, Consul, and etcd
+•   Alerting and Integration:
+     –    Prometheus includes a powerful alerting mechanism through its Alertmanager component. Alerts are defined using
+          PromQL queries and can be triggered based on custom thresholds or conditions.
+     –    Alertmanager handles deduplication, grouping, routing, and notifications via integrations with various messaging
+          platforms like email, Slack, PagerDuty, and more.
+•   Built for Reliability:
+     –    Prometheus is designed to be highly reliable.
+     –    Each Prometheus server operates independently, meaning it doesn't rely on external databases or storage systems.
+     –    Even if other parts of the infrastructure go down, Prometheus continues collecting and storing data.
+•   Efficient Storage:
+     –    Prometheus uses a highly efficient local storage system optimized for time-series data.
+     –    It can store weeks or months of data locally, depending on the storage retention policy.
+     –    For longer-term storage, Prometheus can be integrated with remote storage solutions.
+•   Modular Architecture:
+     –    Prometheus follows a modular architecture.
+     –    It includes various components such as the Prometheus server for data collection, the Alertmanager for managing
+          alerts, and exporters to bridge the gap between third-party systems and Prometheus.
+     –    Exporters are used to expose metrics from systems that don’t natively support Prometheus (e.g., databases, hardware
+          metrics, or application-specific data).
+                                                            https://prometheus.io/
+Open Source Time Series Platform TICK Stack
+
+InfluxData provides
+a Modern Time Series
+Platform, designed from the
+ground up to handle
+telemetry/metrics and
+events. InfluxData’s
+products are based on an
+open source core. This open
+source core consists of the
+projects—
+• Telegraf
+• InfluxDB
+• Chronograf
+• Kapacitor
+
+• https://www.influxdata.com/time-series-platform/
+                         Robin Database Tool
+  RRDtool
+log and analyze the data
+you gather from all kinds of
+data-sources (DS)
+
+The data analysis part of
+RRDtool is based on the
+ability to quickly generate
+graphical representations
+of the data values collected
+over a definable time
+period.                                        https://oss.oetiker.ch/rrdtool/
+What it looks like…
+                                 Nagios
+⚫   Periodically tests
+    hosts and services
+    for availability
+⚫   Sends alerts and/or
+    triggers event
+    handlers
+⚫   Logs history,
+    generates SLA
+    reports
+
+                    https://www.nagios.com/
+Nagios architecture
+−   Data collection: “Nagios Plugins”
+       −Small, self-contained applications which
+       make a single connection to test a service
+       then quit
+       −Return OK, Warning, Critical or Unknown
+
+       −Many plugins supplied, even more available
+
+       −Easy to write your own
+
+−   Data storage: plain text files
+−   Data visualisation: CGI web interface
+−   Configuration: plain text files
+                                                      NetBrain
+•   NetBrain 10.0 is the industry-leading platform for network operations automation used by nearly one-third of the
+    Fortune 500 and backed by 17 years of research and innovation.
+•   NetBrain enables enterprises to maximize network uptime and minimize Mean Time to Remediation (MTTR) to
+    ensure optimal network operations.
+•   NetBrain achieves this through a robust set of no-code tools that give network and IT teams deep network
+    visualization and critical data analysis capabilities for building intelligent network automations at scale.
+
+Dynamic Network Map: A console for automation and collaboration
+•   At the foundation of NetBrain is on-demand mapping is powered by a mathematical model of the network which
+    is created and automatically updated through deep network discovery.
+      » Discovery. NetBrain finds every connected infrastructure device on your network, from the edge to the cloud, showing its location
+      and how it is connected to other devices.
+      » Visualize any network. Visualize hybrid physical, virtual, cloud, and software-defined networks from end-to-end with ease
+      regardless of size, vendor mix, and complexity.
+      » Map traffic flows end-to-end. For many workflows.
+              •   A-B Path Mapping. NetBrain has programmed the control plane logic of hundreds of network hardware models. Through this, any A/B
+                  path can be calculated end-to-end, across any network technology.
+      » Visualize all data. The Dynamic Map provides real-time visualization of all network data, providing you with your Map of Everything
+      – network inventory, topology, decoded design, and network baseline.
+              •   Plug into any 3rd party data tool via RESTful API. NetBrain easily connects to ITSM, network monitoring, and cloud-based data
+                  engines, among other valuable data sources to become a single source of truth for network operations.
+              •   API-triggered diagnosis. A NetBrain diagnosis can be triggered by an event from a ticketing or monitoring system for instant analysis
+                  and visualization of data.
+      » Compare current and historical data.
+              •   NetBrain makes it easy to compare network data between any two points in time.
+               Netbrain
+• https://www.youtube.com/watch?v=C3oXMm
+  NBeGc
+         Readings and Project
+
+I. Review/Study this slide deck and links/references
+II. Read: Fowler (ch. 2), Newman (ch. 3), and:
+    http://martinfowler.com/articles/microservices.html
+                                      References
+•   Full Mesh is the Worst Possible Fabric Architecture
+•   http://www.networkworld.com/article/2226122/cisco-subnet/clos-networks--what-s-old-is-new-again.html
+•   http://www.cisco.com/c/en/us/td/docs/switches/datacenter/aci/apic/sw/1-x/aci-fundamentals/b_ACI-
+    Fundamentals/b_ACI-Fundamentals_chapter_010010.pdf
+•   http://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Data_Center/MSDC/1-
+    0/MSDC_Phase1/MSDC1_1.html
+•   http://www.vmware.com/files/pdf/virtual_networking_concepts.pdf
+•   Connecting Networks Companion Guide, By: Cisco Networking Academy Publisher: Cisco Press Pub. Date: May 2,
+    2014
+•   Packetlife Cheet Sheets: http://packetlife.net/library/cheat-sheets/
+•   CCDA 640-864 Official Cert Guide, Fourth Edition, By: Anthony Bruno; Steve Jordan Publisher: Cisco Press Pub.
+    Date: June 24, 2011 http://www.slideshare.net/abdurrehmanabdurrehman391/ccda-640-864-official-cert-guide-
+    4th-edition-44810961
+•   http://www.cs.ucr.edu/~michalis/COURSES/164-06/myMiniBGP.ppt
+•   https://bgphelp.com/2017/01/22/bgp-for-enterprise-networks/
+•   https://www.juniper.net/documentation/us/en/software/nce/enterprise-wan-ref-architecture/enterprise-wan-ref-
+    architecture.pdf
+•   https://www.cs.princeton.edu/courses/archive/fall13/cos597E/docs/19measurement.pptx
+

@@ -1,0 +1,1983 @@
+  CMPE 256 – Recommender Systems
+
+
+
+
+Chandrasekar Vuppalapati
+Professor, MS Software Engineering – Data Science,
+Department of Computer Engineering, San Jose State
+University.
+
+                                                                                                            1
+               Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                     Computer Engineering, San Jose State University.                             10/01/2026
+                                                      Class Roadmap
+                                                                                                                                     09/24
+        08/20                     08/27                   09/03                         09/10                       09/17                                      10/08
+                                                                                                                                     10/01
+
+
+
+                             •Content based                                      • Recommendation
+                             Recommender Systems   • Scale Information                                                             • Information Retrieval
+                                                                                 Systems                      • Recommendation     • Link Analysis
+• Introduction to CMPE 256   •Sucture, Semi        Retrieval Architectures
+                                                   •RAG
+                                                                                 • Content Based              Systems              • Web Searching                Mid-term
+                             Structure, and                                      • Collaborative              • Association Rule
+                                                   •KAG                                                                            • Rank Analysis
+                             Unstructured Data                                   • Matrix Factorization
+
+
+
+
+                             Due - Team            Due - Team
+                             formation &                                        Due - Team
+                                                   based research               Project Topic
+                             name to be            paper topic
+                             provided
+                                                                                                                                                                  Midterm
+                                                   Goal: IEEE
+                             Team size: 3          Submission
+
+
+                                                                                                           Pop-
+                                                                                                          Quizzes
+
+                                                                                                                                                                               2
+                                                            Chandrasekar Vuppalapati, Professor, MS Software Engineering,                         CMPE 256 – Recommender Systems
+                                                                  Computer Engineering, San Jose State University.                                                   10/01/2026
+                                                     Class Roadmap
+                                                                                                                                                11/19
+       10/15                      10/22                  10/29                       11/05                           11/12                                         12/03
+                                                                                                                                                11/26
+
+
+
+• AI agent orchestration &                        • Audio and Video
+                             • Time Series Data                                • Streaming Architecture      •Big Data Processing to   •Hyper parameters Auto
+Development of               Mining & TimeGPT
+                                                  Modalities Signal Mining
+                                                                               & Universal Edge Device       Edge Devices
+                                                                                                                                                                   Project
+                                                  and Recommender                                                                      Machine Learning
+Autonomous Agent             Models                                            Recommender Systems                                                              presentations
+                                                  Systems                                                                              Framework
+Systems
+
+
+
+
+                                                                                                                                         Thanksgiving
+                                                                                                                                                                  Due –
+                             Use Case –                Use Case –                   Use Case –                   Use Case –              Holiday                  provide
+                             Healthcare                Chatbots                     Cyber Security               Retail Sector                                    project
+                                                                                                                                                                  deployment
+                                                                                                                                                                  link
+
+
+
+                                                                                                                                                                     12/10
+                                   Pop-                                                                                                                              Final
+                                  Quizzes                                                                                                                            Exam
+
+
+
+                                                                                                                                                                                3
+                                                           Chandrasekar Vuppalapati, Professor, MS Software Engineering,                           CMPE 256 – Recommender Systems
+                                                                 Computer Engineering, San Jose State University.                                                     10/01/2026
+                                 Agenda
+
+1. Association Rules
+   •   Apriori Algorithm
+
+
+
+
+                                                                                                                 4
+                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                          Computer Engineering, San Jose State University.                             10/01/2026
+                                http://acuityads.com/
+
+                                                                                                                                                                       5
+Source: http://acuityads.com/
+                 Source:http://harthur.github.io/txjs-slides/
+                                                                Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 297 - Web UI Design and Development
+                                                                      Computer Engineering, San Jose State University.                                         10/1/2026
+                                       Association Rules
+
+
+
+                                                                   Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                6
+                                                                                                                                   CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets”         Computer Engineering, San Jose State University.
+                                                                                                                                                      10/01/2026
+Collaborative filtering Systems:
+
+
+
+
+                                                                                    similarity
+                                                                                    measures
+                                                                                  between users
+                                                                                   and/or items
+
+
+
+
+                  Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                 7
+                        Computer Engineering, San Jose State University.           CMPE 256 – Recommender Systems
+                                                                                                      10/01/2026
+Association Rules
+                              http://www.visbrands.com/retailers
+
+
+
+
+   Source: Web DataMining by Bing Liu
+                                                   Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                8
+                                                         Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                      10/01/2026
+ Association Rule Mining (ARM)
+Association Rule Mining (ARM) is one of the most important and substantial techniques in machine
+learning. It is particularly important for extracting knowledge from large databases by discovering
+frequent itemsets and associating item relationships between or among items of a data file. ARM is a
+powerful exploratory technique with a wide range of applications such as marketing policies,
+medical diagnosis, financial forecast, credit fraud detection, public administration and actuarial studies,
+text mining, various kinds of scientific research, telecommunication services and many other research
+areas. Emerging importance of ARM encourage machine learning researchers to develop magnificent
+number of algorithm such as Apriori, Predictive Apriori ,Tertius, CLOSET, MAFIA, ELACT, CHARM and many
+others. Still researchers are showing their great interest for further improvement of ARM. As a result
+significant number of algorithms has been introduced in last few years.
+
+Credit for development of Association Rule Mining is mostly attributed to Agrawal. Association rule is an
+expression of X->Y (read as 'if X then Y'), where X and Y are itemsets in a database D. The expression can be
+illustrated as:
+• 'if a customer buys item X then likely to buy item Y' or
+• 'if a patient is infected by disease X then likely to be infected by disease Y', and so on.
+
+The itemset of the left hand side of the arrow is called antecedent and itemset of the right hand side of the
+arrow is called consequent. Each expression is called a rule.
+
+                                                                                                                        Important
+
+
+          Source: Web DataMining by Bing Liu
+                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                9
+                                                     Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                  10/01/2026
+ Association Rule Mining (ARM)
+ 'if a customer buys item X then likely to buy item Y' or
+• 'if a patient is infected by disease X then likely to be infected by disease Y', and so on.
+
+The itemset of the left hand side of the arrow is called antecedent and itemset of the right hand side of the
+arrow is called consequent. Each expression is called a rule.
+
+
+
+
+                                                                                                               Then part →
+          If part →
+                                                                                                               Consequent
+         Antecedent
+
+
+
+              Association rules are if/then statements that help uncover
+              relationships between seemingly unrelated data in a relational
+              database or other information repository.
+
+          Source: Web DataMining by Bing Liu
+                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                   10
+                                                     Computer Engineering, San Jose State University.              CMPE 256 – Recommender Systems
+                                                                                                                                      10/01/2026
+Market Basket Analysis
+
+
+
+
+   Source: Data Mining Concepts and Techniques by Jiawei Han and Micheline Kambler
+                                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               11
+                                                          Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                       10/01/2026
+    Association Rule Mining (ARM)
+Credit for development of Association Rule Mining is mostly attributed to Agrawal. Association rule is an
+expression of X->Y (read as 'if X then Y'), where X and Y are itemsets in a database D. The expression can be
+illustrated as:
+• 'if a customer buys item X then likely to buy item Y' or
+• 'if a patient is infected by disease X then likely to be infected by disease Y', and so on.
+
+The itemset of the left hand side of the arrow is called antecedent and itemset of the right hand side of the
+arrow is called consequent. Each expression is called a rule.
+
+Each expression is called a rule. A rule can contain from two to an unrestricted number of items with or
+without the conjunction AND or OR operands. An item of a rule is selected from the frequent itemset of the
+data file. Frequent itemsets are the items that occur more frequently. Basically, ARM follows two major
+steps to produce rules from a data file:
+                                                                                                               Important
+•   first, find all the frequent itemsets;
+•   second, generate strong association rules from the frequent itemsets.
+
+The best rules are picked on the basis of different types of interestingness measures. Precision of a rule
+mostly depends on interestingness of that rule. Some measures of interestingness of rules are described in
+the following section.
+
+
+          Source: Web DataMining by Bing Liu
+                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               12
+                                                     Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                  10/01/2026
+Association Rules
+
+Association rules are an important class of regularities in data. Mining of association rules is a
+fundamental data mining task. It is perhaps the most important model invented and extensively studied
+by the database and data mining community. Its objective is to find all co-occurrence relationships, called
+associations, among data items. Since it was first introduced in 1993 by Agrawal et al. [9], it has attracted
+a great deal of attention. Many efficient algorithms, extensions and applications have been reported.
+
+The classic application of association rule mining is the market basket data analysis, which aims to
+discover how items purchased by customers in a supermarket (or a store) are associated. An example
+association rule is
+
+Cheese → Beer [support = 10%, confidence = 80%].
+
+The rule says that 10% customers buy Cheese and Beer together, and those who buy Cheese also buy
+Beer 80% of the time. Support and confidence are two measures of rule strength.
+
+
+
+                                                                                      Important
+
+
+
+
+         Source: Web DataMining by Bing Liu
+                                              Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               13
+                                                    Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                 10/01/2026
+Market Basket Analysis
+
+
+
+
+   Source: Web DataMining by Bing Liu
+                                        Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               14
+                                              Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                           10/01/2026
+Retail Market Basket Analysis (MBA)
+
+
+
+                                      © 2009 IBM Corporation
+Retail Market Basket Analysis (MBA)
+
+ • Better understand product sales
+   patterns and customer preferences,
+   increase marketing effectiveness
+   and improve up/sell cross sell
+   opportunities.
+      • Increase basket size, with greater
+        revenue per customer visit.
+      • Increase return on marketing
+        spend.
+        • Product promotions, in-
+          store offers, targeted
+          offers to web shoppers
+          and loyalty card holders.
+      • Increase product sales and margins
+        through differentiated product
+        offers.
+
+
+ 16                                          © 2009 IBM Corporation
+Retail Market Basket Analysis (MBA)
+
+      • Analyze point of sale data to reveal which combinations
+        of products tend to be purchased together.
+      • By examining these associations, retailers can determine
+        which joint offers of pairs or sets of products are most
+        likely to generate additional sales.
+      • Retailers whose data links purchasers to transactions can
+        also leverage customer data to determine which product
+        combinations appeal to which types of customer.
+      • Retailers can use this insight to execute more effective
+        and profitable promotions and marketing activities.
+      • Allows market basket analysis to be combined with other
+        customer data – demographics, behavior, interactions and
+        attitudes – to match purchasing patterns to customer
+        profiles and enable targeting of offers to customers to
+        specific customers
+ 17                                                      © 2009 IBM Corporation
+Retail Market Basket Analysis (MBA)
+       Promotional Display
+       Buy X get Z for only $1.49!                  Market basket insights                           Transactions from
+                                                    • If A then B                                    all customers
+                                                    • If C then D
+                                                    • If E and F then G
+                                                    • If H, then H then I
+             Special Offer – This Week Only
+             10% off on any of these
+             combinations: A + B…G + H….
+
+
+                                                              Offers
+                                                                              Transactions from this
+                                                                              customer
+                                      % $    1    Gillette razors            • Cardholder since YYYYMM
+      Statement                                                               • Average transaction value
+      insert                          % $    2    L’Oreal shampoo
+                                                                              • Monthly transaction value
+        3    13                       % $    3    House brand shampoo        • Categories purchased
+                                                                              • Brands purchased
+                                      % $    4    House brand hair color
+        6    12
+                                      % $    5    Colgate toothpaste        Descriptive
+                                                                             • Age
+                                      % $    6    Nivea skin care           • Gender
+                                      % $    7    Men’s fragrance           • Family situation
+                                                                             • Zip code
+      Statement                       % $    8    Woman’s fragrance
+        insert                        % $    9    House brand sun care      Interactions
+                                                                             • Web registration
+        ?
+       12     ?
+             15                       % $    10   Optician                  • Web visits
+                                                                             • Customer service contacts
+                                      % $    11   Feminine hygiene          • Channel preference
+        ?
+       11     3?
+                                      % $    12   Online photo service
+@
+                                      % $    13   Family planning           Attitudes
+                                                                             • Satisfaction scores
+                                      % $    14   Pampers diapers           • Shopper type
+                                                                             • Eco score
+                                      % $    15   House brand diapers
+
+ 18                                                                                               © 2009 IBM Corporation
+Retail Market Basket Analysis (MBA)
+
+                                            In-store promotion
+                                                 decisions
+                          Association
+ POS Transaction Data      detection
+
+
+
+                                              “Blanket” marketing
+
+
+      Demographics                                          @
+
+
+                        Customer Analysis
+       Interactions          Segments            Targeted marketing
+                              Profiles
+                           Scoring models
+                                 ...
+
+
+        Attitudes
+
+
+
+        Capture               Predict                     Act
+
+
+ 19                                                                 © 2009 IBM Corporation
+Association Rules
+Association rule mining, however, does not consider the sequence in which the items are purchased.
+Sequential pattern mining takes care of that. An example of a sequential pattern is “5% of customers buy
+bed first, then mattress and then pillows”. The items are not purchased at the same time, but one after
+another. Such patterns are useful in Web usage mining for analyzing clickstreams in server logs. They are
+also useful for finding language or linguistic patterns from natural language texts.
+
+The problem of mining association rules can be stated as follows: Let I = {i1, i2, …, im} be a set of items.
+Let T = (t1, t2, …, tn) be a set of transactions (the database), where each transaction ti is a set of items
+such that            . An association rule is an implication of the form,
+
+
+
+
+                                                                                                                       Important
+
+
+
+
+         Source: Web DataMining by Bing Liu
+                                              Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               20
+                                                    Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                 10/01/2026
+Example: Visit to Local Supermarket
+We want to analyze how the items sold in a supermarket are related to one another. I is the set of all
+items sold in the supermarket. A transaction is simply a set of items purchased in a basket by a customer.
+For example, a transaction may be:
+
+{Noodles, Candies, Cheese},
+
+which means that a customer purchased three items in a basket, Noodles, Candies, and Cheese. An
+association rule may be:
+
+Noodles, Candies → Cheese
+
+where {Noodles, Candies} is X and {Cheese} is Y. For simplicity, brackets “{” and “}” are usually omitted in
+transactions and rules.
+
+
+
+
+         Source: Web DataMining by Bing Liu
+                                              Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               21
+                                                    Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                 10/01/2026
+Association Rules
+
+
+
+
+   Source: Web DataMining by Bing Liu
+                                        Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               22
+                                              Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                           10/01/2026
+Association Rules
+Support for ARM is introduced by Agrawal et al. (1993). It measures the frequency of association, i.e. how
+many times the specific item has been occurred in a dataset. An itemset with greater support is called
+frequent or large itemset. In terms of probability theory we can express support as:
+
+
+
+
+Confidence measures the strength of the association (Bastide, 2000). It determines how frequently item B
+occurs in the transaction that contains A. Confidence expresses the conditional probability of an item. The
+definition of confidence is
+
+
+
+
+                                                                                                             Important
+
+
+
+
+        Source: Web DataMining by Bing Liu
+                                             Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                           23
+                                                   Computer Engineering, San Jose State University.                      CMPE 256 – Recommender Systems
+                                                                                                                                            10/01/2026
+Association Rules
+Support Support refers to the default popularity of an item and can be calculated by finding number of
+transactions containing a particular item divided by total number of transactions. Suppose we want to find
+support for item B. This can be calculated as:
+
+
+     Support(B) = (Transactions containing                                                                                                     Important
+
+
+
+
+     (B))/(Total Transactions)
+For instance if out of 1000 transactions, 100
+transactions contain Ketchup then the support
+for item Ketchup can be calculated as:
+    Support(Ketchup) = (Transactions
+    containingKetchup)/(Total Transactions)
+    Support(Ketchup) = 100/1000 = 10%
+        Source: Web DataMining by Bing Liu                   https://stackabuse.com/association-rule-mining-via-apriori-algorithm-in-python/
+                                             Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                                      24
+                                                   Computer Engineering, San Jose State University.                                CMPE  256 – Recommender Systems
+                                                                                                                                                     10/01/2026
+Association Rules
+Confidence refers to the likelihood that an item B is also bought if item A is bought. It can be calculated by
+finding the number of transactions where A and B are bought together, divided by total number of
+transactions where A is bought. Mathematically, it can be represented as:
+
+                                                                                                                                                Important
+
+
+
+
+  Confidence(A→B) = (Transactions containing
+  both (A and B))/(Transactions containing A)
+
+
+
+
+         Source: Web DataMining by Bing Liu                   https://stackabuse.com/association-rule-mining-via-apriori-algorithm-in-python/
+                                              Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                                      25
+                                                    Computer Engineering, San Jose State University.                                CMPE  256 – Recommender Systems
+                                                                                                                                                      10/01/2026
+Association Rules                                                                                                  Important
+
+
+
+
+Coming back to our problem, we had 50 transactions
+where Burger and Ketchup were bought together.
+While in 150 transactions, burgers are bought. Then
+we can find likelihood of buying ketchup when a
+burger is bought can be represented as confidence of
+Burger -> Ketchup and can be mathematically written
+as:
+Confidence(Burger→Ketchup)       =     (Transactions
+containing both (Burger and Ketchup))/(Transactions
+containing A) Confidence(Burger→Ketchup) = 50/150
+= 33.3%
+    Source: Web DataMining by Bing Liu                   https://stackabuse.com/association-rule-mining-via-apriori-algorithm-in-python/
+                                                                                                                                                            26
+                                         Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                               Computer Engineering, San Jose State University.                                CMPE  256 – Recommender Systems
+                                                                                                                                                 10/01/2026
+Association Rules                                                                                                   Important
+
+
+
+
+Lift(A -> B) refers to the increase in the ratio of sale of
+B when A is sold. Lift(A –> B) can be calculated by
+dividing Confidence(A -> B) divided by Support(B).
+Mathematically it can be represented as:
+
+Lift(A→B) = (Confidence (A→B))/(Support (B))
+
+
+
+
+     Source: Web DataMining by Bing Liu                   https://stackabuse.com/association-rule-mining-via-apriori-algorithm-in-python/
+                                          Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                                      27
+                                                Computer Engineering, San Jose State University.                                CMPE  256 – Recommender Systems
+                                                                                                                                                  10/01/2026
+Association Rules                                                                                        Important
+
+
+
+
+Coming back to our Burger and Ketchup problem, the
+Lift(Burger -> Ketchup) can be calculated as:
+
+Lift(Burger→Ketchup)         =        (Confidence
+(Burger→Ketchup))/(Support (Ketchup))
+
+Lift(Burger→Ketchup) = 33.3/10
+            = 3.33
+
+
+    Source: Web DataMining by Bing Liu
+                                         Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                    28
+                                               Computer Engineering, San Jose State University.               CMPE 256 – Recommender Systems
+                                                                                                                                 10/01/2026
+Association Rules                                                                                                   Important
+
+
+
+
+Lift basically tells us that the likelihood of buying a
+Burger and Ketchup together is 3.33 times more than
+the likelihood of just buying the ketchup. A Lift of 1
+means there is no association between products A
+and B. Lift of greater than 1 means products A and B
+are more likely to be bought together. Finally, Lift of
+less than 1 refers to the case where two products are
+unlikely to be bought together.
+
+
+     Source: Web DataMining by Bing Liu                   https://stackabuse.com/association-rule-mining-via-apriori-algorithm-in-python/
+                                          Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                                      29
+                                                Computer Engineering, San Jose State University.                                CMPE  256 – Recommender Systems
+                                                                                                                                                  10/01/2026
+Association Rules
+
+
+
+
+   Source: Web DataMining by Bing Liu
+                                        Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               30
+                                              Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                           10/01/2026
+Association Rules
+
+
+
+
+   Source: Web DataMining by Bing Liu
+                                        Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               31
+                                              Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                           10/01/2026
+Support and Confidence
+
+
+
+
+                                                                                                                    Important
+
+
+
+
+   Source: Web DataMining by Bing Liu
+                                        Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               32
+                                              Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                           10/01/2026
+Association Rules
+Objective: Given a transaction set T, the problem of mining association rules is to discover all association
+rules in T that have support and confidence greater than or equal to the user-specified minimum support
+(denoted by minsup) and minimum confidence (denoted by minconf).
+
+
+
+
+      Item 1, Item 2→ Item 3[sup = n, conf = m]
+
+
+
+
+        Source: Web DataMining by Bing Liu
+                                             Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               33
+                                                   Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                10/01/2026
+Example: Visit to Local Supermarket
+Table below shows a set of seven transactions. Each transaction ti is a set of items purchased in a basket in
+a store by a customer. The set I is the set of all items sold in the store.
+  Transaction                    Items
+  T1                             Noodles, Pickles, Milk
+  T2                             Noodles, Cheese
+  T3                             Cheese, Shoes
+  T4                             Noodles, Pickles, Cheese
+  T5                             Noodles, Pickles, Clothes, Cheese, Milk
+  T6                             Pickles, Clothes, Milk
+  T7                             Pickles, Milk, Clothes
+Given the user-specified minsup = 30% and minconf = 80%, the following association rule (sup is the
+support, and conf is the confidence)
+Pickles, Clothes → Milk [sup = 3/7, conf = 3/3]
+is valid as its support is 42.84% (> 30%) and its confidence is 100% (> 80%). The rule below is also valid,
+whose consequent has two items: Clothes → Milk, Pickles [sup = 3/7, conf = 3/3].
+
+        Source: Web DataMining by Bing Liu
+                                              Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               34
+                                                    Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                 10/01/2026
+Example:2 Visit to Local Supermarket
+Table below shows a set of seven transactions. Each transaction ti is a set of items purchased in a basket in
+a store by a customer. The set I is the set of all items sold in the store.
+
+
+   Transaction                     Items
+   T1                              Bread, Milk
+   T2                              Bread, Diapers, Beer, Eggs
+   T3                              Milk, Diapers, Beer, Cola
+   T4                              Bread, Milk, Diapers, Beer
+   T5                              Bread, Milk, Diapers, Cola
+
+
+Consider the rule {Milk, Diapers} → {Beer}.
+Rule Support: since we have two transactions that have Milk & Diapers → Beer, the rule support = 2/5 =
+40%.
+Confidence: The rule’s confidence is obtained by dividing the support count for { Milk, Diapers, Beer} by
+the support count for {Milk, Diapers}.
+Confidence: 2/3 = 67%
+        Source: Web DataMining by Bing Liu
+                                                 Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               35
+                                                       Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                    10/01/2026
+In-Class Activity
+
+            Transaction                      Items
+            T1                               Soda, Soap, Window Cleaner
+            T2                               Milk, Soda, Window Cleaner
+            T3                               Soda, Window Cleaner
+            T4                               Window Cleaner, Soap, Soda
+            T5                               Window Cleaner, Soda
+
+Find Support for following items:
+a) { Soap, Soda}
+b) { Soap, Soda, Window Cleaner}
+
+Find confidence and support of following association rules:
+a) Soap → Soda
+b) Soda, Soap → Window Cleaner
+
+
+
+
+        Source: Web DataMining by Bing Liu
+                                                 Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               36
+                                                       Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                    10/01/2026
+US 5615341 A -
+A system and method for discovering consumer purchasing tendencies includes a computer-implemented
+program which identifies consumer transaction itemsets that are stored in a database and which appear in
+the database a user-defined minimum number of times, referred to as minimum support. The itemsets
+contain items that are characterized by a hierarchical taxonomy. Then, the system discovers association
+rules, potentially across different levels of the taxonomy, in the itemsets by comparing the number of
+times each of the large itemsets appears in the database to the number of times particular subsets of the
+itemset appear in the database. When the relationship exceeds a predetermined minimum confidence
+value, the system outputs a generalized association rule which is representative of purchasing tendencies
+of consumers. The set of generalized association rules can be pruned of uninteresting rules, i.e.,
+association rules which do not occur at a frequency that is significantly different than what is expected
+based upon the frequency of occurrence of the rule's ancestors.
+
+
+
+
+        https://www.google.com/patents/US5615341?dq=Association+rule+mining&hl=en&sa=X&ved=0CDIQ6AEwA2oVChMItYeY4MvjyAIVBC-ICh1I-QQM             37
+                                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                              Computer Engineering, San Jose State University.       CMPE 256 – Recommender Systems
+                                                                                                                                        10/01/2026
+US 5615341 A
+
+
+
+
+   https://www.google.com/patents/US5615341?dq=Association+rule+mining&hl=en&sa=X&ved=0CDIQ6AEwA2oVChMItYeY4MvjyAIVBC-ICh1I-QQM             38
+                                                  Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                         Computer Engineering, San Jose State University.       CMPE 256 – Recommender Systems
+                                                                                                                                   10/01/2026
+US 5615341 A
+
+
+
+
+   https://www.google.com/patents/US5615341?dq=Association+rule+mining&hl=en&sa=X&ved=0CDIQ6AEwA2oVChMItYeY4MvjyAIVBC-ICh1I-QQM             39
+                                                  Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                         Computer Engineering, San Jose State University.       CMPE 256 – Recommender Systems
+                                                                                                                                   10/01/2026
+Apriori Algorithm
+
+
+
+
+   Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               40
+         Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                      10/01/2026
+Apriori Algorithm
+The Apriori algorithm works in two steps:
+
+1. Generate all frequent itemsets: A frequent itemset is an itemset that has transaction support above
+minsup.
+2. Generate all confident association rules from the frequent itemsets: A confident association rule is a
+rule with confidence above minconf.
+                                                                                                             Important
+Frequent Item Set Generation:
+
+The Apriori algorithm relies on the apriori or downward closure property to efficiently generate all
+frequent itemsets.
+
+Downward Closure Property: If an itemset has minimum support, then every non-empty subset of this
+itemset also has minimum support.
+The idea is simple because if a transaction contains a set of items X, then it must contain any non-empty
+subset of X. This property and the minsup threshold prune a large number of itemsets that cannot be
+frequent.
+To ensure efficient itemset generation, the algorithm assumes that the items in I are sorted in
+lexicographic order (a total order). The order is used throughout the algorithm in each itemset. We use
+the notation {w[1], w[2], …, w[k]} to represent a k-itemset w consisting of items w[1], w[2],
+…, w[k], where w[1] < w[2] < … < w[k] according to the total order.
+        Source: Web DataMining by Bing Liu
+                                             Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                    41
+                                                   Computer Engineering, San Jose State University.               CMPE 256 – Recommender Systems
+                                                                                                                                     10/01/2026
+The Apriori - generating frequent itemsets
+
+
+
+
+    Source: Web DataMining by Bing Liu
+                                         Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               42
+                                               Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                            10/01/2026
+Frequent Itemset Generation
+For Item set I = { a, b, c, d, e}, a lattice structure can be used to enumerate the list of all possible itemsets.
+
+
+
+
+         Source: Web DataMining by Bing Liu
+                                              Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               43
+                                                    Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                 10/01/2026
+Frequent Itemset Generation
+In general, a data set that contains k items can potentially generate up to 2k -1 frequent items sets,
+excluding null set.
+
+For production data bases, for instance Amazon.com, k can be very large. Hence, the search space of
+itemsets that need to be explored is exponentially large.
+
+A brute force approach for finding frequent itemsets is to determine the support count for every
+candidate itemset in the lattice structure. To do this, we need to compare each candidate against every
+transaction, an operation that is shown below:
+If the candidate is contained {Bread, Milk} in a transaction, it is incremented.
+
+
+
+
+ Comparisons require: O(NMw)
+ N = Number of transactions
+ M = Number of Candidates in the set (2k – 1)
+ w = Maximum transaction width
+
+
+
+
+          Source: Web DataMining by Bing Liu
+                                                Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               44
+                                                      Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                   10/01/2026
+Frequent Itemset Generation
+There are several ways to reduce the computational complexity of frequent itemset generation:
+1. Reduce the number of candidate itemsets (M): The Apriori principle is an effective way to eliminate
+    some of the candidate itemsets without counting their support values.
+2. Reduce the number of comparisons: Instead of matching each candidate itemset against every
+    transaction, we can reduce the number of comparisons by using more advanced data structure.
+
+
+
+                                                                                                                       Important
+
+                                 Comparisons require: O(NMw)
+                                 N = Number of transactions
+                                 M = Number of Candidates in the set (2k – 1)
+                                 w = Maximum transaction width
+
+
+
+
+        Source: Web DataMining by Bing Liu
+                                              Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               45
+                                                    Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                 10/01/2026
+The Apriori Principle
+
+
+
+
+  If an itemset is frequent, then all its subsets
+  must also be frequent.
+
+
+
+
+    Source: Web DataMining by Bing Liu
+                                         Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               46
+                                               Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                            10/01/2026
+The Apriori Principle
+Consider itemset: {a, b, c, d, e} Suppose {c, d, e} is a frequent itemset. Clearly, any transaction that
+contains {c, d, e} must also contain its subsets, {c, d}, {c, e}, {d, e}, {c}, {d}, and {e}. Conversely, if an
+itemset such as {a, b} is infrequent, then all its supersets must be infrequent too.
+
+
+
+                                                                                                                    Important
+
+
+
+
+         Source: Web DataMining by Bing Liu
+                                              Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               47
+                                                    Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                 10/01/2026
+The Apriori Principle
+
+
+
+
+   Source: Web DataMining by Bing Liu
+                                        Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               48
+                                              Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                           10/01/2026
+                                     The strategy of trimming the exponential search space based on the
+                                            support measure is known as support-based pruning.
+
+
+
+
+Source: Web DataMining by Bing Liu
+                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               49
+                                           Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                        10/01/2026
+Example:2 Visit to Local Supermarket
+Table below shows a set of seven transactions. Each transaction ti is a set of items purchased in a basket in
+a store by a customer. The set I is the set of all items sold in the store.
+
+
+   Transaction                     Items
+   T1                              Bread, Milk
+   T2                              Bread, Diapers, Beer, Eggs
+   T3                              Milk, Diapers, Beer, Cola
+   T4                              Bread, Milk, Diapers, Beer
+   T5                              Bread, Milk, Diapers, Cola
+
+
+Consider the rule {Milk, Diapers} → {Beer}.
+Rule Support: since we have two transactions that have Milk & Diapers → Beer, the rule support = 2/5 =
+40%.
+Confidence: The rule’s confidence is obtained by dividing the support count for { Milk, Diapers, Beer} by
+the support count for {Milk, Diapers}.
+Confidence: 2/3 = 67%
+        Source: Web DataMining by Bing Liu
+                                                 Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               50
+                                                       Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                    10/01/2026
+Source: Web DataMining by Bing Liu
+                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               51
+                                           Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                        10/01/2026
+Source: Web DataMining by Bing Liu
+                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               52
+                                           Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                        10/01/2026
+Source: Web DataMining by Bing Liu
+                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               53
+                                           Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                        10/01/2026
+Source: Web DataMining by Bing Liu
+                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               54
+                                           Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                        10/01/2026
+Source: Web DataMining by Bing Liu
+                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               55
+                                           Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                        10/01/2026
+The Apriori – Candidate Generate Function
+
+
+
+
+    Source: Web DataMining by Bing Liu
+                                         Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               56
+                                               Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                            10/01/2026
+The Apriori
+
+                          Scan through the transactions and
+                          generate items count list
+
+
+
+                 No                        Check
+                                          Count >
+                                          min_sup
+
+ Discard                                                      Yes
+
+                              Prune Item set and re-check the
+                              combined set for min_sup
+
+
+
+
+     Source: Web DataMining by Bing Liu
+                                          Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               57
+                                                Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                             10/01/2026
+Example: re-visit to Local Supermarket
+Given the user-specified minsup = 30% and minconf = 80%, generate all association rules (sup is the
+support, and conf is the confidence)
+ Transaction                     Items
+ T1                              Noodles, Pickles, Milk
+ T2                              Noodles, Cheese
+ T3                              Cheese, Shoes
+ T4                              Noodles, Pickles, Cheese
+ T5                              Noodles, Pickles, Clothes, Cheese, Milk
+ T6                              Pickles, Clothes, Milk
+ T7                              Pickles, Milk, Clothes
+
+
+
+
+        Source: Web DataMining by Bing Liu
+                                              Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               58
+                                                    Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                 10/01/2026
+The Apriori
+
+                          Scan through the transactions and
+                          generate items count list
+                                                           Source: http://weka.sourceforge.net/doc.stable/weka/associations/Apriori.html
+
+
+
+
+                 No                        Check
+                                          Count >
+                                          min_sup
+
+ Discard                                                      Yes
+
+                              Prune Item set and re-check the
+                              combined set for min_sup
+
+
+
+
+     Source: Web DataMining by Bing Liu
+                                          Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                      59
+                                                Computer Engineering, San Jose State University.                 CMPE 256 – Recommender Systems
+                                                                                                                                    10/01/2026
+Association Rule
+Transaction Data for all Electronic Branch
+                       Transaction ID                                                  Items Bought
+                            T100                                                          I1,I2,I5
+                                T200                                                             I2,I4
+                                T300                                                             I2, I3
+                                T400                                                           I1,I2,I4
+                                T500                                                              I1,I3
+                                T600                                                              I2,I3
+                                T700                                                              I1,I3
+                                T800                                                        I1,I2,I3,I5
+                                T900                                                           I1,I2,I3
+
+
+ Find frequent item sets in D?
+
+    Source: Data Mining Concepts and Techniques by Jiawei Han and Micheline Kambler
+                                                          Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               60
+                                                                Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                             10/01/2026
+Association Rule
+Step 1: scans all of the transactions in order to count
+the number of occurrences of each item.
+  Transaction ID                                      Items Bought
+       T100                                                I1,I2,I5
+      T200                                                  I2,I4
+      T300                                                  I2, I3
+      T400                                                I1,I2,I4
+      T500                                                   I1,I3
+      T600                                                  I2,I3
+      T700                                                   I1,I3
+      T800                                               I1,I2,I3,I5
+                                                                                                              Items Bought           Count
+      T900                                                 I1,I2,I3
+                                                                                                                    I1                 6
+                                                                                                                   I2                  7
+                                                                                                                   I3                  5
+                                                                                                                   I4                  2
+    Source: Data Mining Concepts and Techniques by Jiawei Han and Micheline Kambler                                I5                  2
+                                                          Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                  61
+                                                                Computer Engineering, San Jose State University.             CMPE 256 – Recommender Systems
+                                                                                                                                                10/01/2026
+Association Rule
+Step 2: Suppose that the minimum support count required is 2, that is, min sup = 2. (Here, we are
+referring to absolute support because we are using a support count. The corresponding relative
+support is 2/9 = 22%). Eliminate all items that are less than min_sup.
+
+
+  Transaction ID                                      Items Bought
+       T100                                                I1,I2,I5
+      T200                                                  I2,I4
+      T300                                                  I2, I3
+      T400                                                I1,I2,I4
+      T500                                                   I1,I3
+      T600                                                  I2,I3
+      T700                                                   I1,I3
+                                                                                                                Items Bought           Count
+      T800                                               I1,I2,I3,I5
+                                                                                                                      I1                 6
+      T900                                                 I1,I2,I3
+                                                                                                                     I2                  7
+                                                                                                                     I3                  5
+                                                                                                                     I4                  2
+      Source: Data Mining Concepts and Techniques by Jiawei Han and Micheline Kambler                                I5                  2
+                                                            Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                  62
+                                                                  Computer Engineering, San Jose State University.             CMPE 256 – Recommender Systems
+                                                                                                                                                  10/01/2026
+Association Rule
+Step 3: Compute 2 itemset.
+
+      Items Bought                         Count
+          I1, I2                             4
+          I1, I3                             4
+          I1, I4                             1
+          I1, I5                             2
+          I2, I3                             4
+          I2, I4                             2
+          I2, I5                             2
+          I3, I4                             -
+          I3, I5                             1
+          I4, I5                             -
+
+
+
+
+      Source: Data Mining Concepts and Techniques by Jiawei Han and Micheline Kambler
+                                                            Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               63
+                                                                  Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                               10/01/2026
+Association Rule
+Step 4: Eliminate items that are less than minimum support (<2).
+
+      Items Bought                         Count
+          I1, I2                             4
+          I1, I3                             4
+          I1, I4                             1
+          I1, I5                             2
+          I2, I3                             4
+          I2, I4                             2                                                      Items Bought            Count
+          I2, I5                             2                                                          I1, I2                4
+          I3, I4                             0                                                          I1, I3                4
+          I3, I5                             1                                                          I1, I5                2
+          I4, I5                             0                                                          I2, I3                4
+                                                                                                        I2, I4                2
+                                                                                                        I2, I5                2
+
+
+      Source: Data Mining Concepts and Techniques by Jiawei Han and Micheline Kambler
+                                                            Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               64
+                                                                  Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                               10/01/2026
+Association Rule
+Step 5: Construct triplets:
+
+
+      Items Bought                         Count
+         I1, I2, I3                          2
+         I1, I2, I5                          2
+         I2, I3, I4                          0
+         I2, I3, I5                          1
+
+
+
+
+       Source: Data Mining Concepts and Techniques by Jiawei Han and Micheline Kambler
+                                                             Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               65
+                                                                   Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                                10/01/2026
+Association Rule
+Step 5: Construct triplets:
+
+
+      Items Bought                         Count
+         I1, I2, I3                          2
+         I1, I2, I5                          2
+         I2, I3, I4                          0
+         I2, I3, I5                          1
+
+
+
+
+       Source: Data Mining Concepts and Techniques by Jiawei Han and Micheline Kambler
+                                                             Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               66
+                                                                   Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                                10/01/2026
+Association Rule
+Step 6: Eliminate items that are less than minimum support (<2).
+
+
+      Items Bought                         Count
+         I1, I2, I3                          2
+         I1, I2, I5                          2
+         I2, I3, I4                          0
+         I2, I3, I5                          1
+
+
+
+
+Frequent bought items: I1, I2, I3 & I1, I2, I5
+
+
+
+
+       Source: Data Mining Concepts and Techniques by Jiawei Han and Micheline Kambler
+                                                             Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               67
+                                                                   Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                                10/01/2026
+Association Rule
+Step 6: Eliminate items that are less than minimum support (<2).
+
+
+      Items Bought                         Count
+         I1, I2, I3                          2
+         I1, I2, I5                          2
+         I2, I3, I4                          0
+         I2, I3, I5                          1
+
+
+
+
+Frequent bought items: I1, I2, I3 & I1, I2, I5
+
+
+
+
+       Source: Data Mining Concepts and Techniques by Jiawei Han and Micheline Kambler
+                                                             Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               68
+                                                                   Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                                10/01/2026
+Association Rule
+Step 1:In the first iteration of the algorithm, each item is a member of the set of candidate 1-itemsets,
+C1. The algorithm simply scans all of the transactions in order to count the number of occurrences of
+each item.
+
+Step 2: Suppose that the minimum support count required is 2, that is, min sup = 2. (Here, we are
+referring to absolute support because we are using a support count. The corresponding
+relative support is 2/9 = 22%). The set of frequent 1-itemsets, L1, can then be determined. It consists of
+the candidate 1-itemsets satisfying minimum support. In our example, all of the candidates in C1 satisfy
+minimum support.
+
+Step 3: To discover the set of frequent 2-itemsets, L2, the algorithm uses the join L1 on L1 to
+generate a candidate set of 2-itemsets, C2.8 C2 consists of jL1j 2-itemsets. Note that
+no candidates are removed fromC2 during the prune step because each subset of the
+candidates is also frequent.
+
+Step 4: Next, the transactions in D are scanned and the support count of each candidate itemset inC2 is
+accumulated, as shown in the middle table of the second row
+
+
+
+
+       Source: Data Mining Concepts and Techniques by Jiawei Han and Micheline Kambler
+                                                             Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               69
+                                                                   Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                                10/01/2026
+Association Rule
+Step 5: The set of frequent 2-itemsets, L2, is then determined, consisting of those candidate
+2-itemsets in C2 having minimum support.
+
+Step 6: The generation of the set of candidate 3-itemsets,C3, is detailed in Figure 5.3. From the join
+step, we first getC3 =L2 onL2 = ffI1, I2, I3g, fI1, I2, I5g, fI1, I3, I5g, fI2, I3, I4g,
+fI2, I3, I5g, fI2, I4, I5gg. Based on the Apriori property that all subsets of a frequent
+Itemset must also be frequent, we can determine that the four latter candidates cannot
+possibly be frequent. We therefore remove them fromC3, thereby saving the effort of
+unnecessarily obtaining their counts during the subsequent scan ofDto determine L3.
+Note that when given a candidate k-item set,we only need to check if its (k􀀀1)-subsets
+are frequent since the Apriori algorithm uses a level-wise search strategy. The resulting
+pruned version of C3
+
+Step 7: The transactions in D are scanned in order to determine L3, consisting of those candidate 3-
+itemsets in C3 having minimum support
+
+Step 8: The algorithm uses L3 on L3 to generate a candidate set of 4-itemsets, C4. Although
+the join results in ffI1, I2, I3, I5gg, this itemset is pruned because its subset ffI2, I3,
+I5gg is not frequent. Thus, C4 = f, and the algorithm terminates, having found all of
+the frequent itemsets.
+
+       Source: Data Mining Concepts and Techniques by Jiawei Han and Micheline Kambler
+                                                             Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               70
+                                                                   Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                                10/01/2026
+Example 2:
+ Transaction ID                                                                   Items Bought
+
+      T1                  {Mango, Onion, Nintendo, Key-chain, Eggs, Yo-yo}
+      T2                  {Doll, Onion, Nintendo, Key-chain, Eggs, Yo-yo}
+      T3                  {Mango, Apple, Key-chain, Eggs}
+      T4                  {Mango, Umbrella, Corn, Key-chain, Yo-yo}
+      T5                  {Corn, Onion, Onion, Key-chain, Ice-cream, Eggs}
+
+
+ Find the items that are frequently bought?
+ Rule: we say an item/item set is frequently bought if it is
+ bought at least 60% of times.
+
+
+
+
+    Source: http://nikhilvithlani.blogspot.com/2013/07/apriori-algorithm-for-data-mining-made.html
+                                                           Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               71
+                                                                 Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                              10/01/2026
+Association Rule
+  Transaction ID                                                                   Items Bought
+
+       T1                  {Mango, Onion, Nintendo, Key-chain, Eggs, Yo-yo}
+       T2                  {Doll, Onion, Nintendo, Key-chain, Eggs, Yo-yo}
+       T3                  {Mango, Apple, Key-chain, Eggs}
+       T4                  {Mango, Umbrella, Corn, Key-chain, Yo-yo}
+       T5                  {Corn, Onion, Onion, Key-chain, Ice-cream, Eggs}
+
+
+For simplicity,
+M = Mango
+O = Onion
+N = Nintendo
+K = Key-Chain
+Y = Yo-Yo
+
+     Source: http://nikhilvithlani.blogspot.com/2013/07/apriori-algorithm-for-data-mining-made.html
+                                                            Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               72
+                                                                  Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                               10/01/2026
+Association Rule
+  Transaction ID                                                                   Items Bought
+
+       T1                  {M,O,N,K,E,Y}
+       T2                  {D, O, N, K, E, Y}
+       T3                  {M, A, K, E}
+       T4                  {M, U, C, K, Y}
+       T5                  {C, O, O, K, I, E}
+
+
+For simplicity,
+M = Mango
+O = Onion
+N = Nintendo
+K = Key-Chain
+Y = Yo-Yo
+
+     Source: http://nikhilvithlani.blogspot.com/2013/07/apriori-algorithm-for-data-mining-made.html
+                                                            Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               73
+                                                                  Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                               10/01/2026
+Association Rule
+Step 1: Count occurrence of each item in the database
+  Transaction ID                           Items Bought
+
+       M                     3
+       O                    3
+       N                    2
+       K                    5
+        E                   4
+        Y                   3
+       D                    1
+       A                    1
+       U                    1
+        C                   2
+        I                   1
+
+
+
+      Source: http://nikhilvithlani.blogspot.com/2013/07/apriori-algorithm-for-data-mining-made.html
+                                                             Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               74
+                                                                   Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                                10/01/2026
+Association Rule
+Step 2: remove items that are of occurrence less than 3
+  Transaction ID                           Items Bought
+
+       M                     3
+       O                    3
+       N                    2
+       K                    5
+        E                   4
+        Y                   3
+                                                                                                                  Transaction        Items Bought
+       D                    1                                                                                         ID
+
+       A                    1                                                                                            M       3
+       U                    1                                                                                            O       3
+        C                   2                                                                                                K   5
+        I                   1                                                                                                E   4
+                                                                                                                             Y   3
+
+      Source: http://nikhilvithlani.blogspot.com/2013/07/apriori-algorithm-for-data-mining-made.html
+                                                             Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                       75
+                                                                   Computer Engineering, San Jose State University.                  CMPE 256 – Recommender Systems
+                                                                                                                                                        10/01/2026
+Association Rule
+Step 3: We start making pairs from the first item, like MO,MK,ME,MY
+and then we start with the second item like OK,OE,OY. We did not do
+OM because we already did MO when we were making pairs with M
+and buying a Mango and Onion together is same as buying Onion
+and Mango together. After making all the pairs we get,
+                                                                                             Transaction
+                                                                                                 ID
+                                                                                                  MO
+  Transaction             Items Bought
+      ID                                                                                          MK
+      M              3                                                                             ME
+      O             3                                                                              MY
+      K             5                                                                              OK
+      E             4                                                                              OE
+      Y             3                                                                              OY
+                                                                                                   KE
+                                                                                                   KY
+       Source: http://nikhilvithlani.blogspot.com/2013/07/apriori-algorithm-for-data-mining-made.html
+                                                                                                   EY
+                                                              Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                    Computer Engineering, San Jose State University.
+                                                                                                                                                          76
+                                                                                                                              CMPE 256 – Recommender Systems
+                                                                                                                                                 10/01/2026
+Association Rule
+Step 4: We start making pairs from the first item, like MO,MK,ME,MY and then we start with the second
+item like OK,OE,OY. We did not do OM because we already did MO when we were making pairs with M
+and buying a Mango and Onion together is same as buying Onion and Mango together. After making all the
+pairs we get,
+
+  Transaction            Items Bought
+                                                                                                                          Transaction       Items Bought
+      ID
+                                                                                                                              ID
+     MO            1                                                                                                           MO                   1
+     MK            3                                                                                                           MK                  3
+     ME            2                                                   Rule      ME                                                                2
+     MY            2
+                                                                   (Frequency 3) MY                                                                2
+     OK            3                                                                                                           OK                  3
+     OE            3                                                                                                           OE                  3
+     OY            2                                                                                                           OY                  2
+     KE            4                                                                                                           KE                  4
+     KY            3                                                                                                           KY                  3
+     EY            2                                                                                                           EY                  2
+        Source: http://nikhilvithlani.blogspot.com/2013/07/apriori-algorithm-for-data-mining-made.html
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                        77
+                                                                     Computer Engineering, San Jose State University.                   CMPE 256 – Recommender Systems
+                                                                                                                                                           10/01/2026
+Association Rule
+Step 5: Assemble triplets
+ Transaction            Items Bought                           Transaction                   Items Bought
+     ID                                                            ID
+    MK                           3                                  MK                                 3
+    OK                           3                                  OK                                 3
+    OE                           3                                  OE                                 3
+    KE                          4                                   KE                                4
+    KY                           3                                  KY                                 3
+
+OK & OE → OKE
+KE & KY → KEY
+
+
+
+
+         Source: http://nikhilvithlani.blogspot.com/2013/07/apriori-algorithm-for-data-mining-made.html
+                                                                Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               78
+                                                                      Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                                   10/01/2026
+Association Rule
+Step 6: Then we find how many times O,K,E are bought together in the original table and same for K,E,Y
+and we get the following table
+
+  Transaction            Items Bought
+      ID
+    OKE                          3
+    KEY                          2
+
+
+
+Step 7: So we again apply the golden rule, that is, the item set must be bought together at least 3 times
+which leaves us with just OKE, Since KEY are bought together just two times.
+
+Thus the set of three items that are bought together most frequently are O,K,E.
+
+
+
+
+        Source: http://nikhilvithlani.blogspot.com/2013/07/apriori-algorithm-for-data-mining-made.html
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               79
+                                                                     Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                                  10/01/2026
+Association Rule
+Confidence:
+We can take our frequent itemset knowledge even further, by finding (deducing) association rules using
+the frequent itemset. In simple words, We know that O,K,E are brought together frequently, but, what is
+the association between them. To do this we create, we list all the subsets of frequently bought items
+(O,K,E) in our case, we get following subsets,
+• {O}
+• {K}
+• {E}
+• {O,K}
+• {K,E}
+• {O,E}
+Now, we find the association among all the subsets
+
+{O} => {K,E} : (if 'O' is bought, what is the probability that 'K' and 'E' would be bought in the same
+transaction) O is bought in 3 transactions and in all those transactions 'K' and 'E' are also bought, i.e.
+Confidence = 3/3 x 100 = 100%. We can say with 100% confidence that if O is bought K and E would also be
+bought, so If you have an online store like amazon.com and a user is viewing Onion, you can say, customers
+who bought Onion also bought Key-chain and Eggs.
+
+
+
+        Source: http://nikhilvithlani.blogspot.com/2013/07/apriori-algorithm-for-data-mining-made.html
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               80
+                                                                     Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                                  10/01/2026
+Association Rule
+On the same lines
+{K} => {O,E} : Confidence is 3/5 x 100% = 60%
+{E} => {O,K} : Confidence is 3/4 x 100% = 75%
+{K,E} => {O} : Confidence is 3/3 x 100% = 100%
+{O,E} => {K} : Confidence is 3/4 x 100% = 75%
+{O,K} => {E} : Confidence is 3/4 x 100% = 100%
+
+
+
+
+        Source: http://nikhilvithlani.blogspot.com/2013/07/apriori-algorithm-for-data-mining-made.html                                                     81
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                     Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                                  10/01/2026
+In-Class assignment
+Given the user-specified minsup = 30% and minconf = 80%, generate all association rules (sup is the
+support, and conf is the confidence)
+ Transaction                     Items
+ T1                              Noodles, Pickles, Milk
+ T2                              Noodles, Cheese
+ T3                              Cheese, Shoes
+ T4                              Noodles, Pickles, Cheese
+ T5                              Noodles, Pickles, Clothes, Cheese, Milk
+ T6                              Pickles, Clothes, Milk
+ T7                              Pickles, Milk, Clothes
+
+
+
+
+        Source: Web DataMining by Bing Liu                    https://stackabuse.com/association-rule-mining-via-apriori-algorithm-in-python/
+                                              Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                                      82
+                                                    Computer Engineering, San Jose State University.                                CMPE  256 – Recommender Systems
+                                                                                                                                                      10/01/2026
+Store Data
+
+
+
+
+   Source: Web DataMining by Bing Liu                   https://stackabuse.com/association-rule-mining-via-apriori-algorithm-in-python/
+                                        Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                                      83
+                                              Computer Engineering, San Jose State University.                                CMPE  256 – Recommender Systems
+                                                                                                                                                10/01/2026
+Machine Learning Notebooks
+
+
+
+
+   https://github.com/Azure/MachineLearningNotebooks/tree/master/how-to-use-azureml/automated-machine-learning#introduction
+                                                              Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               84
+                                                                     Computer Engineering, San Jose State University.         CMPE 256 – Recommender Systems
+                                                                                                                                                 10/01/2026
+Machine Learning Notebooks
+
+
+                                 https://colab.research.go
+                                 ogle.com/drive/1dkZITXbE
+                                 M9hZykd5qyWZ2rljri1Pdt
+                                 ud?pli=1&authuser=1#scr
+                                 ollTo=71r1sShzG4Sg&forc
+                                 eEdit=true&sandboxMode
+                                 =true
+
+
+   https://colab.research.google.com/drive/1dkZITXbEM9hZykd5qyWZ2rljri1Pdtud?pli=1&authuser=1#scrollTo=71r1sShzG4Sg&forceEdit=true&sandboxMode=true
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                               85
+                                                                       Computer Engineering, San Jose State University.                      CMPE   256 – Recommender Systems
+                                                                                                                                                                 10/01/2026
+Machine Learning Notebooks
+
+
+                                 https://colab.research.go
+                                 ogle.com/drive/1dkZITXbE
+                                 M9hZykd5qyWZ2rljri1Pdt
+                                 ud?pli=1&authuser=1#scr
+                                 ollTo=71r1sShzG4Sg&forc
+                                 eEdit=true&sandboxMode
+                                 =true
+
+
+   https://colab.research.google.com/drive/1dkZITXbEM9hZykd5qyWZ2rljri1Pdtud?pli=1&authuser=1#scrollTo=71r1sShzG4Sg&forceEdit=true&sandboxMode=true
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                               86
+                                                                       Computer Engineering, San Jose State University.                      CMPE   256 – Recommender Systems
+                                                                                                                                                                 10/01/2026
+Machine Learning Notebooks
+
+
+          https://colab.research.go
+          ogle.com/drive/1dkZITXbE
+          https://rasbt.github.io/ml
+          M9hZykd5qyWZ2rljri1Pdt
+          xtend/user_guide/freque
+          ud?pli=1&authuser=1#scr
+          nt_patterns/association_r
+          ollTo=71r1sShzG4Sg&forc
+          ules/
+          eEdit=true&sandboxMode
+          =true
+
+
+                 Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               87
+                       Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                    10/01/2026
+Store Data
+   # -*- coding: utf-8 -*-
+   """
+   Created on Fri Sep 27 17:38:31 2019
+
+   @author: CHVUPPAL
+   """
+
+   import numpy as np
+   import matplotlib.pyplot as plt
+   import pandas as pd
+   from apyori import apriori
+
+
+   #store_data = pd.read_csv('C:\\Hanumayamma\\CMPE297\\store_data.csv')
+   #print(store_data.head())
+
+
+   store_data = pd.read_csv('C:\\Hanumayamma\\CMPE297\\store_data.csv', header=None)
+   print(store_data.head())
+
+   records = []
+   for i in range(0, 7501):
+     records.append([str(store_data.values[i,j]) for j in range(0, 20)])
+
+
+   print(records)
+   print(store_data.shape)
+
+   Source: Web DataMining by Bing Liu                            https://stackabuse.com/association-rule-mining-via-apriori-algorithm-in-python/
+                                                 Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                                      88
+                                                       Computer Engineering, San Jose State University.                                CMPE  256 – Recommender Systems
+                                                                                                                                                         10/01/2026
+Store Data
+association_rules = apriori(records, min_support=0.002, min_confidence=0.2, min_lift=3, min_length=2)
+association_results = list(association_rules)
+
+print(association_results)
+#print(len(association_rules))
+
+#print(association_rules[0])
+
+print("items\n")
+
+
+
+for item in association_results:
+
+  # first index of the inner list
+  # Contains base item and add item
+  pair = item[0]
+  print(pair)
+  items = [x for x in pair]
+  print("Rule: " + items[0] + " -> " + items[1])
+
+  #second index of the inner list
+  print("Support: " + str(item[1]))
+
+  #third index of the list located at 0th
+  #of the third index of the inner list
+
+  print("Confidence: " + str(item[2][0][2]))
+  print("Lift: " + str(item[2][0][3]))
+
+
+             Source: Web DataMining by Bing Liu                       https://stackabuse.com/association-rule-mining-via-apriori-algorithm-in-python/
+                                                      Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                                      89
+print("DONE****")                                           Computer Engineering, San Jose State University.                                CMPE  256 – Recommender Systems
+print(len(association_results))                                                                                                                               10/01/2026
+Store Data
+
+
+
+
+   Source: Web DataMining by Bing Liu                   https://stackabuse.com/association-rule-mining-via-apriori-algorithm-in-python/
+                                        Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                                      90
+                                              Computer Engineering, San Jose State University.                                CMPE  256 – Recommender Systems
+                                                                                                                                                10/01/2026
+Store Data
+Rule: mineral water -> milk
+Support: 0.0022663644847353685
+Confidence: 0.265625
+Lift: 5.257132255936676
+frozenset({'mineral water', 'milk', 'nan', 'spaghetti', 'olive oil'})
+Rule: mineral water -> milk
+Support: 0.003332888948140248
+Confidence: 0.211864406779661
+Lift: 3.216993755575379
+frozenset({'tomatoes', 'mineral water', 'milk', 'nan', 'spaghetti'})
+Rule: tomatoes -> mineral water
+Support: 0.003332888948140248
+Confidence: 0.211864406779661
+Lift: 3.0978458387022165
+frozenset({'mineral water', 'milk', 'nan', 'spaghetti', 'turkey'})
+Rule: mineral water -> milk
+Support: 0.0026663111585121984
+Confidence: 0.41666666666666663
+Lift: 3.215449245541838
+frozenset({'mineral water', 'nan', 'spaghetti', 'pancakes', 'olive oil'})
+Rule: mineral water -> nan
+Support: 0.0027996267164378083
+Confidence: 0.6
+Lift: 3.446094946401225
+frozenset({'shrimp', 'mineral water', 'nan', 'spaghetti', 'olive oil'})
+Rule: shrimp -> mineral water
+Support: 0.0022663644847353685
+Confidence: 0.22077922077922077
+Lift: 3.089673386315177
+
+
+
+
+               Source: Web DataMining by Bing Liu                                       https://stackabuse.com/association-rule-mining-via-apriori-algorithm-in-python/
+                                                                        Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                                      91
+                                                                              Computer Engineering, San Jose State University.                                CMPE  256 – Recommender Systems
+                                                                                                                                                                                10/01/2026
+APYORI.PY
+#!/usr/bin/env python
+
+"""
+a simple implementation of Apriori algorithm by Python.
+"""
+
+import sys
+import csv
+import argparse
+import json
+import os
+from collections import namedtuple
+from itertools import combinations
+from itertools import chain
+
+
+# Meta informations.
+__version__ = '1.1.1'
+__author__ = 'Yu Mochizuki'
+__author_email__ = 'ymoch.dev@gmail.com'
+
+
+
+
+             Source: Web DataMining by Bing Liu                           https://stackabuse.com/association-rule-mining-via-apriori-algorithm-in-python/
+                                                          Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                                      92
+                                                                Computer Engineering, San Jose State University.                                CMPE  256 – Recommender Systems
+                                                                                                                                                                  10/01/2026
+APYORI.PY
+class TransactionManager(object):
+   """
+   Transaction managers.
+   """
+
+  def __init__(self, transactions):
+    """
+    Initialize.
+
+    Arguments:
+      transactions -- A transaction iterable object
+               (eg. [['A', 'B'], ['B', 'C']]).
+    """
+    self.__num_transaction = 0
+    self.__items = []
+    self.__transaction_index_map = {}
+
+    for transaction in transactions:
+      self.add_transaction(transaction)
+
+  def add_transaction(self, transaction):
+    """
+    Add a transaction.
+
+    Arguments:
+      transaction -- A transaction as an iterable object (eg. ['A', 'B']).
+    """
+    for item in transaction:
+      if item not in self.__transaction_index_map:
+          self.__items.append(item)
+          self.__transaction_index_map[item] = set()
+      self.__transaction_index_map[item].add(self.__num_transaction)
+    self.__num_transaction += 1
+
+
+              Source: Web DataMining by Bing Liu                                   https://stackabuse.com/association-rule-mining-via-apriori-algorithm-in-python/
+                                                                   Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                                      93
+                                                                         Computer Engineering, San Jose State University.                                CMPE  256 – Recommender Systems
+                                                                                                                                                                           10/01/2026
+APYORI.PY
+def initial_candidates(self):
+     """
+     Returns the initial candidates.
+     """
+     return [frozenset([item]) for item in self.items]
+
+  @property
+  def num_transaction(self):
+    """
+    Returns the number of transactions.
+    """
+    return self.__num_transaction
+
+  @property
+  def items(self):
+    """
+    Returns the item list that the transaction is consisted of.
+    """
+    return sorted(self.__items)
+
+  @staticmethod
+  def create(transactions):
+    """
+    Create the TransactionManager with a transaction instance.
+    If the given instance is a TransactionManager, this returns itself.
+    """
+    if isinstance(transactions, TransactionManager):
+        return transactions
+    return TransactionManager(transactions)
+
+
+
+
+              Source: Web DataMining by Bing Liu                                    https://stackabuse.com/association-rule-mining-via-apriori-algorithm-in-python/
+                                                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                                      94
+                                                                          Computer Engineering, San Jose State University.                                CMPE  256 – Recommender Systems
+                                                                                                                                                                            10/01/2026
+APYORI.PY
+
+
+
+
+  Source: Web DataMining by Bing Liu                   https://stackabuse.com/association-rule-mining-via-apriori-algorithm-in-python/
+                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                                      95
+                                             Computer Engineering, San Jose State University.                                CMPE  256 – Recommender Systems
+                                                                                                                                               10/01/2026
+APYORI.PY
+
+
+
+
+  Source: Web DataMining by Bing Liu                   https://stackabuse.com/association-rule-mining-via-apriori-algorithm-in-python/
+                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                                      96
+                                             Computer Engineering, San Jose State University.                                CMPE  256 – Recommender Systems
+                                                                                                                                               10/01/2026
+apyori 1.1.1   https://pypi.org/project/apyori/
+
+
+
+
+                  Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               97
+                        Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                     10/01/2026
+apyori 1.1.1   https://pypi.org/project/apyori/
+
+
+
+
+                  Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               98
+                        Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                     10/01/2026
+Azure AI Gallery                                              https://gallery.azure.ai/Experiment/Recommendation-Engines-Using-Apriori-
+                                                              Algorithm
+
+
+
+
+   Source: https://gallery.azure.ai/Experiment/Recommendation-Engines-Using-Apriori-Algorithm                                                        99
+                                                         Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                               Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                            10/01/2026
+Azure Recommendation Engine - Apriori
+
+
+
+
+   https://gallery.azure.ai/Experiment/Recommendation-Engines-Using-Apriori-
+   Algorithm
+
+
+
+
+   Source: https://gallery.azure.ai/Experiment/Recommendation-Engines-Using-Apriori-Algorithm                                                       100
+                                                         Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                               Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                            10/01/2026
+Azure Recommendation Engine - Apriori
+
+
+
+
+                                                           https://gallery.azure.ai/Experiment/Recommendation-Engines-Using-Apriori-
+                                                           Algorithm
+
+
+
+
+   Source: https://gallery.azure.ai/Experiment/Recommendation-Engines-Using-Apriori-Algorithm                                                       101
+                                                         Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                               Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                            10/01/2026
+Azure Recommendation Engine - Apriori
+
+
+
+
+   Source: https://gallery.azure.ai/Experiment/Recommendation-Engines-Using-Apriori-Algorithm                                                       102
+                                                         Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                               Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                            10/01/2026
+Azure Recommendation Engine - Apriori
+
+
+
+
+   Source: https://gallery.azure.ai/Experiment/Recommendation-Engines-Using-Apriori-Algorithm                                                       103
+                                                         Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                               Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                            10/01/2026
+Azure Recommendation Engine - Apriori
+
+
+
+
+   Source: https://gallery.azure.ai/Experiment/Recommendation-Engines-Using-Apriori-Algorithm                                                       104
+                                                         Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                               Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                            10/01/2026
+Azure Recommendation Engine - Apriori
+
+'Recommendation Engines-Using Apriori Algorithm' test returned
+["{Dark Chocolate Minis,Organic Pink Lemonade Bunny Fruit
+Snacks,Peach-Pear Sparkling Water}","{Sparkling Water, Natural
+Mango Essenced}"]...
+•Result:
+{"Results":{"output1":{"type":"table","value":{"ColumnNames":["P
+roduct
+Name","Recommendations"],"ColumnTypes":["String","String"],"V
+alues":[["{Dark Chocolate Minis,Organic Pink Lemonade Bunny
+Fruit Snacks,Peach-Pear Sparkling Water}","{Sparkling Water,
+Natural Mango Essenced}"]]}}}}
+
+
+
+     Source: https://gallery.azure.ai/Experiment/Recommendation-Engines-Using-Apriori-Algorithm                                                       105
+                                                           Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                 Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                              10/01/2026
+Azure Recommendation Engine - Apriori
+
+
+
+
+   Source: https://gallery.azure.ai/Experiment/Recommendation-Engines-Using-Apriori-Algorithm                                                       106
+                                                         Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                               Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                            10/01/2026
+Azure Recommendation Engine - Apriori
+
+
+
+
+   Source: https://gallery.azure.ai/Experiment/Recommendation-Engines-Using-Apriori-Algorithm                                                       107
+                                                         Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                               Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                            10/01/2026
+WEKA
+
+
+
+
+  Source: http://nikhilvithlani.blogspot.com/2013/07/apriori-algorithm-for-data-mining-made.html                                                    108
+                                                         Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                               Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                                            10/01/2026
+Java Code
+
+
+
+
+                                                         Chandrasekar Vuppalapati, Professor, MS Software Engineering,                              109
+                                                                                                                         CMPE 256 – Recommender Systems
+   Source: http://www2.cs.uregina.ca/~dbd/cs831/notes/itemsets/itemset_prog1.html
+                                                               Computer Engineering, San Jose State University.
+                                                                                                                                            10/01/2026
+References
+•    Apriori algorithm for Data Mining – made simple, http://nikhilvithlani.blogspot.com/2012/03/apriori-
+    algorithm-for-data-mining-made.html
+•   Fast Algorithms for Mining Association Rules, http://rakesh.agrawal-
+    family.com/papers/vldb94apriori.pdf
+•   Apriori Implementation, http://www2.cs.uregina.ca/~dbd/cs831/notes/itemsets/itemset_prog1.html
+•   Association Rules in Data Mining,
+    http://searchbusinessanalytics.techtarget.com/definition/association-rules-in-data-mining
+•   Association Rules and Frequent Itemsets, http://infolab.stanford.edu/~ullman/mining/assocrules.pdf
+•   Association Analysis: Basic Concepts and Algorithms, http://www-
+    users.cs.umn.edu/~kumar/dmbook/ch6.pdf
+
+
+
+
+                                         Chandrasekar Vuppalapati, Professor, MS Software Engineering,                              110
+                                               Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                                            10/01/2026
+

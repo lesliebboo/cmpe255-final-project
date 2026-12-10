@@ -1,0 +1,2952 @@
+Build, deploy, and operate agents
+with Foundry Agent Service
+Chandrasekar Vuppalapati
+Principal Cloud Solution Architect
+chvuppal@microsoft.com
+Chandrasekar.Vuppalapati@microsoft.com
+
+
+September 2026
+Contents
+01                           05                          09
+A New Frontier: Agentic AI   Agent Lifecycle - Deploy    Get Started
+
+
+
+02                           06
+Agent patterns               Agent Lifecycle - Operate
+
+
+
+03                           07
+Overview & foundations       Architectures
+
+
+
+04                           08
+Agent Lifecycle - Build      Use Cases
+          AI adoption is accelerating and
+           AI agents are at the forefront
+
+                           82%
+1.3B                       of organizations intend to
+                           integrate them within 1–3 years
+
+
+AI agents
+by 2028
+                           40%
+                           Of enterprise apps will be integrated
+                           with task-specific AI agents by 2026
+The opportunity for
+autonomous AI is growing…
+
+By 2028, at least 15% of day-to-
+day work decisions will be made
+autonomously through agentic
+AI, up from 0% in 2024.*
+
+* Gartner® 2025 Top Strategic Technology Trends E-Book, Gene Alvarez and Tom Coshow, 2024,
+emt.gartnerweb.com/ngw/globalassets/en/information-technology/documents/trends/2025-top-tech-
+trends-ebook.pdf. GARTNER is a registered trademark and service mark of Gartner, 2nc. and/or its affiliates in
+the U.S. and internationally and is used herein with permission. All rights reserved.
+                                     Agentic AI is the new frontier
+
+                         Before agent                                          After agent
+
+
+                  Rule-based automation                                LLM-based automation
+
+
+
+
+•   Requires data cleaning and structuring           •   LLMs spend little time structuring data
+
+•   Needs complex logic and coding                   •   Logic can be defined by natural language
+
+•   Cannot handle novel cases                        •   LLMs can handle novel cases
+                                                                          To
+
+
+                                    From                             Multi-model
+
+
+                                                              Multi-agent systems that act
+                                 Single model
+
+                                                                   Integrated system
+                            Assistants that respond                    workflows
+Agentic AI changes how
+businesses operate         Isolated chat experience               Human-and-agent
+                                                                    collaboration
+
+                              Human-in-the-loop
+                                                                Operational intelligence
+
+                            Conversation interfaces
+
+
+
+                           Organizations that master agents can automate multi-step
+                         workflows, integrate deeply with systems, reduce cost and cycle
+                                       time, and deliver new business model
+                                                AI apps and agents are transforming
+                                                 industries and business functions
+                                          Healthcare                                                                         Customer Service & Support
+
+
+                                          AI diagnostics                                                                     24/7 availability bots
+                                          Patient onboarding                                                                 Routine automation agents
+                                          Clinical assistant agents                                                          Quality standardization agents
+Finance                                                                                      Sales & Marketing
+
+
+Robo-advisors for investment                                                                 Personalized engagement
+AI-driven fraud detection                                                                    AI-driven predictive lead management
+AI-based credit scoring                                                                      Dynamic and real-time selling
+
+
+              Retail                                                                                                         Finance & Business Operations
+
+
+              Personalized product recommendations
+                                                                                  AI apps                                    Automated reporting
+              AI-driven inventory forecasting                                   and agents                                   Real-time fraud prevention
+                                                                                                                             Auditing agenting
+              Customer service chatbots
+                                                                                             Human Resources
+
+
+Education                                                                                    Recruitment agents
+                                                                                             Individualized programming
+AI tutoring agents                                                                           Predictive retention and engagement
+                                          Manufacturing
+Personalized learning paths
+Automated grading system
+                                                                                             Supply Chain
+                                          Predictive maintenance agents                                           AI-driven predictive forecasting
+                                          AI-driven quality control                                               Intelligent route planning
+                                          AI-driven supply chain optimization                                     Continuous monitoring agents
+                                      Functional impact of AI agents at Microsoft
+                             CUSTOMER SERVICE                                             SALES                             MARKETING                                          HR
+
+
+
+
+  11.5%                                                    9.4%                                   21.5%                                     25%
+  faster in resolving                                      higher revenue per seller              increase in conversion                    greater accuracy in answering
+  cases for Azure support team                             for one business group                 rates on Azure.com                        questions through employee self-
+                                                                                                                                            service
+
+
+
+                                           FINANCE                                        LEGAL                                        IT
+
+
+
+
+  60%                                                      5%                                     36%
+  reduction in case resolution time in                     reduction expected                     increase for the self-help success
+  cash collections                                         in external spend for regulatory       rate for employees
+                                                           work in 2025
+
+
+                                                              Customer Zero outcomes –with reliability at scale.
+Source: AI is Already Changing Work – Microsoft Included
+                       Input                            Agent                         Output
+
+
+                                                           LLM
+             System                User                                          Agent      Tool
+             events              messages                                       messages   results
+                                                        Instructions
+What is an             Agent
+                      messages                             Tools
+agent?
+
+                                                         Tool calls
+
+
+
+                                            Retrieval     Actions      Memory
+  Unlike previous tools, AI Agent can…
+
+
+reason,          act and                 learn
+                               The spectrum of agentic architectures
+
+        Simple prompt agent                                 Multi-agent system                         Long-running, agent harness
+
+                                                                                                                                                       Compliance
+                                                                                                     Triage agent           Code fix agent
+                                                                                                                                                         agent
+                                                  conversation
+                                  answer
+                query      data
+                                                                                                                        Agent harness loop
+
+                                                                                                                                             Execute (Shell,
+                                                                                                               Plan tasks
+                                                                                                                                               filesystem)
+                                                  input     output   query      data         data
+
+                                                                                                                                             Assess progress
+                        docs                                                           databases              Iterate until complete
+                                                                             docs
+
+
+A single agent responds to a user query in one   An orchestrator delegates tasks to specialized     Specialized agents operate within an
+turn—retrieving data from tools, search, or      agents—each with its own tools and data            autonomous loop—planning tasks, executing
+memory and returning an answer directly. The     sources—then synthesizes their outputs into a      actions, and assessing progress iteratively until
+human stays in the loop for every interaction.   unified response. The human initiates the          the goal is complete. The human sets the
+                                                 conversation; agents coordinate the work.          objective; agents drive execution end-to-end.
+
+
+
+  Human-driven                                                                                                                               Agent-driven
+Components of an agent harness
+The infrastructure that turns a model into a reliable, production-ready agent
+
+
+
+              Agent loop                       Context management                       Skills and tools
+
+
+
+
+        Reason, act, observe, repeat       Compress, prioritize, fit the window     Instruct, read, write, execute
+
+
+
+
+              Sub-agents                               Memory                             Permissions
+
+
+
+
+         Delegate, fan out, collect        Remember across turns and sessions     Gate actions, ask human approval
+The emergent agent architecture stack
+
+                                                                                                                                   TRUST + SECURITY
+
+
+
+
+                                                                                                                                                         Observability • Identity • Governance • Threat detection • Auto-optimization
+                   BUILD
+                   Agent Harness
+                   The orchestration framework wrapping the model — managing lifecycle, tool access, shell command, file access, state, checkpointing,
+                   and multi-agent coordination
+CONTROL & GOVERN
+
+
+
+
+                   HOST
+                   Agent Runtime
+                   Isolated, secure execution environments where agents run untrusted — sub-second cold start, long-running tasks, resource isolation
+
+
+
+
+                   GROUND
+                   Intelligence / Context Engineering
+                   Grounding, tools, memory, skills, and eval loops — context engineering is the new prompt engineering
+             Building agents is no longer the hard part,
+                 the hard part is operating at scale
+
+
+
+Fragmented Tool &   Disconnected Path       Lack of       Manual Debugging
+ Data Integration   to Isolated Runtime   Observability       and Fix
+Sandbox to Production
+Enterprises need a smooth path from quick prototype to production-grade deployment
+
+                                                         STAGE 1 /                                                         STAGE 2 /
+                                                        PROTOTYPE                                                        PRODUCTION
+
+
+
+  Quick Prototype Sandbox                                            Secure Enterprise Runtime
+  Spin up an idea in minutes — build with the framework or           Same agent, hardened — promote to an isolated runtime
+  harness of your choice.                                            governed for the enterprise.
+
+            Coding agents                                                      Isolated, secure execution
+    {}      Rapid scaffolding for short-lived experiments
+                                                                       ◈       Sandboxed runtime with identity, policy, and audit
+
+            Claw runtimes                                                      Enterprise intelligence grounding
+    >_      Long-running agents with persistent state
+                                                                       ◉       Secure access to org data, tools, and knowledge
+
+            Bring-your-own framework                                           Continuous eval & optimization
+            Use the harness developers already love                            Live evals, telemetry, and tuning loops in production
+
+
+  // move fast · iterate freely                                      // ship safely · scale confidently
+                          Microsoft Agent Platform
+                          Build in GitHub. Run and optimize in Foundry.
+                   Reach users in M365, Teams, and everywhere work gets done.
+
+                                                 Governed agent lifecycle
+
+
+                                                        Run in Foundry
+                                         Update models, optimize prompts, skills, and tools.
+
+
+                                                                                       Optimize & Evaluate
+                            Agent runtime
+                                                                                        models + agents
+                          plan / act / observe
+Build in GitHub                                                                           routing + RL
+                             model + tools                                                                   Distribution
+      Code                                                                                 eval signals
+                                                                                                             M365 Copilot
+    Prompts
+                                                                                                               Teams
+  Skills + tools
+                                                             AI Models                                       Apps + APIs
+   Eval assets
+                                             14k models: global, data zone, and sovereign
+
+
+
+
+                                             Ground with IQ – enterprise context
+
+
+                            Govern with Agent 365 – Observe, Secure, Govern with Identity
+                                        Microsoft Foundry
+                                    Streamline development with native IDE experiences
+
+                    GitHub                Visual Studio            Visual Studio Code             Copilot Studio
+
+
+
+
+Models                Agent Service                           IQ                               Tools                       Machine Learning
+
+         Build context-aware and action-oriented agents with 1,400+ pre-built connections and MCP tools
+
+                                                                      Microsoft Bing            Microsoft Fabric              Microsoft OneLake
+
+
+
+                                                     Control Plane
+
+               Leverage a complete signals management layer with Microsoft Security integrations
+
+              Microsoft Agent 365             Microsoft Defender           Microsoft Purview             Microsoft Entra
+
+
+                                        Security, compliance, and governance
+Build AI apps and agents that scale                                                                                                     Trust + security
+                                                                                                                                   Foundry Control Plane    Agent 365
+
+
+
+
+                                                          BUILD: Develop autonomous agents with the framework of your choice
+                                             Microsoft Agent                  GitHub Copilot                                             Prompt agents
+                                                                                                            3P frameworks
+                                             Framework                        SDK                                                        via playground or SDK
+
+ Foundry Agent Service
+                                                                   HOST: Deploy to an isolated, secure execution runtime
+ Seamless hosting
+                                                                             Hosted agents in Foundry Agent Service
+ Build agents locally with the framework
+ you choose, and seamlessly host in a
+ secure, isolated environment
+                                                      GROUND: Ground with knowledge, tools, memory, skills, and eval loops
+                                             Foundry IQ                                     Foundry Tools                       Memory in Agent Service
+ Connected intelligence
+ Empower agents with memory,
+ knowledge, and over 1,400 MCP-            OPTIMIZE: Improve agent quality and optimize costs autonomously with eval and tracing data
+ enabled connectors
+                                                           Observability in Control Plane                             Agent optimizer in Agent Service
+
+
+ Enterprise trust and reach
+ Operate confidently in a secure                                        PUBLISH: Bring agents into the hands of users
+ environment and one-click path
+ to where users already work
+End-to-end agentic AI
+lifecycle
+                        Build   Deploy   Operate
+Resource model & access
+Control plane (ARM)
+                                                Tenant
+
+                                      (Management group hierarchy)
+
+                                             Subscriptions
+
+                                            Resource groups
+
+                  Foundry accounts
+
+
+                  Model deployments
+
+
+                                                                      Other resources the solution might use
+                        Projects
+                                                                     (e.g., Azure Container Registry, Application
+                                                                             Insights, AI Search, Key Vault)
+                      Connections
+Accounts and projects separate platform
+and team responsibilities
+
+
+  Accounts                                            Projects
+  (Microsoft.CognitiveServices/accounts)              (Microsoft.CognitiveServices/accounts/projects)
+
+
+  • Where models are deployed and quota is            • Where agents and tools are configured and
+    applied                                             hosted
+  • Represents common infrastructure and acts as      • Represents the logical runtime services
+    a networking boundary                               available to an agent
+  • Administrators, team leads, or DevOps/SREs        • Developers are often given permissions at the
+    are often given permission at the account level     project level
+Project data plane
+
+                                Foundry project
+
+
+                  Agents
+                                                           Toolboxes
+
+
+
+               Agent versions                           Memory stores
+
+
+
+                                                          Evaluations
+
+
+
+                                                        (Other services)
+
+
+
+
+              Agent endpoints                     Project inferencing endpoint
+Foundry built-in roles
+                                                    Control plane                                   Data plane
+
+Role                                   Account         Project         Assign Roles       Development        Interaction
+
+Foundry Agent Consumer
+(Best for testers and end users if        -               -                  -                 -             Call agent
+using Azure RBAC)
+
+Foundry User
+                                        Read            Read                 -             Build/test        Call agent
+(Best for developers)
+
+                                                                    Can assign Foundry
+Foundry Project Manager                 Read        Fully manage                           Build/test        Call agent
+                                                                           User
+
+                                                                    Can assign Foundry
+                                                                    User and some roles
+Foundry Account Owner                Fully manage   Fully manage                               -                  -
+                                                                       for ACR and
+                                                                        monitoring
+
+                                                                    Can assign Foundry
+                                                                    User and some roles
+Foundry Owner                        Fully manage   Fully manage                           Build/test        Call agent
+                                                                       for ACR and
+                                                                        monitoring
+Scopes in Foundry
+
+  Management group / subscription /                  Account
+  resource group                                     Applies across the account and its projects.
+  Broad Azure scopes. Assignments are inherited to   Appropriate for account management, project
+  every applicable Foundry account and project       creation, model deployment, and access intended
+  beneath them; use mainly for centralized           to span multiple projects.
+  administration.
+
+
+
+  Project                                            Agent
+  Appropriate for project management, agent          Even though it isn’t a resource visible in ARM, you
+  creation and management. Recommended scope         can use the agent as a scope. The platform only
+  for Foundry User for most development team         honors this scope for agent endpoint requests. It
+  members.                                           can’t be used for managing agent definitions, etc.
+                                                     Recommended scope for Foundry Agent Consumer.
+Two frequent permission boundary errors
+
+ ARM Access ≠                                               Foundry access ≠
+ Foundry data plane access                                  connected resource access
+ • Additional role assignments for Foundry                  • Additional role assignments for related
+   access are often necessary.                                resource access are often necessary.
+ • Even broad roles like Owner or                           • Developers still need access to related
+   Contributor are limited to the control                     resources like ACR, which have their own
+   plane.                                                     requirements and recommended roles.
+     o They don’t grant agent development or interaction.
+                                                            • Those are different resource scopes.
+ • The ability to create a project does not                     o This matters for roles that let you create role
+   convey the ability to use it.                                  assignments – those assignments can only be at that
+                                                                  scope or lower.
+Developer challenges at the Build stage
+
+
+                                 Create agents on your terms
+
+
+
+
+       How do I build with the          How do I ground an             How do I give my agent
+     framework I want without         agent on my company’s          governed, secure access to
+         locking myself in?        knowledge without a six-month    the tools and data it needs –
+                                        integration project?        without re-implementing the
+                                                                   same integrations every time?
+Foundry capabilities at the Build stage
+
+
+                                  Create agents on your terms
+
+
+
+
+    Prompt vs. Hosted        Developer tools &           Tools, skills &        Knowledge grounding:
+    agents: Choose the    frameworks: Build with     integrations: Connect        Ground agents in
+   operating model and   familiar tools, SDKs and      agents to reusable       enterprise knowledge.
+   ownership boundary.         frameworks.          capabilities and actions.
+Prompt vs. Hosted agents
+Prompt Agents: configure behavior, not a runtime
+Choose your authoring path
+
+
+               Portal-first: create, configure, save versions,       Code-first: define the same agent through
+               and test in the Agents playground.                    SDK or REST for source-controlled CI/CD.
+
+
+
+    You define
+    • Instructions;                                                                Foundry runs
+                                                Instructions
+                                                                                   The agent harness;
+    • Model;
+                                                Model                           The managed endpoint;
+    • Tools and toolboxes; and
+                                                                                Scaling and lifecycle; and
+    • Versions.                                 Tools
+                                                                            The platform integrations around
+                                                                               identity and observability.
+
+
+
+
+    Best for: teams that want a managed production agent without maintaining orchestration code or container compute.
+Hosted Agents: bring your code; Foundry runs it
+
+
+    You own                                                      Foundry provides
+    •   Agent code and orchestration;                            •   Managed deployment and endpoint;
+
+    •   Framework and dependencies;                              •   Automatic scaling;
+
+    •   Protocols and request handling; and                      •   A dedicated Entra agent identity;
+                                                                 •   Session-level state persistence; and
+    •   Runtime sizing/configuration.
+                                                                 •   Built-in observability integration.
+
+
+
+
+             Framework choices include Microsoft Agent Framework, LangGraph, OpenAI Agents SDK, Anthropic
+                                    Agent SDK, GitHub Copilot SDK, or custom code.
+
+
+    Build and edit in code. After deployment, test, trace, evaluate, monitor, and publish in the Foundry portal.
+What both inherit from Foundry
+Both agent types can build on the same platform:
+
+
+
+
+    Foundry          Foundry tools     Managed            Microsoft        Tracing, metrics,       Versioning, publishing,
+    models and       and               endpoints and      Entra            evaluations,            governance,
+    project          toolboxes;        automatic          identity;        and application         and enterprise
+    endpoint;                          scaling;                            insights integration;   controls.
+
+
+
+
+                           Shared platform does not mean identical configuration or behavior.
+Broad model support
+
+
+• Support a variety of models from Foundry Models to
+  power your agent’s reasoning. The models below are
+  supported with tool-calling:
+   – OpenAI (GPT-6-Astra, GPT-5.6, Codex)
+   – Claude (Fable, Opus, Sonnet, Haiku)
+   – DeepSeek
+   – Grok
+   – Grok 4
+   – Llama
+• Support fine-tuned models to use as an agent
+  engine
+Side-by-side: choose the operating model
+
+Dimension                  Prompt Agent                                Hosted Agent
+
+Authoring                  Portal, SDK, REST                           Framework or custom code
+
+                           Create/edit/version/test, then              Test/invoke/evaluate/monitor/publish after code deployment; no
+Portal experience
+                           evaluate/monitor/publish                    Hosted code editing
+
+Runtime code to maintain   None                                        Customer agent logic
+
+Compute                    Fully managed                               Foundry-managed container compute; customer configures size
+
+Scale                      Automatic                                   Automatic per session and request volume
+
+Identity                   Entra agent identity                        Automatic dedicated Entra agent identity
+
+Tools                      Foundry tools/toolboxes                     Foundry tools through project endpoint/toolbox + local code
+
+Cost shape                 Inference + tool usage                      Inference + tool usage + active container compute
+
+Best fit                   Managed path without custom orchestration   Full control over agent logic/runtime behavior
+Ask one question first
+
+                        Does the customer need to own and
+                        change the agent harness/runtime?
+
+
+
+            No                             ?                                        Yes
+
+
+         Start with a         Not sure → Start with Prompt;           Use a Hosted Agent.
+                                identify the exact control
+       Prompt Agent.
+                              requirement before taking on    Common reasons to choose Hosted:
+                                           code.               Custom orchestration or framework behavior;
+                                                                       Custom protocols or payloads;
+                                                              Deterministic in-process code and dependencies;
+                                                                     Explicit compute/runtime policy; or
+                                                               Long-running or stateful behavior that requires
+                                                                          customer-owned logic.
+Prompt Agents are becoming more powerful
+
+ What Prompt Agents                                            A new Prompt Agent runtime option:
+ are gaining                                                   the GitHub Copilot-powered harness
+ • Reusable, versioned skills;                                 • Coordinates skills with managed shell, code, and files;
+ • Executable skills through managed shell; and                • Sustains multi-step, complete-task work; and
+ • File-backed declarative agent source that teams can         • Turns that source into artifact-producing workflows in a
+   review and version in git—without owning runtime code.        Microsoft-operated runtime.
+
+
+
+
+                   The customer still creates a Prompt Agent. Foundry still operates the harness.
+
+
+                                                  It is not a third agent type.
+GitHub Copilot harness
+for prompt agents
+
+• Managed multi-step work: Extend prompt agents
+  with skills and sandboxed code and tool execution,
+  without deploying a separate hosted runtime.
+• Skills with managed execution: Define the agent's
+  instructions and tools; Foundry operates the harness
+  and execution environment.
+Developer tools & frameworks
+Foundry Developer Tools
+Developer Tools bring the Foundry lifecycle into the environments where developers already work.​
+
+
+
+
+                  Foundry Portal                                           Developer Tools​
+      Discover, configure, and test models and agents        Bring the Foundry lifecycle into the editor, terminal,
+                                                                desktop app, or coding agent you already use
+      Observe deployed agents and iterate on quality
+                                                                 Keep source code, configuration, tests, and
+        Govern access, quotas, and enterprise setup             deployment workflows under version control
+                      across teams
+                                                                 Build, debug, and deploy agents to Foundry
+                                                                   without leaving your dev environment
+Bring Foundry into your choice of dev environment
+
+
+
+
+   Foundry Toolkit for          Foundry CLI            GitHub Copilot App      Microsoft Foundry
+       VS Code                    (azd ai)               Foundry Plugin              Skills
+     Build, debug, and      Provision, deploy, and      Design apps through     Let any coding agent
+    evaluate models and       automate from the         guided prompts that    discover, build, deploy,
+   agents without leaving   terminal, in scripts and    produce inspectable,    and operate Foundry
+         the editor                 CI/CD                  editable code               agents
+Foundry Toolkit for VS
+Code
+
+
+• Connect to leading models, including Microsoft
+  Foundry, OpenAI, Anthropic, Meta, Microsoft, and
+  local open-source options—no switching apps or
+  tabs.​
+• Build agents, manage version history, and reuse
+  configurations across projects with built-in agent
+  and workflow tools.​
+• Evaluate, fine-tune, and deploy models directly in
+  your coding workflow—without leaving VS Code
+• Templates for every agent type: Scaffold hosted,
+  managed-harness, MAF-harness, long-running and
+  voice agents from ready-made solution templates,
+  and inspect them with DevUI without leaving the
+  editor.
+Build in terminal with
+AZD AI
+
+•   Go end to end, from agent creation to deployment,
+    in the terminal
+•   Reproduce provisioning, deployment, and
+    operations across every environment
+•   Run the same project workflow locally, in scripts,
+    and in CI/CD pipelines
+•   Keep target environments and consequential
+    actions explicit and reviewable
+GitHub Copilot App
+Canvas for Foundry
+
+• Build agents without leaving your editor: A GitHub
+  Copilot App extension that lets developers design,
+  configure, test and deploy Foundry-hosted agents
+  from a side panel — no context switching.
+• Visual canvas paired with Copilot chat: Browse
+  project resources, assemble agents and delegate
+  each step to Copilot, combining a guided visual
+  experience with a code-first workflow.
+• Guided, but never limiting: Gives newer developers a
+  clear path to a working hosted agent while
+  preserving the flexibility experienced teams expect.
+Foundry Skill for coding agents
+Give your preferred coding agent reusable Foundry workflow knowledge
+
+
+Best for
+Developers already using GitHub Copilot, Cursor, Claude Code, or another compatible
+coding-agent host
+
+• Equip the coding agent of your choice with Foundry expertise in creation, deployment,
+  evaluation, and troubleshooting.
+• Reuse the same specialized workflows across compatible coding-agent hosts.
+• Let the coding agent invoke az, azd, MCP tools, and repository scripts when needed.
+• Review plans, file changes, commands, and cost-bearing actions before they run.
+
+ Learn more: Microsoft Foundry Skill documentation
+Foundry Dev Pack (Preview)
+One installer that sets up all dev tools
+The recommended, repeatable way to prepare a
+development machine for Microsoft Foundry.
+
+ Install: aka.ms/foundrydevpack
+
+Includes
+• Foundry CLI (azd ai)
+• Microsoft Foundry Skill
+• Foundry Toolkit (when VS Code is present)
+• Foundry plugin (when GitHub Copilot App is present)​
+Agent Frameworks
+Frameworks
+Choose your framework and
+build your agents your way
+
+
+
+
+  GitHub Copilot   Claude Code   OpenAI Codex
+
+
+
+
+    OpenClaw        NanoClaw        Hermes
+
+
+
+
+                                 Microsoft Agent
+   LangGraph        AutoGen
+                                   Framework
+             Microsoft Agent Framework
+       Open-source engine for building and orchestrating intelligent AI agents
+                                           Version 1.0
+
+
+
+Open Standards &          Pipeline for                   Community-      Ready for
+ Interoperability          Research                        Driven       Production
+
+
+                                    aka.ms/AgentFramework
+
+                               v1.0 Blog aka.ms/AgentFramework1.0
+Agent Application Development
+
+                                       Microsoft Agent Framework
+                                                                                                       Knowledge
+                                                                             Memory
+                                                                                                         Base
+                                              Skills
+                                                                                  Memory and Context
+      RAI Filters
+                                              Tools
+
+                                       Reasoning Model
+                                                                         Execution                       Code
+                                          Thinking Loop                  Sandbox                       Repository
+
+    Multimodal Input                        Agent Loop                                Code Execution
+
+
+
+
+     Models            Agent Service                        IQ       Tools                   Machine Learning
+                                                         Agent Ops
+                                  Microsoft Agent Framework
+                          Open-source engine for building and orchestrating AI agents
+
+
+
+
+                            Local-first,                Multi-agent                  Tools and               Enterprise-grade
+   Unified SDK            Cloud-agnostic               orchestration                extensibility              foundations
+   Microsoft Agent           Developers can run          Inherit advanced            Out-of-the-box           Built-in guardrails for
+Framework introduces         agents locally, test     orchestration patterns    integrations to common      enterprise scenarios: user
+   unified primitives      against their preferred    with durable workflow        enterprise systems,      approval flows, hooks for
+AIAgent, AgentThread,     SDK, and then move the     orchestration. Prototype   databases, and SaaS APIs         content policy,
+  AgentTool built on     same code seamlessly to      experimental patterns      — so developers don’t          observability via
+MicrosoftExtensions.AI   Foundry Agent Service or    locally, then scale them      start from scratch.        OpenTelemetry, and
+                            any cloud containers           confidently in       Functions, APIs, and MCP    support for long-running
+                              without rewrites.             production.         servers can all be turned       agent execution.
+                                                                                        into tools.
+Middleware and
+guardrails                                                Agent Middleware
+
+
+
+
+                                                               Agent
+                                                                             Output
+ Control, extend, and secure               Input
+
+ every agent interaction
+  • Middleware pipeline for                Chat
+                                                                LLM
+                                        Middleware
+    request/response interception
+    and augmentation at agent,
+    chat and function level
+  • Plug in logging, validation,
+    telemetry, guardrails and       Function Middleware
+    policy enforcement
+
+                                                                Tools
+Microsoft Purview SDK
+integration
+
+The Agent Framework + Purview SDK
+integration embeds Microsoft Purview’s
+security and compliance controls directly into
+the agent runtime, so prompts, responses, and
+agent-to-agent interactions are governed in real
+time rather than after deployment. It enables
+inline data protection and built-in audit,
+eDiscovery, and compliance logging through
+native Agent Framework middleware, without
+custom plumbing.
+Agent harness
+
+
+
+The agent harness is the layer where model
+reasoning connects to real execution.
+ • Local shell harness – controlled host-side
+   execution with user approval workflows for
+   safe command runs.
+ • Hosted shell harness – managed execution
+   environments for sandboxed, scalable
+   agent workloads.
+ • Context compaction – keeps long
+   conversations efficient and reliable by
+   summarizing earlier context to stay within
+   token limits.
+Integrations with coding
+agent SDKs
+
+Microsoft Agent Framework integrates with
+GitHub Copilot SDK and with Claude Agent
+SDK, so teams can compose multiple agents and
+delegate coding task, like code generation, repo
+reasoning, PR analysis, and remediation, to
+specialized sub-agents while Microsoft Agent
+Framework orchestrates the overall workflow
+end to end.
+Knowledge grounding
+Knowledge
+Connect agents to 1,400+ MCP-enabled connectors and
+pre-built capabilities through a single endpoint with Toolboxes
+
+
+                                          Fabric IQ
+
+                           Databricks                    OneLake
+
+
+                           Mongo DB                   Azure Cosmos DB
+
+
+                             Redis                Azure DB for PostgreSQL
+
+
+                            AWS S3                       Azure SQL
+
+
+  Foundry                  Pinecone                      Azure Blob
+
+     IQ                   Elasticsearch                  Local Files
+
+
+
+                      Third-party data            Microsoft data
+                          sources                    sources
+Foundry IQ
+integration
+
+• Gives agents built in Foundry instant access to
+  trusted, high-quality enterprise knowledge.
+• Developers can ground agents on Knowledge Bases
+  that unify data from sources such as SharePoint,
+  OneLake, ADLS, and the web—without writing
+  custom RAG logic or retrieval pipelines.
+• Each agent call to IQ automatically enforces
+  Purview-based security, ensuring that context stays
+  accurate, up to date, and compliant.
+• More sources, same grounding pipeline: Ground
+  agents in MCP servers, Fabric IQ data agents,
+  ontologies and semantic models, and OneLake
+  shortcuts and mirrored items — all through the
+  same retrieval and Purview-enforced path.
+Intelligent knowledge retrieval in action
+                                                      Agentic Methods Applied to Retrieval
+
+
+
+                    Query planning                      Knowledge source selection                                  Results merging
+
+         Input                                                                               Knowledge sources                   Output
+                                                                                Search
+                                                  “replacement policy”
+                                                                                                Parts & inventory
+     “Equipment with
+      label P4324 not                                                                                                        Merged results
+   working, CTL11 light
+       is red, maybe                               UL 817 electrical std                        FAA rules
+       power supply         Query planning
+   problem? The cord
+    has another label                                                                                                          Activity log
+     UL 817 whatever                                                                            SOPs
+    that means. Okay
+       to replace the                             P4324 CTL11 indicator
+           part??”                                                                                                          Answer synthesis
+                                                                                             Software code
+
+
+                                                    Iterative retrieval
+
+
+               Expert answer: CTL11= power fault in P4324. UL 817 cord meets safety. Replacement approved – submit #REP-4324
+Tools, skills & integrations
+Foundry Tools
+Connect agents to 1,400+ MCP-enabled connectors and
+pre-built capabilities through a single endpoint with Toolboxes
+
+
+                                             Dynamics 365
+
+
+
+                               Speech         Salesforce
+   Fill out and submit a
+   workorder
+                                                            Agent-to-Agent
+                               Vision           Slack
+                                                            Protocol (A2A)
+
+
+                              Language         HubSpot        Open API
+   Voice memo processed
+
+   Name field populated
+                                                            Model Context
+   Issue field populated      Translator     Google Drive
+                                                            Protocol (MCP)
+
+                              Content
+                                                 SAP            OAuth
+                            Understanding
+   A work ticket has been
+   created and assigned.
+   Click to view your
+   workorder.
+                            Pre-built         1,400+         Custom
+                              tools         connectors        tools
+   As requested, you will
+   be notified when the
+   status changes to
+   complete.
+                            MCP-enabled tools in Microsoft Foundry
+
+
+                                            Foundry Tools
+          Microsoft Foundry works with the top agent protocols
+
+Import external agents                           Expose your agent externally
+
+    Assistants API                                      Assistants API
+
+    Responses API                                       Responses API
+
+  Activity protocol                                     Activity protocol
+
+                                Microsoft
+              A2A               Foundry                 A2A
+
+   Agent protocol                                       Agent protocol
+
+              MCP                                       MCP
+                                           Toolbox                             MCP
+    Foundry Agent
+                                   One MCP-compatible endpoint
+       Service
+                                                                                A2A
+Prompt Agent and Hosted Agent
+                                                   Curated tools, skills,
+                                Build                      and agents
+                                                                             OpenAPI
+   Microsoft Agent
+     Framework                                                              Microsoft IQ
+                                                        Reduce token
+                                Discover      consumption and context
+                                                                               Skills
+       LangGraph                               window with tool search
+
+
+                                                 Unified endpoint with      Agents (A2A)
+    GitHub Copilot              Consume      governance and guardrails        …and more
+
+
+
+
+                                     Microsoft Foundry
+                                        Governed by default
+Toolboxes
+
+
+• Provides a single managed endpoint for every tool
+  type (MCP, A2A, OpenAPI) it needs Instead of wiring
+  each tool individually
+• Skills are now a first-class integration in Toolbox —
+  developers can create and version skills in a project-
+  scoped private skills catalog and expose them via
+  the Toolbox MCP endpoint.
+• Tool search is available in toolbox to intelligently
+  select the right tools based on each task and user
+  query, removing the context float of surfacing all
+  tools to the model. As toolboxes grow to dozens of
+  MCP servers, connectors and built-in tools, tool
+  search lets developers find the right one instantly by
+  name, type or natural-language description using
+  semantic, vector or hybrid search.
+Skills
+Package reusable capabilities into a versioned, project-scoped catalog.
+
+
+• Skills are a first-class agentic asset in Toolbox -
+  created, versioned and managed independently.                Project skills catalog
+                                                               contoso-project · private
+• Publish to a project-scoped private skills catalog,
+  isolated to your project.
+                                                                       invoice-parser      MCP   v4
+
+• Expose skills through the Toolbox MCP endpoint
+  so agents discover them consistently.
+                                                                       ticket-router       MCP   v2
+• Roll forward without changing agent code.
+
+                                                                       kb-search           MCP   v3
+
+
+
+
+                                                                       sentiment-score     MCP   v1
+
+
+
+
+  Classified as Microsoft Confidential
+Tool search
+Optimize the capabilities and actions your agent gets per token, per second and per query.
+
+
+• Large toolboxes can contain hundreds of
+  capabilities; injecting all schemas wastes context                                “Refund order #1042”
+  and slows the model.
+                                                                                                ↓
+• Tool search ranks the catalog at runtime and
+  exposes only the few assets relevant to the                                            Tool search
+  current query.
+                                                                                  Selected 3 of 127 capabilities
+• Fewer schemas mean more context for the task,
+  faster selection and lower token cost.
+                                                                               refunds-mcp
+• The goal: maximum useful capability density per
+  token, per second and per query.                                             orders-lookup
+
+
+                                                                               notify-customer
+
+
+
+
+  Classified as Microsoft Confidential
+One MCP endpoint, usable from any agent runtime
+Govern in Foundry; consume from VS Code, another cloud, your own hosting environment or any MCP-compatible agent.
+
+
+
+Foundry-homed, not Foundry-bound                       Connect to the MCP endpoint
+                                                      $ pip install azure-identity langchain-azure-ai
+        VS Code
+                                                      from azure.identity import DefaultAzureCredential
+                                                      from langchain_azure_ai.tools import ToolboxClient
+
+        GitHub Copilot
+                                                      toolbox = ToolboxClient(
+                                                          endpoint="https://ai-account.services.ai.azure.com",
+                                                          toolbox_name="contoso-enterprise-tools",
+        External agent runtime                            toolbox_version="4",
+                                                          credential=DefaultAzureCredential(),
+                                                      )
+        Any cloud / host
+                                                      tools = toolbox.get_tools()   # ready for your agent
+
+
+
+
+ Classified as Microsoft Confidential
+Authentication & identity
+A full spectrum of enterprise auth for tools, MCP servers and A2A agent endpoints.
+
+
+
+
+     Key-based                                                                Microsoft Entra Agent Identity
+     Simple API-key auth for internal services and quick starts.              Give each agent its own first-class Entra identity.
+
+
+
+
+     Project Managed Identity                                                 OAuth Identity Passthrough
+     Use the Foundry project's managed identity — no secrets to handle.       Pass the end-user's identity through to downstream tools and agents.
+
+
+
+
+ Applied consistently across executable assets in a toolbox - no per-integration auth code to maintain.
+
+
+
+  Classified as Microsoft Confidential
+Guardrails
+Consistent safety and policy controls across the agentic assets your agents call.
+
+
+
+
+     Content safety                                           Policy enforcement                             Audit & observability
+
+     Screens inputs and outputs from tool and                 Central policies that executable assets        A full trace of tool and agent calls for
+     agent calls for harmful or non-compliant                 inherit consistently across the toolbox.       compliance and review.
+     content.
+
+
+
+
+                                         Guardrails and identity provide defense in depth across the agentic asset layer.
+
+
+
+
+  Classified as Microsoft Confidential
+Bring MCP servers
+as tools
+
+• Easily integrate with services and APIs: whether you
+  want to connect with your internal services or APIs
+  from external providers, MCP provides an easy way
+  to integrate with Foundry Agent Service without
+  writing and managing custom functions
+• Enhanced Enterprise Support for Tools: Foundry
+  supports a full spectrum of authentication methods
+  for MCP servers and A2A endpoints—including key-
+  based, Microsoft Entra Agent Identity, Microsoft
+  Entra Foundry Project Managed Identity, and OAuth
+  Identity Passthrough.
+• Managed first-party MCP servers: The Foundry
+  MCP server and the Logic Apps MCP server are
+  available as remote, managed endpoints, so agents
+  gain Foundry and connector capability without you
+  hosting a server.
+Give Agent power of
+browsers ​
+
+• Create remote browser sessions using Playwright
+  workspaces via Browser Automation Tool where it
+  is an enabler for agents to interact with real-world
+  web applications—navigating pages, filling forms,
+  extracting data, and completing multi-step
+  workflows that cannot be fulfilled through APIs
+  alone.
+• Purpose-built for browser automation at scale: On-
+  demand access to highly available and low-
+  latency headless browsers with high-concurrency
+  without having to manage browser infrastructure.
+  Live-view capability provided for seamless human-
+  agent interaction
+Build custom MCP and
+bring to private tools
+catalog
+
+• Easily host and build your own MCP servers via Azure
+  Functions, Azure Container Apps and more
+• Build private and organizational tools catalog to
+  share MCP servers and tools only your team has
+  access to
+• Onboarded key partners such as Azure Databricks,
+  Elasticsearch, Netlify, Neon, Stripe, Box, and more
+Agent to agent, both directions
+An agent hands off work like any other tool call, and can be called the same way in return.
+
+
+                                                                   Expose any Foundry agent as an A2A endpoint
+                                Incoming                           Foundry publishes an agent card that others discover
+                                PREVIEW                            Protocol v1.0 and v0.3, target 1.0
+
+
+
+
+                                                                   Microsoft Entra ID required
+                                                                   Caller needs Foundry Agent Consumer
+                                Auth                               No anonymous access, no keys
+                                                                   OBO or service identity
+
+
+
+
+                                Outgoing                           A Foundry agent calls remote A2A agents as a tool
+                                                                   Shipped with the A2A tool
+                                AVAILABLE                                                                                                               FOUNDRY · ENDPOINTS AND CHANNELS
+
+
+
+Source: Learn: enable-agent-to-agent-endpoint (preview) · tools/agent-to-agent · Foundry devblog · screenshot: PM slide material, deck not identified                                      14
+Agent Distribution · Foundry agent distribution
+Add A2A agents as
+tools
+
+• Foundry agent can securely invoke another A2A
+  compatible agent’s capabilities—enabling modular,
+  reusable workflows across teams and business units.
+• This approach leverages comprehensive
+  authentication options, including OAuth
+  passthrough, Microsoft Entra to ensure every agent
+  call is authorized, auditable, and governed by
+  enterprise policy.
+• A2A across prompt and hosted agents: Prompt
+  agents and hosted agents both speak A2A over the
+  responses protocol, so any Foundry agent can be
+  published as, or connected to, an A2A endpoint.
+Incoming A2A
+
+
+• Developers can now expose any Foundry agent as an
+  A2A endpoint, so other agents can discover it via its
+  agent card and call it through the open A2A protocol
+• When incoming A2A is enabled, Foundry publishes
+  an agent card for your agent and accepts inbound
+  A2A requests from external callers.
+Build standardized custom
+tools with OpenAPI
+
+
+• Connect your AI agent to an external API using an
+  OpenAPI 3.0 specified tool, allowing for scalable
+  interoperability with various applications
+• Build an organization-side tools library specified with
+  the OpenAPI 3.0 standard
+• Enable your custom tools to authenticate access and
+  connections with managed identities (Microsoft
+  Entra ID) for added security, making it ideal for
+  integrating with existing infrastructure or web
+  services
+Developer challenges at the Deploy stage
+
+
+                                    Put agents to work at scale
+
+
+
+
+    How do I take a long-   How do I get my local   How do I get my agent     How do I make my agent a
+    running autonomous      agent into production   in front of users where   first-class teammate in my
+  agent from my laptop to   with sub-second cold       they actually work          org — with its own
+     production without       starts and proper     without rebuilding bot      identity, mailbox, Teams
+   rewriting the runtime?         isolation?         manifests, registering    presence, and audit trail?
+                                                             apps?
+Foundry capabilities at the Deploy stage
+
+
+                                   Put agents to work at scale
+
+
+
+
+     Hosted runtime &       Memory: Preserve        Voice & automation:     Publishing & distribution:
+  resiliency: Run custom-     context across            Create voice        Reach users in Microsoft
+  code agents and handle     interactions with     experiences and invoke    365 Copilot, Teams and
+    long-running work.      managed memory.         agents with routines.        other channels.
+Hosted runtime & resiliency
+Hosted agents
+Deploy custom-code agents built with
+open agent frameworks into Foundry
+Agent Service
+
+  Client
+  Agent frameworks
+
+
+
+         Build/Package
+
+         Containers
+
+         Deploy
+
+
+
+  Microsoft Foundry
+  Foundry Agent Service
+Benefits with the new hosted agents
+Dimension              New hosted agents                                   Takeaway
+Cold Start             Sub-second, always                                  Removes cost vs responsiveness trade-off
+
+Cost When Idle         Suspended when idle                                 No cost between conversation turns
+                       (15 mins idle timeout – 30d TTL based
+                       termination)
+
+Session Handling       One micro VM per session                            Secure, predictable conversations
+
+Manual deployments     Containers auto-deploy on agent version             Faster, no manual start/stop required
+                       creation via snapshot provisioning
+
+
+
+ <1s                        $0                                 1:1                             ∞
+ Cold Start                 Idle Cost                          Isolation                       Scale
+ Sub-second startup,        Suspended when idle,               One micro VM per                Snapshot restore burst
+ always ready               zero cost                          session                         scaling
+Long-running agents that
+survive failures
+
+• Resume and retry instead of starting over: Platform
+  APIs register a task as in progress, so agents recover
+  from infrastructure outages and intermittent errors
+  rather than losing the work already done.
+• The platform keeps the work alive: Hosted agents
+  ensure a sandbox stays assigned to an in-flight task,
+  so long-running jobs continue across transient
+  failures.
+• Resilience you write against: A customer-facing SDK
+  exposes the durable-task APIs directly, letting
+  developers build agents that gracefully handle failure
+  as tasks get longer and more complex.
+Memory
+Memory
+Built-in memory gives agents persistent
+context without external databases to
+provision, scale, or secure.
+
+  Session                    Run 1                    Memory
+  Travel Planning
+
+  User’s message                Use Tripadvisor
+  I need to book a hotel     1 API to search the       Trip to New York
+  in New York for 2 stays.      nearest hotel
+
+
+  Agent’s message
+  Here are some              2 Create message
+  suggestions:
+
+
+
+
+  User’s message             Run 2
+  What’s the daily meal
+                             1 Use Microsoft
+  allowance for the             SharePoint to query
+  business trip?                                       Daily meal allowance
+                                the company travel
+                                policy
+   Agent’s message
+   The daily allowance for
+   your business trip is     2 Create message
+   $75, as per company
+   policy.
+Built-in memory
+
+
+Memory is what separates a clever one-shot
+conversation from an agent that actually improves.
+• User memory – remembers preferences and facts
+  across sessions (e.g., "user is allergic to dairy")
+• Session memory – maintains context within a
+  conversation thread
+• Procedural memory – Lets an agent learn
+  playbooks across runs instead of relearning them
+  every conversation. This is the difference between
+  an agent that follows instructions and one that
+  develops competence.
+What is a Memory Store?
+• Memory Stores are our specialized
+  database for memory                                                          Multiple agents
+• 2 Primary Developer APIs:                                                    can share the
+                                                        Memory store           same memory
+  CRUD[Memory_Store] and                                                       store
+                                            CRUD
+  CRUD[Memory_Item]                           API
+                                                            Scope
+• Foundry Agent Service auto-                                User
+                                                             User  11
+                                                              User
+                                                          Memory Item1         Tight integration
+  provisions a memory store when                      (e.g. User preference)   into Foundry
+                                                                               Agent
+  user hits                                               Memory Item
+                                                      (e.g. Chat summary)
+• Memory Stores are partitioned into         Agent
+                                         framework
+  scopes to provide data isolation      integration
+
+• Within a scope, multiple types of
+  memory are stored, with 10s – 1000s
+  of memory items
+What is Memory Scope?
+                                                                      Customer              Shopping      Checkout
+                                                                    support agent             agent        agent
+
+                                                                    Memory store                 Memory store
+• Scopes are the “data containers” for memory isolation
+• Scope enables multiple behaviors                                   Scope: Lewis                 Scope: Lewis
+
+  1. Per user, per agent (e.g. user preference)                      Scope: Vinod
+  2. Per user, across multiple agents (e.g. chat summary)
+  3. Per agent, across multiple users (e.g. procedural)          1. Per user per agent     2. Per user across agents
+
+  4. Per user, across multiple stores
+
+• Scope ID can be a string or an EntraID
+  – Protect user data by default with baked in default value      Foundry IQ agent              Support agent
+    {{$userId}}
+                                                                    Memory store           Support        Cust. success
+  – Developer can set it to read from request header value                                  store            store
+
+  – Common pattern for enterprise use case is to use             Scope: KnowledgeBase
+                                                                                           S: Lewis          S: Lewis
+    namespace structure, e.g. /microsoft/coreai/lewis
+
+                                                               3. Per agent across users       4. Across stores
+Life of a memory item
+                                                                       Agent
+                                                                                       System prompt: extract
+   User                                                            1                   preferences about the user,
+                    I am allergic to dairy, recommend a cake
+                                                                                       avoid PII etc
+                    recipe for the upcoming family dinner
+
+                                                                                   3
+                Use oil instead of butter and a dairy-free                                                    “User is allergic to
+                milk substitute                                        Async update                           dairy products”
+                                                                   2
+                                                                                                 Memory Store
+A few weeks later
+
+                                                                       Agent
+                                                                                                Hybrid search for most               System prompt: reconcile user
+   User             I am baking for my kid’s birthday, find me a   1                        2 relevant memory                        preference with relevant memories if
+                    good cheesecake recipes. Dairy is fine this                                                                      exists; (new one created if doesn’t exist)
+                    time
+                                                                                                                          5 Conflict detection
+                Here is the recipe for your cheesecake. If         3                                        “User is allergic to dairy          “User allows dairy for
+                you’d like, I can also suggest a small                 Async update                         products”                           special occasions”
+                dairy-free desert you can enjoy
+                alongside them                                                                  Memory Store                                         Consolidation &
+                                                                               4                                                                     Reconcile
+
+                                                                                                                     “User is allergic to dairy product,
+                                                                                                                     but allow it for special occasions
+                                                                                                                     for family”
+Types of memory
+We do not need all types; Our approach is having benchmark and customer use case lead the way
+
+
+                                                                                            Agent Memory
+
+
+
+
+                           Short-term memory                                                                                                    Coordination memory
+                     (aka. sessions, working, thread)                                      Long-term memory                                     (agent states sharing)
+
+
+
+
+    Thread / Conversations                       Working                       Episodic                                 Semantic             Procedural memory                 Org memory
+    Raw LLM responses that                Artifacts generated by       Diary of past events and                   A library of facts and        Learning across            Shared memory, with
+     includes user + model                  the model, such as        experience, when + who +                    durable knowledge,       session/users, know-how           layered memory
+   message, tool call, reasoning          markdown files, scripts,               what                                  know-what                                                 structure
+              etc.                            one-time code
+           Coming soon                          Coming soon                                                                                        Available
+
+                                                                                               User details is a special
+                                                                                               type of semantic
+
+
+                                                                        Conversation Summary                          User details           Entity-relation memory              Knowledge
+                                                                       Quickest way for agent to                    Long lasting with      Tracks relationship of facts   State and derived learning
+                                                                     pickup previous conversation                 temporal evolvement      (can be done via EKG, or NL      from Knowledge Base
+                                                                                                                                                    statement)
+                                                                                                                                                                                  Foundry IQ
+                                                                               Available                                   Available
+Voice & automation
+Voice agents in Foundry
+Agent Service
+
+• Unlike Voice Live API integration — which adds
+  speech to an agent you already built — voice agents
+  in Foundry Agent Service, with models, tools and
+  deployment paths chosen for spoken interaction.
+• Create voice agents directly in the Foundry portal,
+  API and SDK, reaching a working agent in minutes.
+• Sub-second response latency, customizable
+  speech, voice and avatar for your unique brand
+  identity
+• Voice-native tracing, monitoring, evaluation
+  and optimization in one place.
+• Support both prompt agents and hosted agents in
+  Microsoft Foundry.
+Voice Live API integration
+
+
+• Voice Live unifies speech recognition, generative AI,
+  and text-to-speech into a single, low-latency
+  interface.
+• Connect Voice Live directly to agents built using
+  Foundry Agent Service. The agent's prompt, tools,
+  and configuration are managed within Foundry, and
+  Voice Live handles audio input and output.
+• The integration inherits the same security, tracing,
+  and evaluation capabilities as every other modality.
+• Supports both prompt and hosted agents.
+Routines
+
+
+• Agents that run themselves: Trigger a Foundry agent
+  on a schedule, after a delay, or from an external
+  business event — every few minutes, nightly, or
+  whenever the business needs it.
+• No glue infrastructure to build: Replaces the usual
+  assembly of Logic Apps, Functions, GitHub Actions,
+  webhooks, queues and separate identity setup with a
+  native trigger layer.
+• One governed surface end to end: The trigger lives
+  alongside the agent in Foundry, so configuration,
+  monitoring, failure modes and run history stay in one
+  managed place.
+• Runs as the right user: A routine can carry the
+  signed-in user identity through to downstream tool
+  and data calls, so scheduled and event-triggered
+  runs respect the same permissions as an interactive
+  session.
+Routines vs. Workflows
+Choose the lightest automation primitive that matches the coordination you need.
+
+
+
+     ROUTINES - WHEN SHOULD THE AGENT RUN?
+
+                         Timer                           Recurring
+                                                                                  Workflows.
+                         Event                           One agent                    Branching, decisions and multi-step orchestration
+
+                     One action                          Run history                  Multiple agents, approvals and complex state
+
+                                                                                      A graph that coordinates how work proceeds
+     Best for reminders, schedules and lightweight event-driven automation.
+
+
+
+
+                                                                                                                                  Use a routine first;
+                               Routine answers when to                        Workflow answers how
+     WHEN                      invoke one agent                      HOW      steps connect                      START            graduate when
+                                                                                                                                  coordination grows
+
+
+
+
+ Classified as Microsoft Confidential
+Routines: project-native triggers for agents (preview)
+Keep trigger, action, permissions, input and run history with the agent - without building a separate scheduler and dispatch layer.
+
+
+
+
+    ONCE                                 CRON                          EVENT                             TRACE
+    Timer                                Recurring                     GitHub                             Run history
+    Run one agent at a                   Run on a repeating schedule   Invoke on issue open or close      Link every run to
+    specific UTC time                                                                                     response and trace
+
+
+
+
+  Classified as Microsoft Confidential
+Publishing & distribution
+The bottleneck has moved
+The past year was about building agents. The next year is about putting them to work.
+
+
+
+
+       Building is solved                                                                                              The
+                                                                                                                              Distribution is not
+                                                                                                                       last
+       Organizations are past experimenting. They build                                                                mile
+                                                                                                                              Every customer can build. They struggle to move an
+       agents that run real business processes.                                                                               agent from development to production.
+
+
+
+
+                                      The bottleneck
+                                      The hard part is no longer building. It is getting agents into employees'
+                                      hands in the tools they already use, and governing them at scale.
+
+Source: Foundry devblog, 'From building agents to working with them' · Agent Distribution FY26 Q3-Q4 Charter, Part 2
+Agent Distribution · Foundry agent distribution
+Five distribution surfaces
+Two audiences: people, and other agents.
+
+
+
+      To people                                                                                                              To other agents
+            Microsoft 365 Copilot and Teams                                                                     GA               A2A endpoint, incoming                             PREVIEW
+
+
+            Copilot Studio connected agent                                                                    PREVIEW            A2A tool, outgoing                                AVAILABLE
+
+
+            Custom apps via the Responses endpoint                                                                               MCP endpoint, undocumented                         PREVIEW
+
+
+
+
+                                      Underneath all of it
+                                      Entra agent identity, issued at creation                                Automatic registration in Agent 365     Admin approval before org-wide reach
+
+
+
+Source: Learn: publish-copilot · add-agent-foundry-agent · enable-agent-to-agent-endpoint · configure-agent
+Agent Distribution · Foundry agent distribution
+Agent distribution
+Take agents built with Foundry and make
+them available instantly in M365 Copilot
+and Teams Chat
+
+
+
+
+     Foundry                 Teams
+   Agent Service           and Copilot
+One-click publishing to
+M365 and Teams
+
+• Developers can take an agent built in Foundry and
+  make it available instantly in Microsoft 365 Copilot,
+  Teams Chat, without manual setup or manifest
+  editing across Entra Agent ID, Azure Bot Service, and
+  Admin Center.
+• Foundry agents can be published to an Individual
+  scope without manually approval or Organization
+  (tenant) scope which requires admin approval in
+  MAC
+Publish to Microsoft 365 Copilot and Teams
+A few clicks, without rebuilding for each surface.
+
+
+
+                            Microsoft Foundry                                   Copilot and Teams
+
+
+
+
+     Foundry does this for you
+
+          1     Creates an Azure Bot Service resource, or shows the existing one read only
+
+
+         2      Compiles a Teams app manifest and submits it to the Copilot and Teams catalogs
+
+
+         3      Enables the activity protocol with BotServiceRbac or BotServiceTenant authorization
+
+
+
+
+                     Agents keep the same capabilities they had in development
+                                                                                                      The publish dialog in the Microsoft Foundry portal
+
+Source: Learn: how-to/publish-copilot (portal tab) · Foundry devblog
+Agent Distribution · Foundry agent distribution
+The prerequisite that bites
+Foundry roles don't grant these permissions.
+
+
+
+                                 Microsoft.BotService/botServices/write and
+                    1
+                                 .../channels/write on the target resource group
+
+
+                                 Azure Bot Service Contributor grants exactly these.
+                   2
+                                 Contributor or Owner also work
+
+
+                   3             Foundry User at project scope, separately
+                                                                                       The most common
+                                                                                       first-attempt failure
+                                 The Microsoft.BotService resource provider            Check it before the demo,
+                   4
+                                 registered on the subscription                        not during.
+
+
+Source: Learn: how-to/publish-copilot · Prerequisites (quoted verbatim)                                            08
+Agent Distribution · Foundry agent distribution
+Two scopes, one approval gate
+
+
+          Just you                                                             People in your organization
+          ADMIN APPROVAL                                           None        ADMIN APPROVAL     Microsoft 365 admin center → Requests
+
+          WHERE IT APPEARS                                   Your agents       WHERE IT APPEARS                        Built by your org
+
+          AUTH SCHEME                                     BotServiceRbac       AUTH SCHEME                            BotServiceTenant
+
+
+
+
+                                Use "Just you" for demos and dev loops. It removes the approval dependency entirely.
+
+
+Source: Learn: how-to/publish-copilot · Publish options                                                                                    09
+Agent Distribution · Foundry agent distribution
+Publishing from a private network
+One scoped exception, not an open door.
+
+
+
+                             enable_m365_public_endpoint
+                             Opens a source-IP-filtered public path to the Activity Protocol route only. One scoped exception, not an open door.
+
+
+
+          What it does not do
+                         Does not make Responses, Invocations, A2A, MCP or other project APIs public
+
+
+                         Foundry manages the Bot Service and Microsoft 365 source ranges.                          Portal not supported
+                         You do not configure them in your VNet
+                                                                                                                   If the project disables public
+                         Fail-closed. Absent, malformed or out-of-range source IPs are denied                      network access, use the REST API.
+
+
+Source IP filtering is defence in depth, not a replacement for token validation.
+
+Source: Learn: how-to/publish-copilot-virtual-network · Steps 3 and 5                                                                                  10
+Agent Distribution · Foundry agent distribution
+Publish hosted agents as
+Autopilot
+
+• Developers can publish a hosted agent to Microsoft
+  Agent 365 by running the code sample.
+• Every published agent routes through Microsoft
+  Admin Center for approval, enabling IT
+  administrators to review, govern, and monitor usage
+  with the same compliance and security controls that
+  apply to other enterprise apps.
+• Once approved, the agent can be hired as a digital
+  worker by approved users in the organization.
+Govern Foundry agents
+in A365
+
+•    All published Foundry agents and third-party agents
+    registered in the Foundry Control Plane
+    automatically surface in the A365 Agent Registry.
+Publish hosted
+agents as Autopilot
+
+• Developers can publish a hosted agent
+  to Microsoft Agent 365 by running the
+  code sample.
+• Every published agent routes through
+  Microsoft Admin Center for approval,
+  enabling IT administrators to review,
+  govern, and monitor usage with the
+  same compliance and security controls
+  that apply to other enterprise apps.
+• Once approved, the agent can be hired
+  as a digital worker by approved users in
+  the organization.
+Adding a Foundry agent as a connected agent
+The Foundry agent becomes a connected agent the orchestrator can route to.
+
+                                                                                                                                 COPILOT STUDIO · CONNECT TO AN EXTERNAL AGENT
+
+
+                          Copilot Studio → Agents → Add an agent →
+                          Connect to an external agent → Microsoft Foundry
+
+
+                          Supply the Foundry project endpoint URL
+                          and authenticate with Microsoft Entra ID
+
+
+                          Give it a name and description. The description is what
+                          the orchestrator uses to decide when to route to it
+
+
+                          Supply the Agent Id, then save and publish
+                                                                                                                                    New portal only. Only agents created in the
+                                                                                                                                       new Foundry portal are supported.
+
+
+Source: Learn: microsoft-copilot-studio/add-agent-foundry-agent (preview) · screenshot: PM slide material, deck not identified                                                    12
+Agent Distribution · Foundry agent distribution
+Copilot Studio integration
+
+
+• In Copilot Studio, users can add a Foundry agent to
+  their Copilot Studio agent, enabling it to invoke the
+  Foundry agent as a tool in response to user queries.
+Developer challenges at the Operate stage
+
+
+                                  Govern and continuously improve
+
+
+
+
+  How do I monitor cost,        How do I enforce        How do I detect and         How do I keep improving
+  performance, and usage     compliance and data-      mitigate unsafe or failed     my agent's quality and
+   across agents so I can        access policies        behaviors to protect        cost — tuning prompts,
+     spot issues early?        so I can scale safely            users?             tools, and model choice —
+                            without constant manual                                   without becoming a
+                                    oversight?                                        prompt-engineering
+                                                                                            specialist?
+Foundry capabilities at the Operate stage
+
+
+                                 Govern and continuously improve
+
+
+
+
+  Identity & governance:   Tracing & insights: Trace       Evaluation &          Monitoring & safety:
+     Agent identities,     execution and diagnose      optimization: Measure       Watch production
+  permissions and policy        agent failures.         quality and improve    performance and mitigate
+        boundaries.                                       agent behavior.           unsafe behavior.
+Identity & governance
+Core agent identity concepts
+
+
+                           Agent identity blueprints: provide the template and structure
+                           for creating and managing agent identities. They also model
+                           your agent as a resource that can be accessed.
+
+                           Agent identity blueprint principals: when blueprints are added
+                           to tenants, they create a corresponding principal object that
+                           manages the blueprint’s presence within that tenant
+
+                           Agent identities: used by an AI agent to authenticate to
+                           various systems. Created from a blueprint.
+
+                           Agent users: extension of an agent identity for scenarios where
+                           agents interact with systems that require user objects.
+Permission grants
+
+                                   Entra ID scopes (delegated or app permissions) are
+                                   assigned in the agent blueprint. They are inherited
+         Agent blueprint "A"       by any agent IDs created by that blueprint.
+
+                                   e.g., Mail.Read
+
+
+
+              Agent identity "1"
+                                   Any authorization system that cares about the
+                                   identity itself references the agent identity.
+              Agent identity "2"
+                                   e.g., app role assignment, group membership,
+                                   Azure role assignments, relying party ACLs
+              Agent identity "3"
+Which identity to use?
+
+
+  Managed Identity                                         Agent Identity
+  Assigned to the Azure resource                           Assigned to a logical agent
+
+                                                           1:1 with agent instances
+  Shared across all agent instances
+                                                           Can be created in a guest tenant (through multi-tenant
+  Exists only in the tenant of the Azure subscription      blueprint)
+
+                                                           Can represent:
+  Only represents the app
+                                                           • the agent itself
+                                                           • The agent on behalf of a user
+  Use for infrastructure dependencies such as fetching a   • the agent itself as an agent user
+  container image from ACR
+                                                           Use for any access resulting from an LLM decision,
+                                                           such as tool calls.
+Microsoft Foundry            Entra Agent ID                 Agent 365
+
+
+  Project “A”                 Blueprint “A”                Agent “α”
+
+                              Agent ID “A1”
+    Agent α                                                Agent “β”
+                             Blueprint “α”
+                                                           Agent “γ”
+    Agent β                   Agent ID “α1”
+                                                        Available in Teams
+                             Blueprint “β”              and M365 Copilot
+    Agent γ                   Agent ID “β1”
+
+                              Blueprint “γ”                         Agent “γ”
+
+                              Agent ID “γ1”
+                                                                    Agent “γ”
+
+
+                    Publish to Teams and M365 Copilot
+Agent Identity models governance state
+
+
+                                    State kept in sync
+               Entra Agent ID                                  Agent 365
+
+
+             State                                                 State propagated
+        propagated                                                 via Entra
+
+                                     Microsoft Foundry
+
+
+
+
+             Foundry reacts to administrator actions in A365 and Entra
+
+                Block / Unblock / Soft Delete / Restore / Hard Delete
+Middle tiers create a second identity boundary
+Examples: API Management, web app backend, etc.
+
+
+
+
+                Entra client                          Middle tier
+                                 Authenticated with                    Authenticated with
+                                  Microsoft Entra                      Microsoft Entra, user
+                                                                          via middle tier          The user must have permission            Per-user data, including
+                                                                                                        to talk to the agent                 conversation history
+
+
+
+
+              Non-Entra client                        Middle tier
+                                    Authenticated                   Authenticated with Microsoft
+                                     with another                     Entra, using middle tier’s
+                                  identity provider                      managed identity            The middle tier must have              Per-user data, including
+                                                                                                   permission to talk to the agent           conversation history
+
+
+
+                                                                                                       This type of call must also include a user identifier in the
+                                                                                                       x-ms-user-identity header. Otherwise, the agent
+                                                                                                       will only ever see one user, the managed identity!
+Tracing & insights
+What is Agent Observability — and why agent builders need it
+
+  Agent Ops is the practice of running an AI agent as a live, measurable system.
+  Capture what the agent actually does in production, score that behavior against explicit quality bars, and feed every failure back into the next version.
+
+
+  OBSERVE                                                   EVALUATE                                                OPTIMIZE
+  See what the agent really did                             Replace “seems fine” with scores                        Turn failures into guardrails
+  Every run emits a trace: tool calls, retrieved            Code checks, LLM judges, and sampled human              Failing traces become test datasets. Prompt,
+  context, latency, and cost. Behavior becomes              review grade each run against a shared quality          model, and tool changes are proven against
+  observable instead of anecdotal.                          bar you define up front.                                them and gated before release.
+
+
+
+
+  WHY IT MATTERS FOR AGENT BUILDERS
+
+  Agents are non-deterministic                              Quality drifts silently                                   Without Agent Ops, teams ship
+  The same input can take a different path. Spot-checking   A model upgrade or a one-line prompt tweak can
+                                                                                                                      on intuition and hear about
+  a few runs tells you nothing about quality at scale.      regress behavior that nobody is watching.                 failures from customers.
+                                                                                                                      With it, every release is measured, regressions
+  Trust gates adoption                                      Speed comes from safety                                   are caught before ship, and each real failure
+  Enterprises deploy agents they can measure, audit,        With evaluation gates in place, teams ship changes        permanently hardens the agent.
+  and explain — not ones that merely demo well.             weekly instead of hand-testing for days.
+Agent Observability is a continuous improvement loop
+Observe → Evaluate → Optimize → Monitor — then live signals start the next cycle.
+Each stage has one job and produces the input the next stage needs.
+
+
+
+       1                             2                                3                                    4
+
+     Observe                       Evaluate                         Optimize                             Monitor
+     Capture production            Score behavior with              Optimize your agent's                Gate deployment, score
+     traces. Insights clusters     rubric and code evaluators.      harness across prompts, skills,      live traffic, and alert when
+     new failure patterns.         Add confirmed cases              tools, or models to handle           quality regresses.
+                                   to the test set.                 tasks/goals effectively.
+                                                                    Validate each against the suite.
+
+
+
+                                                          FEEDBACK PATH
+                                 Regressions and new failure patterns become the next cases to Observe
+
+
+                     Every cycle adds evidence, strengthens the eval set, and makes the next release safer.
+Observability
+Out-of-the-box evaluations, tracing,
+and continuous monitoring wire with
+no extra plumbing
+
+    Evaluate, monitor, trace, govern and optimize
+
+
+
+              Build reliable agents early
+
+
+
+          Debug & optimize in production
+
+
+
+          Gain fleet-wide visibility & control
+Tracing
+
+
+• End-to-end visibility: Follow model calls, tool
+  invocations, and agent responses to diagnose
+  latency, errors, and failed runs.
+• OpenTelemetry integration: Send application-level
+  spans from custom agent code to Azure Monitor
+  Application Insights alongside managed service
+  traces.
+• Local and cloud debugging: Inspect traces in
+  Foundry Toolkit for VS Code and the Foundry
+  portal; connect failures to evaluations and Insights.
+         AI Agent                         AI Agent                                 AI Agent                             AI Agent
+
+Plan     Reason         Act     Plan      Reason          Act            Plan      Reason         Act        Plan       Reason           Act
+
+   Metrics     Traces              Metrics       Traces                      Metrics     Traces                    Metrics    Traces
+
+
+ Azure              Azure                                                 Vertex              Cloud          Actions               Models
+                                Bedrock              Lambda
+OpenAI            functions                                                 AI                 Run           Runner                (Inference)
+
+
+
+
+                                                                                Trace Ingestion
+                                          Microsoft Foundry                     (OpenTelemetry)
+
+
+
+
+                                       Azure monitor                     Azure Application Insights
+
+
+
+
+Traces                  Debug          Monitor                  Alerts              Analytics           Insights             Optimization
+                                      OpenTelemetry GenAI Semantic Conventions
+                                The Key to Agent Observability
+                                                              AI Agent Ecosystem
+
+
+                        Users             LLMs             Tools                    Memory           Other Agents            APIs & Services
+
+
+                                                               OpenTelemetry                                             Standardized
+                                                                                                                         Consistent across tools, frameworks, and vendors
+                                                  GenAI Semantic Conventions                                             Portable
+                                                   A common language for GenAI telemetry                                 Works across any OTel-compatible observability
+                                                                                                                         backend
+
+
+                                                               Better Agent Observability
+
+
+
+
+End-to-End Visibility    Performance Insights          Cost & Usage Tracking                 Faster Troubleshooting & Reliability               Build Better Agents
+  Trace every step of      Understand latency,                Track tokens,                            Quickly find issues                         Improve, iterate,
+   the agent journey        errors, and quality              usage, and costs                           and root causes                         and deliver more value
+
+
+
+
+                                            Open standards. Better insights. Smarter agents
+                                GenAI semantics Conventions make agent telemetry meaningful, comparable, and actionable
+                                                                                        STAGE 1: OBSERVE
+
+
+                          Inspect failures in your traces
+
+                                    What you can inspect in a trace
+
+
+
+
+   End-to-end                   Failure                 Quality scores             Cost and
+    span tree                 attribution                on the trace          latency per span
+ Every model call, tool      See where the run            Evaluator results    The same view answers
+ invocation, retrieval,     broke — wrong tool,        attached to each run,   why an agent is slow or
+and handoff in one run.       bad arguments,             so failures surface         expensive.
+                            retrieval miss — not       without reading them.
+                             just a bad answer.
+
+
+
+
+                                                                                                  Public Preview
+Agent insights
+
+
+• Detect regressions you did not predict: Surfaces
+  behavioural anomalies in production — task
+  completion, tool selection, instruction and policy
+  drift — without preconfiguring an alert for every
+  failure mode.
+• Root cause, not just symptoms: Correlates traces,
+  evaluations, prompts, tool calls and versions into
+  evidence-backed findings that explain why
+  behaviour changed.
+• From insight to action: Each finding carries a
+  proposed fix or guided optimization, then validates
+  whether quality, cost and latency actually improved.
+                                                                                                                STAGE 1: OBSERVE
+
+
+What is an Insight for Agents
+
+ Agent teams can inspect traces, configure                          Agent Insights analyzes existing production or
+ monitoring, and evaluate known expectations.                       representative traces and organizes repeated
+ The remaining problem is discovery at                              behavior into reviewable Insights. Depending on
+ production scale:                                                  available telemetry and supported configuration,
+                                                                    an Insight can include:
+ • Which behavior is happening repeatedly across many
+   executions?
+                                                                    • A concise behavior title and description;
+ • Which Agent, version, conversation, or workflow is affected?     • Category, severity, time window, and recency;
+ • Is the behavior material to the final user outcome, or did the   • Affected agent and agent versions;
+   Agent recover?                                                   • A linked trace cohort and representative highlighted traces;
+ • What trace evidence supports the finding?                        • An ai-generated likely cause;
+ • What is the most likely ownership boundary: prompt, code,        • A recommended investigation or improvement path; and
+   tool, data, model, policy, or platform?                          • Lifecycle state such as active, resolved, or dismissed where
+ • What should the team investigate, evaluate, improve, or route      supported.
+   next?
+Stage 1: Observe
+
+
+
+
+        Evaluation validates known expectations; Insights discovers what to test next
+ They are complementary loops over the same production evidence.
+
+
+
+        DEDUCTIVE                                                                        INDUCTIVE
+
+
+
+
+     EVALUATION                                                                       AGENT INSIGHTS
+
+      • Starts with a rubric, evaluator, or expected behavior                          • Starts with repeated production trace behavior
+
+      • Scores examples, traces, datasets, or live traffic                             • Groups affected Agents, versions, and conversations
+
+      • Answers: did the system meet a known expectation?                              • Answers: what important pattern did we not predefine?
+
+      • Produces a score, pass/fail result, or regression signal                       • Produces an Insight, evidence, likely cause, and next action
+
+
+
+
+                    Insight confirms a repeated              Create or update evaluator + dataset                 Prevent recurrence
+                              behavior
+Evaluation & optimization
+Evaluation
+
+
+• Quality and safety validation: Evaluations measure
+  agent performance against defined criteria—such as
+  task adherence, coherence, and safety—before
+  deployment to ensure readiness and enforce
+  acceptance thresholds.
+• Built-in and extensible evaluators: Supports AI-
+  based and rule-based evaluators covering agent
+  behavior, response quality, text similarity, and safety,
+  with the option to add custom evaluators.
+• Adaptive rubrics tuned to your scenario: Context-
+  aware evaluators and rubrics are recommended at
+  agent creation and distilled from production traces,
+  delivering far more accurate scoring than generic
+  auto-graders across single- and multi-turn agents.
+                                                                                                                                     Stage 2: Evaluate
+
+
+Create evaluators
+Define what "good" means: create/use a suite of evaluators.
+Layer deterministic checks, rubric-based judges, and human review—rather than relying on one magic score.
+
+
+
+
+   Code-based                                           Model-based                                      Human
+   Deterministic graders                                LLM-as-judge                                     Expert review
+   When to use                                          When to use                                      When to use
+   Correctness is objectively                           Quality is semantic and judged                   Stakes are high or the right answer is genuinely
+   machine-checkable                                    against a rubric                                 ambiguous
+   Example scenarios                                    Example scenarios                                Example scenarios
+   Did the agent call refund_api with the right order   Is the answer grounded in the retrieved policy   Weekly review of 50 escalated support
+   ID?                                                  document?                                        conversations
+   Does every response match the required JSON
+   schema?                                              Did the agent stay on task across a 12-turn      Sign-off on tone and policy for a regulated
+                                                        conversation?                                    customer reply
+
+   Typical evaluators
+                                                        Typical evaluators                               Typical evaluators
+   Tool Call Accuracy · Exact / F1 match · Schema
+   validity                                             Groundedness · Relevance · Intent Resolution ·   Expert rubric scoring · Pairwise preference · Red-
+                                                        Task Adherence                                   teaming
+   Watch out
+                                                        Watch out                                        Watch out
+   Brittle when several valid paths reach the same
+   outcome                                              Calibrate judges to human labels; allow an       Slow and costly — sample strategically, don’t
+                                                        “Unknown” verdict                                review everything
+                                                                                                                                                       Stage 2: Evaluate
+
+
+Create test cases
+Representative tasks and holdout cases make comparisons repeatable and keep optimization grounded in customer outcomes.
+
+
+
+  Production traces
+
+                                                              Evaluation
+  Real failures, edge cases,
+  and representative traffic
+                                                                                                                                  Baseline / development set
+                                                                                                                                  Use to understand failures and guide
+
+
+                                                              Dataset
+    Generation: public preview                                                                                                    iteration.
+
+  Synthetic generation
+  Coverage for scenarios that
+  are missing or hard to collect
+                                                              Inputs +                                                            Validation / holdout set
+                                                                                                                                  Use to test whether gains generalize beyond
+                                                              Optional Ground Truth +                                             the examples used to improve.
+  Curated examples
+  Domain-expert cases with ground
+                                                              Metadata
+  truth or expected behavior
+
+
+
+
+    How many to start                                       What makes a case worth keeping                            Why hold cases back
+    50–100 cases per critical scenario, then grow the set   It covers a real failure mode, has a verifiable expected   The holdout set proves a gain generalizes instead of
+    every time you find a new failure.                      outcome, and isn't a duplicate.                            just fitting the cases you tuned against.
+                                                                                                                          Stage 2: Evaluate
+
+
+Rubric Evaluators
+PREVIEW
+Auto-generate an LLM-as-judge rubric from your agent's own context — custom weighted criteria, applied consistently at scale.
+
+
+  What it is
+  • Scores an agent or model response against custom, weighted criteria, using
+    an LLM as the judge
+  • A rubric is a set of scoring dimensions — each with a description and a
+    weight
+
+
+  Auto-generate from your agent (recommended)
+  • Select an LLM model and Foundry drafts the rubric from your agent's context
+  • Task-specific criteria in minutes instead of hand-authored judge prompts
+
+
+  Review and adjust
+  • Add, remove, or reword dimensions and retune weights — you define “good”
+  • The judge scores each applicable dimension 1–5, on a single response or a
+    multi-turn conversation
+
+
+  Run and compare
+  • Weighted average normalized to 0–1, with per-dimension explanations
+  • Reuse across versions to compare agents and gate releases
+  • Pair with built-in safety and groundedness evaluators for what the rubric
+    doesn't measure
+                                                                                                                                   Stage 2: Evaluate
+
+
+Three ways to run evaluations — and when each applies
+Same evaluators, three entry points. Together they form a closed loop.
+
+
+     BUILD / PRE-LAUNCH                                ON EVERY CHANGE (CI/CD)                             IN PRODUCTION
+
+
+
+
+  Simulation                                        Golden dataset                                     Agent traces
+  Measure the agents behavior before                Did this change break anything                     How is the agent behaving right now,
+  real users access it                              we already proved?                                 on real users?
+  Create your first set of agent behaviors          Prove that signed-off behavior still works after   Prove that signed-off behavior still works after
+  to evaluate, before any real traffic exists.      every change to the agent.                         every change to the agent.
+
+
+
+  ILLUSTRATIVE EXAMPLE                              ILLUSTRATIVE EXAMPLE                               ILLUSTRATIVE EXAMPLE
+
+  200 synthetic refund and escalation               150 labeled cases gate every prompt,               Score last night's 500 live support chats
+  users stress a support agent pre-launch.          model, or tool update before release.              and triage the real failures.
+
+
+
+
+  CLOSING THE LOOP
+
+  Failing production traces are promoted back into the golden dataset, so every real failure becomes a permanent regression test.
+Agent optimizer
+Continuously improve agents in
+production through governed,
+evidence-backed optimization
+
+
+           Hosted agent in Foundry
+
+                                       Run evals and optimization
+
+
+  Agent optimizer
+  Reads the current agent prompts and skills, and searches for
+  configurations that increase agent quality
+
+    candidate 1                         candidate 2
+          prompt v4・gpt-                       prompt v5・gpt-
+          5.2・2 skills                         5.4・4 skills
+
+          Quality + 26%                        Quality + 16%
+          Cost -36%                            Cost -10%
+Agent optimizer
+
+
+• System consumes production traces and
+  evaluations, generates ranked candidate
+  improvements across prompts and skills, validates
+  each candidate against your scenarios and
+  constraints, and recommends the winner with full
+  lineage, diffs, audit, and rollback.
+Agent optimizer
+
+Continuously improve agents in
+production through governed,
+evidence-backed optimization
+
+
+
+    Hosted agent in Foundry
+
+                               Run evals and optimization
+
+
+ Agent optimizer
+  Reads the current agent prompts and skills, and searches
+  for configurations that increase agent quality
+
+   candidate 1                   candidate 2
+         prompt v4・                    prompt v5・
+         gpt-5.2・2                     gpt-5.4・4
+         skills                        skills
+         Quality + 26%                Quality + 16%
+         Cost -36%                    Cost -10%
+                                                                                                                                                   STAGE 3: OPTIMIZE
+
+
+Choose one Agent Optimizer strategy
+Agent Optimizer offers two strategies. Use one per run based on whether you want to
+improve the whole agent or only its instruction prompt.
+
+
+
+   Agent optimization                                                                         Prompt optimization
+   Best when      Pre-release validation, hardening from regressions,                         Best when      Iterating on your initial model instructions.
+                  or optimizing an agent already in production.
+                                                                                              Can change     Instruction prompt only
+   Can change     Prompt • Skills • Tool use • Model
+
+   How it works                                                                               How it works
+                                                                                         OR
+        Baseline and target                                                                        Analyze
+    1                                                                                          1
+        Evaluate current behavior and choose what to improve.                                      Review the prompt against best practices for the target model.
+
+        Explore candidates                                                                         Recommend
+    2                                                                                          2
+        Quick-test on a task subset and inspect failure traces —3 attempts by default.             Propose specific prompt changes and the expected improvement.
+
+    3   Prove and select                                                                       3   Review, apply, and evaluate
+        Run the full evaluation versus baseline; repeat to budget and pick the best.               Choose the changes to apply, then score the updated prompt.
+
+
+
+   Result         A validated agent candidate                                                 Result         An improved instruction prompt
+
+
+
+
+                                                                                                                                                                    Public Preview
+                                                                                                                                                     STAGE 3: OPTIMIZE
+
+
+Agent Optimization learns from failures,
+then proves the winner
+One run uses the same tasks and evaluators to establish a baseline, search better configurations, and rank the result.
+
+
+
+    1                                2                                    3                                                                           4
+                                                                                                                   GENERATE
+
+  Score the                        Diagnose                            Search                                                                      Prove
+  baseline                         targets                             candidates                                                                  + rank
+                                                                                                     QUICK-TEST                 REFLECT
+  Run the full evaluation          Evaluator failures and              Generate a                                                                  Run the best candidate
+  suite on the current             traces show where to                configuration,                                                              on the full suite, compare
+  agent. Save the score            improve. The optimizer              quick-test it on                                                            it with the baseline, and
+  and traces as the                selects eligible targets            a task subset,                                                              rank all completed
+                                                                                                                  READ TRACES
+  reference point.                 from the baseline config.           read the traces,                                                            candidates.
+                                                                       and reflect before
+                                                                                                            ↺ Repeat within the
+                                                                       the next attempt.                configured candidate budget
+
+
+
+
+   WHAT CAN CHANGE          Instructions • Function-tool descriptions • Model selection • Skills
+   STOPPING RULE            When the candidate budget is exhausted, keep the highest-ranked configuration; deployment remains a deliberate builder decision.
+
+   The same evaluation criteria anchor every comparison—so “better” means measurable improvement, not a more persuasive rewrite.
+
+                                                                                                                                                                  Public Preview
+Monitoring & safety
+Monitoring
+
+
+• Unified dashboard: The Monitoring Dashboard in
+  Foundry portal surfaces token usage, latency, run
+  success rates, and evaluation scores — all from
+  connected Application Insights.
+• Continuous evaluation: Automatically runs built-in
+  or custom evaluators on sampled agent responses in
+  production, with configurable sample rates and
+  hourly run limits via SDK or portal.
+• Proactive security & alerts: Scheduled red team
+  scans detect risks like data leakage, while
+  configurable alerts flag anomalies in latency, token
+  usage, or evaluation scores.
+                                                                                                                                                    STAGE 4: MONITOR
+
+
+Foundry continuously evaluates sampled production traffic
+PURPOSE
+Measure quality, safety, and performance on real agent behavior
+—then open the exact trace behind a regression instead of debugging from aggregate metrics alone.
+
+
+
+   1                                           2                                              3                                         4
+
+ Capture                                     Sample & score                                 Observe                                   Debug & reuse
+                                                                                                                                      Trace-linked diagnosis
+
+ Setup                                       Configure                                      Trend                                     Investigate
+ Connect Application Insights to the         Select the agent, evaluator set, and traffic   View evaluation outcomes beside token     Open the trace behind a low
+ Foundry project and enable tracing.         sampling policy programmatically.              usage, latency, and success rates.        score to inspect tool calls and
+                                                                                                                                      intermediate steps.
+
+ Signals                                     Evaluate                                       Compare                                   Reuse
+ Prompts, outputs, tool calls, retrievals,   Score sampled interactions with quality,       Use the same quality bar to spot drift    Curate representative production traces
+ exceptions, latency, and token usage.       safety, and agent evaluators.                  across production traffic.                into a versioned evaluation dataset.
+
+
+
+ Output                                      Output                                         Output                                    Output
+ Production traces stored in the             Thresholded evaluation results remain          A signal that identifies when and where   Real failures become reproducible
+ connected telemetry system.                 linked to the source interaction.              agent behavior changed.                   cases for the next release.
+
+
+                                                                                                                                                                    Public Preview
+                                                                                                                                             STAGE 4: MONITOR
+
+
+Production failures harden the next release
+   1                                                       2                                                      3
+
+ Detect drift                                            Diagnose failure                                       Harden & validate
+ Continuous evaluation                                   Insights                                               Agent Optimizer
+
+
+ Signal                                                  Signal                                                 Signal
+ Sample 5% of production support traces hourly and       Analyze production traces for failures using a model   Use the versioned regression set and optimization
+ run the release evaluator suite.                        for analyzing clusters and root cause anlaysis         target.
+
+ Trigger                                                 Criterion                                              Search
+ Alert if tool-call accuracy falls below 0.75 or drops   Failures detected in trace clusters                    Use agent optimizer to test prompt, skill, tool, and
+ >10% from the 0.86 release baseline.                                                                           model candidates within the candidate budget.
+
+ Artifact                                                Artifact                                               Artifact
+                                                         An insight with its failure label, evidence, and
+ A scored trace cohort plus evaluator results                                                                   A candidate report over the full evaluation set,
+                                                         representative traces.
+ and the triggered threshold.                                                                                   compared with the release baseline.
+
+ Example                                                 Review                                                 Gate
+                                                         Confirm the root cause, create evals and datasets to
+ A model update drives accuracy to 0.62 and opens an                                                            Promote candidate and deploy hardened agent into
+                                                         optimize against
+ incident for diagnosis.                                                                                        production
+
+
+
+
+                                                                                                                                                             Public Preview
+Build responsibly with
+content filters and XPIA
+mitigation
+
+• Supports prebuilt and custom content filters that
+  detect harmful content at varying severity levels.
+• Prompt shields protect agents against cross-prompt
+  injection attacks from malicious actors.
+• As with Azure OpenAI, prompts and completions
+  processed by the Foundry Agent Service are not
+  used to train, retrain, or improve Microsoft or 3rd
+  party products or services without your permission.
+  Customers can delete their stored data when they
+  see fit.
+BYO resources
+Background
+
+Motivation for Foundry Agent Service
+
+                                                        To address this issue, we have two setups in Microsoft Foundry
+Azure customers have unique enterprise needs                                     Agent Service
+and requirements including:
+ • BYO Storage for customer data including:                Basic Setup
+                                                           This setup is compatible with OpenAI Assistants and manages
+   – Thread Storage (Conversation History): stored in
+     Cosmos DB                                             agent states using the platform's built-in storage
+   – Files Storage: stored in Azure Blob Storage
+   – Vector Index Storage: stored in Azure AI Search
+ • Customer-Managed Keys (CMK)                             Standard Setup
+                                                           Includes everything in the basic setup as well as fine-grained
+ • BYO Virtual Network (Vnet)                              control over your data by allowing you to use your own Azure
+                                                           resources.
+Background
+                     Azure OpenAI                            Foundry Agent Service
+
+
+                     Responses API                           Basic Agent Setup                        Standard Agent Setup
+
+Overview             Azure-hosted implementation of OpenAI   Basic wrapper on Responses API + new     Wrapper on Responses API + enterprise
+                     Responsess API                          tools                                    features and new tools
+
+Service Scope        AOAI resource                           Foundry project resource                 Foundry project resource
+
+Resources Required   AOAI resource                           • (optional) AOAI                        •   (optional) AOAI
+(customer-owned)                                             • Project                                •   (optional) Key Vault
+                                                             • Cognitive Services Account             •   Azure Storage account
+                                                                                                      •   Azure AI Search
+                                                                                                      •   Cosmos DB account
+                                                                                                      •   Project
+                                                                                                      •   Cognitive Services Account
+
+Models               Azure OpenAI only                       Foundry Models (Azure OpenAI, Claude,    Foundry Models (Azure OpenAI, Claude,
+                                                             DeepSeek, xAI Grok, etc)                 DeepSeek, xAI Grok, etc)
+
+Tools                Code Interpreter                        Code Interpreter                         Code Interpreter
+                     File Search                             File Search                              File Search
+                     Function Calling                        Function Calling                         Function Calling
+                     Remote MCP                              MCP                                      MCP
+                     ImageGen                                A2A                                      A2A
+                     DeepResearch                            + New Tools: Bing, SharePoint, Fabric,   + New Tools: Bing, SharePoint, Fabric,
+                     Web                                     Logic Apps, Azure Functions, Azure AI    Logic Apps, Azure Functions, Azure AI
+                                                             Search, Bing, etc.                       Search, Bing, etc.
+Background
+
+Resources used to store customer data
+
+                             File Storage:               Search Indexes:              Thread Storage:              Private Virtual
+                             Azure Blob Storage          Azure AI Search              Azure Cosmos DB              Network Support
+
+ AOAI Responses              Managed, multi-tenant Managed, multi-tenant Managed, multi-tenant N/A
+
+ Basic Agent Setup           Managed, multi-tenant Managed, multi-tenant Managed, multi-tenant No
+
+                             Customer-owned,             Customer-owned,              Customer-owned,
+ Standard Agent Setup        Single tenant               Single tenant                Single tenant                Yes
+
+
+
+
+                        The BYO features (storage-files, search, storage-threads) are bundled together—Agents must have all or none. If
+       Key Takeaway     Azure Blob Storage is connected without Azure AI Search, the system defaults to using all managed resources.
+Hero Scenarios and Customers
+
+When to use basic vs standard setup
+ Scenario                         Customer State        Customer Needs                                                Agent Setup
+
+ 1. New Customer–Startup          No prerequisites      Enterprise features and network isolation are not             Basic Agent Setup
+                                                        important. Wants an easy way to experiment and assess
+                                                        value.
+
+ 2. Existing Customer – Startup   AOAI resource         Enterprise guarantees are not a priority, but I want to use   Basic Agent Setup
+                                                        my existing AOAI resource that already has quota
+                                                        allocated. Prioritizes flexibility and quick deployment.
+
+ 3. New Customer–Large            No prerequisites      Needs enterprise features such as fine-grained control of     Standard Setup with
+ Enterprise                                             their data but does not need network isolation. Typically,    public networking
+                                                        this scenario involves an organization exploring the
+                                                        product, focusing on non-confidential workloads..
+
+ 4. Existing Customer – Large     AOAI resource, many   Needs enterprise features and private networking with         Standard Setup with
+ Enterprise                       storage and search    secure access. May want to use existing AOAI, search, or      private networking
+                                  resources             storage resources (otherwise these are auto-
+                                                        provisioned). Typically, this scenario involves a
+                                                        production environment handling confidential workloads.
+Reference Architecture                                                                                                                         3P agents
+
+
+
+  BYO resources
+                           Foundry Agent Service
+     Cosmos DB             Standard setup                                    One-click publishing
+     Thread storage                                                                                                      Microsoft 365
+                                                                                                                         Agents SDK
+     Key vault                                 Multi-agent workflows                                                                                          A2A
+     Connections
+
+     Azure Storage          Declarative Agents                                  Hosted Agents
+     File storage           (Single prompt agents)                           (Multi-agent hosting)
+
+                                                                                                                                Microsoft Agent
+     Azure AI Search       Foundry Tools                Foundry IQ
+     File search index                                                                  Foundry Models                          Framework
+                                                                                                                                Multi-agent orchestrator
+     Azure Managed Redis
+     Agent Memory
+                                                         Memory
+                                                       Managed Memory
+     Virtual Network                                 Managed Conversations
+     Network isolation                                BYO-Memory Store
+
+
+
+
+     AI Gateway in APIM
+
+
+                           Foundry Control Plane                             Controls            Observability       Security         Fleet-wide Operations
+
+
+
+
+   Pre-built connectors           Microsoft                         Microsoft                            Microsoft                    Microsoft
+    + any MCP servers             Agent 365                         Defender                             Entra                        Purview
+Autonomous fiber outage response scenario
+                                                                                                                      Agent Optimizer
+                                                                                                             Trace, evaluate, and auto-optimizer
+                                                                                                                           Dispatch
+                                                                                                                           field reps
+
+
+                                                                                                                                            Interact              Check-in
+                                                                                                                                           with Voice             progress
+      Input                                           Outage Response Agent System
+                                                                                                                        Publish                         Channel
+                                                  Network operations
+                                                                                          Field agent                  in Teams
+                                                  coordinator
+                                                                                                                                                 Microsoft Teams
+                   Detect fiber                   Microsoft Agent                         GitHub Copilot
+                     outage                       Framework                               SDK
+                                                                                                                                        Update status             Monitor routinely
+   IoT signals /                                                   Build/Package/Deploy
+                                                                                                                                                         ITSM
+     real-time     Check health
+                                                                                                                      File a ticket
+  operation data    routinely                  Hosted agents in Foundry Agent Service
+                                               Secure, isolated sandbox                                                                          D365 Field Service
+
+
+
+
+                                                     Tools and knowledge
+
+                                              Toolbox                                                      Memory                                           Store procedural
+                                                                                                                                                                memory
+                                                                                                           Memory
+                                                                                                           in Foundry
+                     Web IQ       Fabric IQ              Work IQ            Documents
+                                                                                                           Agent Service
+How do Agent Framework, GitHub Copilot SDK, and hosted agents
+work together?
+                    1
+Client-side                         Microsoft Agent Framework                                                                            Microsoft Agent Framework
+                                                                                                                                     1   orchestrates teams of agents — from
+ Example: incident response workflow with MAF
+                                                                                                                                         simple declarative agents to concurrent
+                                         2                                                                                               and coding agents. It's the deterministic
+       Triage agent                                   Code fix agent                                        Compliance agent             wiring that connects them.
+       Developed with LangGraph                       Developed with GH Copilot SDK                         Developed with Foundry
+
+
+
+                                                                                                                                         With the GitHub Copilot SDK
+                                        Agent harness loop by GH Copilot SDK                                                         2   integration, any agent in the workflow
+                                                                                         Execute
+                                  Plan tasks                                          (Shell, filesystem)                                can delegate to a Copilot SDK-
+                                                                                                                                         powered agent for long-running tasks
+                                               Iterate until complete
+                                                                                  Assess progress                                        — leveraging MCP, shell execution, and
+                                                                                                                                         file operations — then pass results to
+                                                                                                                                         the next agent in the pipeline.
+
+                                                 Build/Package/Deploy
+                                                                                                                                         Hosted agents in Foundry Agent
+                                                                                                                                     3   Service provide a fully managed
+                            3
+Server-side                                                                                                                              runtime to deploy and operate multi-
+                                               Foundry Agent Service
+                                               Hosted agents                                                                             agent systems at enterprise scale —
+                                                                                                                                         with isolated sandboxes, stateful
+   Isolated sandbox                  Stateful session                   Sub-second cold start                Observability & Evals       sessions, and built-in observability.
+     25,000+ organizations
+using Foundry Agent Service today
+Agent Use Case #1
+Sales and marketing support agent
+
+Situation:
+Fujitsu’s sales teams faced inefficient, time-consuming proposal
+                                                                       User
+creation and struggled with dispersed knowledge across systems,
+limiting time for high-value customer engagement and making it
+hard to produce accurate, tailored proposals.
+                                                                    Planner Agent
+
+                                                                                                                  Orchestration
+Solution:
+Fujitsu implemented an AI-powered agent using Foundry Agent
+Service that orchestrates multiple specialized agents to retrieve
+knowledge, integrate data, and automatically generate high-
+quality sales proposals.
+
+
+                                                                                        Data analysis            Market research              Slide creation
+Impact:                                                                                    agent                     agent                        agent
+Proposal creation productivity increased by 67%, reducing
+manual effort, closing knowledge gaps, and allowing sales teams
+to focus more on customer engagement and strategic work.
+
+                                                                                    Analyzes customer and        Gathers competitive      Automatically generates
+                                                                                    sales performance data     intelligence and market     polished sales proposal
+                                                                                     to identify trends and         signals to tailor  slides using data and context
+                                                                                      actionable insights     proposals to buyer needs    provided by other agents
+Agent Use Case #2
+Employee real-time insights
+
+Situation:
+Levi Strauss & Co. was dealing with fragmented data, complex
+workflows, and difficulty accessing real-time insights, which
+slowed decision-making and made it hard to operate at the speed
+required in modern retail.
+
+
+
+Solution:
+They adopted Microsoft Foundry and GitHub Copilot to build
+specialized AI agents and a unified “Super Agent” that
+orchestrates workflows, connects enterprise data, and provides a
+single natural-language interface for employees.
+
+
+
+Impact:
+This approach reduces complexity, enables real-time access to
+insights, lowers cognitive load, and accelerates decision-making
+across the business.
+Agent Use Case #3
+Customer support and engagement
+
+Situation:
+Commerzbank needed to modernize customer support while
+dealing with outdated systems, increasing customer expectations
+for instant service, and strict regulatory, security, and fraud
+prevention requirements.
+
+
+
+Solution:
+They built “Ava,” an AI-powered agent using Foundry Agent
+Service that orchestrates workflows, understands customer
+intent, and securely manages interactions with built-in
+compliance, fraud detection, and real-time data access.
+
+
+
+Impact:
+Ava handles 30,000+ monthly conversations, resolves about 75%
+of requests autonomously, delivers 24/7 support, and frees
+human agents to focus on complex, relationship-driven work.
+Video
+Agent Use Case #4
+Call center automation
+
+Situation:
+SoftBank’s existing call center faced major challenges, including
+long customer wait times, high employee turnover, and rising
+operational costs—issues intensified by Japan’s labor shortages
+and competitive telecom market. The company needed a full
+transformation to meet growing customer expectations and
+maintain service quality at scale.
+
+
+
+Solution:
+SoftBank partnered with Microsoft to build an AI-powered call
+center using Microsoft Foundry and Azure services (including
+Azure OpenAI, Azure App Service, and Azure AI Search). The
+solution uses multi-agent orchestration, real-time data
+grounding, and conversational AI to handle customer
+interactions.
+
+
+
+Impact:
+The new system improved operational efficiency and customer
+experience by reducing wait times, speeding up responses, and
+lowering agent workload. AI has enabled SoftBank to scale
+operations without increasing headcount while improving service
+quality and employee satisfaction.
+Agent Use Case #5
+Auditing automation
+
+Situation:
+Traditional audit processes relied heavily on sampling small
+datasets and manual documentation, which struggled to keep
+pace with increasing financial complexity and regulatory
+demands. KPMG needed to modernize auditing at a global scale
+(95,000 auditors across 140+ countries) while maintaining high
+standards of accuracy, compliance, and trust.
+
+
+
+Solution:
+KPMG built KPMG Clara AI, a cloud-based audit platform on
+Microsoft Azure using Foundry and agentic AI capabilities.
+The platform enables full-dataset analysis, automates
+documentation and testing, and uses AI agents (via Microsoft
+Agent Framework) to orchestrate audit workflows.
+
+
+
+Impact:
+KPMG has transformed auditing from sampling-based methods
+to full-data analysis, improving accuracy and surfacing risks
+earlier. Audit processes are faster and more automated, allowing
+auditors to focus on high-risk, high-value work and client
+engagement.
+                   01   Microsoft Foundry: https://ai.azure.com
+
+
+
+
+                        Explore GitHub Samples: AI Agents for beginners
+                   02   aka.ms/ai-agents-beginners
+
+Get started with
+Foundry Agent      03   Learn more about Foundry Agent Service on
+                        Microsoft Learn:
+Service today           aka.ms/MicrosoftLearn_Agents
+
+                        Watch Build sessions on-demand
+                   04    • Build Agent Hero Breakout
+                         • Build Agent Harness Breakout
+
+
+                        Read the Build announcement blog:
+                   05   aka.ms/BuildFoundryAgents
+

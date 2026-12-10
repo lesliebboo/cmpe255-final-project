@@ -1,0 +1,2544 @@
+    CMPE 256 – Large Scale Analytics
+
+
+
+
+Chandrasekar Vuppalapati
+Professor, MS Software Engineering – Data Science,
+Department of Computer Engineering, San Jose State
+University.
+                Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                1
+                      Computer Engineering, San Jose State University.          CMPE 256 – Recommender Systems
+                                                                                                   08/28/2025
+                                                            Class Roadmap
+                                                                                                                                           09/24
+        08/20                       08/27                       09/03                         09/10                       09/17                                        10/08
+                                                                                                                                           10/01
+
+
+
+                                                                                       • Recommendation
+                             •Content based              • Scale Information                                                             • Information Retrieval
+                                                                                       Systems                      • Recommendation     • Link Analysis
+• Introduction to CMPE 256   Recommender Systems         Retrieval Architectures
+                             •Sucture, Semi Structure,   •RAG
+                                                                                       • Content Based              Systems              • Web Searching                   Mid-term
+                                                                                       • Collaborative              • Association Rule
+                             and Unstructured Data       •KAG                                                                            • Rank Analysis
+                                                                                       • Matrix Factorization
+
+
+
+
+                             Due - Team                  Due - Team
+                             formation &                                              Due - Team
+                                                         based research               Project Topic
+                             name to be                  paper topic
+                             provided
+                                                                                                                                                                           Midterm
+                                                         Goal: IEEE
+                             Team size: 3                Submission
+
+
+                                                                                                                 Pop-
+                                                                                                                Quizzes
+
+                                                                                                                                                                                        2
+                                                                  Chandrasekar Vuppalapati, Professor, MS Software Engineering,                            CMPE 256 – Recommender Systems
+                                                                        Computer Engineering, San Jose State University.                                                      08/28/2025
+                                                     Class Roadmap
+                                                                                                                                                11/19
+       10/15                      10/22                  10/29                       11/05                           11/12                                            12/03
+                                                                                                                                                11/26
+
+
+
+• AI agent orchestration &                        • Audio and Video
+                             • Time Series Data                                • Streaming Architecture      •Big Data Processing to   •Hyper parameters Auto
+Development of               Mining & TimeGPT
+                                                  Modalities Signal Mining
+                                                                               & Universal Edge Device       Edge Devices
+                                                                                                                                                                      Project
+                                                  and Recommender                                                                      Machine Learning
+Autonomous Agent             Models                                            Recommender Systems                                                                 presentations
+                                                  Systems                                                                              Framework
+Systems
+
+
+
+
+                                                                                                                                         Thanksgiving
+                                                                                                                                                                     Due –
+                             Use Case –                Use Case –                   Use Case –                   Use Case –              Holiday                     provide
+                             Healthcare                Chatbots                     Cyber Security               Retail Sector                                       project
+                                                                                                                                                                     deployment
+                                                                                                                                                                     link
+
+
+
+                                                                                                                                                                        12/10
+                                   Pop-                                                                                                                                 Final
+                                  Quizzes                                                                                                                               Exam
+
+
+
+                                                                                                                                                                                   3
+                                                           Chandrasekar Vuppalapati, Professor, MS Software Engineering,                              CMPE 256 – Recommender Systems
+                                                                 Computer Engineering, San Jose State University.                                                        08/28/2025
+                                http://acuityads.com/
+
+                                                                                                                                                              4
+Source: http://acuityads.com/
+                 Source:http://harthur.github.io/txjs-slides/
+                                                                Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Largescale Analytics
+                                                                      Computer Engineering, San Jose State University.                            09/11/2024
+Recommendation Systems
+There is an extensive class of Web applications that involve predicting user responses to options. Such a
+facility is called a recommendation system.
+
+
+
+
+                                                                                                                                                            5
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Recommendation Systems
+There is an extensive class of Web applications that involve predicting user responses to options. Such a
+facility is called a recommendation system.
+
+
+
+
+                                                                                                                                                    6
+                                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                       CMPE 256 – Recommender Systems
+http://www.skytree.net/CDN/skytree-server-datasheet/         Computer Engineering, San Jose State University.                             08/27/2026
+                                                                                             7
+Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                CMPE 256 – Recommender Systems
+      Computer Engineering, San Jose State University.                             08/27/2026
+                                                                                             8
+Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                CMPE 256 – Recommender Systems
+      Computer Engineering, San Jose State University.                             08/27/2026
+                                                                                             9
+Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                CMPE 256 – Recommender Systems
+      Computer Engineering, San Jose State University.                             08/27/2026
+http://www.cisco.com/web/solutions/trends/iot/overview.html
+
+
+
+
+                                                                                                 10
+                                                                                      Windows Phone
+                                                                                          8/27/2026
+                      Source: http://msdn.microsoft.com/en-us/library/bb397926.aspx
+                  Recommendation Systems
+
+
+
+                                                                                                                                                           11
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Recommendation Systems
+There is an extensive class of Web applications that involve predicting user responses to options. Such a
+facility is called a recommendation system.
+
+
+
+
+                                                                                                                                                           12
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Recommendation Systems
+Recommendation systems use a number of different technologies. We can classify these systems into two
+broad groups.
+
+
+
+Content based Systems:
+Content-based systems examine properties of the items recommended. For
+instance, if a Netflix user has watched many cowboy movies, then recommend
+a movie classified in the database as having the “cowboy” genre.
+
+
+
+
+Collaborative filtering Systems:
+Collaborative filtering systems recommend items based on similarity measures
+between users and/or items. The items recommended to a user are
+those preferred by similar users.
+
+
+
+                                                                                                                                                           13
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Content Based Systems
+
+
+
+
+                                                                               properties of
+                                                                                 the items
+                                                                              recommended
+
+
+
+
+                                                                                                           14
+              Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                               CMPE 256 – Recommender Systems
+                    Computer Engineering, San Jose State University.                              08/27/2026
+Collaborative filtering Systems:
+
+
+
+
+                                                                                  similarity
+                                                                                  measures
+                                                                                between users
+                                                                                 and/or items
+
+
+
+
+                                                                                                             15
+                Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                 CMPE 256 – Recommender Systems
+                      Computer Engineering, San Jose State University.                              08/27/2026
+The Utility Matrix
+In a recommendation-system application there are two classes of entities, which we shall refer to as users
+and items.
+Users have preferences for certain items, and these preferences must be teased out of the data.
+
+The data itself is represented as a utility matrix, giving for each user-item pair, a value that represents
+what is known about the degree of preference of that user for that item. Values come from an ordered
+set, e.g., integers 1–5 representing the number of stars
+that the user gave as a rating for that item. We assume that the matrix is sparse, meaning that most
+entries are “unknown.” An unknown rating implies that we have no explicit information about the user’s
+preference for the item.
+
+
+                          Harry                 Harry                 Harry                 Twilight          Star Wars 1   Star Wars 2       Star Wars
+                          Potter I              Potter II             Potter III                                                              3
+
+    Sriya                 4                                                                 5                 1
+    Shruti                5                     5                     4
+    John                                                                                    2                 4             5
+    Tracy                                       3                                                                                             3
+
+      The goal of a recommendation system     is toVuppalapati,
+                                        Chandrasekar predictProfessor,
+                                                                the blanks
+                                                                       MS Softwarein  the
+                                                                                   Engineering,
+                                                                                                                                                                16
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.
+                               utility matrix.
+                                                                                                                                  Scale    1-5
+                                                                                                                                    CMPE 256 – Recommender Systems
+                                                                                                                                                       08/27/2026
+The Utility Matrix
+We should also be aware of a slightly different goal that makes sense in many applications. It is not
+necessary to predict every blank entry in a utility matrix. Rather, it is only necessary to discover some
+entries in each row that are likely to be high. In most applications, the recommendation system does not
+offer users a ranking of all items, but rather suggests a few that the user should value highly. It may not
+even be necessary to find all items with the highest expected ratings, but only to find a large subset of
+those with the highest ratings.
+
+
+
+
+                                                                                                                                                           17
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+     THINK
+
+18   18
+The Long Tail
+Physical delivery systems are characterized by a scarcity of resources. Brick-and-mortar stores have limited
+shelf space, and can show the customer only a small fraction of all the choices that exist. On the other
+hand, on-line stores can make anything that exists available to the customer. Thus, a physical bookstore
+may have several thousand books on its shelves, but Amazon offers millions of books. A physical
+newspaper can print several dozen articles per day, while on-line news services offer thousands per day.
+
+Recommendation in the physical world is fairly simple. First, it is not possible to tailor the store to each
+individual customer. Thus, the choice of what is made available is governed only by the aggregate
+numbers. Typically, a bookstore will display only the books that are most popular, and a newspaper will
+print only the articles it believes the most people will be interested in. In the first case, sales figures
+govern the choices, in the second case, editorial judgment serves.
+
+The distinction between the physical and on-line worlds has been called the long tail phenomenon. The
+vertical axis represents popularity (the number of times an item is chosen). The items are ordered on the
+horizontal axis according to their popularity. Physical institutions provide only the most popular items to
+the left of the vertical line, while the corresponding on-line institutions provide the entire range of items:
+the tail as well as the popular items. The long-tail phenomenon forces on-line institutions to recommend
+items to individual users. It is not possible to present all available items to the user, the way physical
+institutions can. Neither can we expect users to have heard of each of the items they might like.
+
+
+
+                                                                                                                                                           19
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+The Long Tail
+
+
+
+
+                                                                                                                                                           20
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+The Long Tail
+
+
+
+
+                                                                                                                                        21
+                                            Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                            CMPE 256 – Recommender Systems
+Source: http://whichwords.co.uk/?m=201209         Computer Engineering, San Jose State University.                             08/27/2026
+The Long Tail
+The Long Tail? What has that got to do with digital marketing, I hear you ask? Well, everything, actually.
+The concept of the Long Tail is one which Chris Anderson, in his book entitled “The Long Tail – Why the
+Future of Business is Selling Less of More”. What a great title….and what a brilliantly accurate description
+for what really amounts to a retail strategy tailor made for the world of ecommerce. This strategy allows
+the retailer to drill right down through a broad retail market, identifying a tiny, niche market, thereby
+allowing them to target a very specific customer, with a very specific product that is aimed at that market
+only.
+
+The perfect example of “The Long Tail” is Amazon.com; so, I want to buy a book….but I don’t want to go to
+a physical bookstore where (i) I don’t know for sure that the shop in question will stock the book I am
+looking for and (ii) I don’t want to have to spend time browsing for it. Luckily for me, (and everyone else),
+Amazon recognises that within the broad “book market” there are hundreds of different micro markets –
+crime, fiction, sport, lifestyle, politics, self help….the list is endless. So what? What’s your point, Alan!
+
+
+
+
+                                                                                                                                        22
+                                            Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                            CMPE 256 – Recommender Systems
+Source: http://whichwords.co.uk/?m=201209         Computer Engineering, San Jose State University.                             08/27/2026
+The Long Tail
+Well, the point is this; each of the micro book markets, referred to above, targets only people with very
+specific interests; in other words, the author of a sports book is not seeking to appeal to everyone that
+buys books, but only those that are seeking out sports books. The benefit of this scenario, to the author
+and seller, is that although they are operating within a greatly reduced market (the sports category
+represents just a fraction of all book categories), they are appealing to a very large audience within this
+specific interest category….by reaching exactly the desired market, sales will increase exponentially.
+
+The Long Tail applies to almost every market….go to www.ebay.com, www.amazon.com, www.netflix.com
+and other mass auction sites and check out the incredible number of specific product categories and
+micro categories…and see for yourself, the Long Tail in action!
+
+
+
+
+                                                                                                                                        23
+                                            Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                            CMPE 256 – Recommender Systems
+Source: http://whichwords.co.uk/?m=201209         Computer Engineering, San Jose State University.                             08/27/2026
+http://www.ibm.com/smarterplanet/us/en/overview/article/iot_video.html
+
+
+
+                                                                                                          24
+                                                                                               Windows Phone
+                                                                                                   8/27/2026
+              Source: Windows Phone 8 Development Internals Andrew Whitechapel &Sean McKenna
+Application of Recommendation
+            Systems
+
+
+
+                                                                                                     25
+         Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                         CMPE 256 – Recommender Systems
+               Computer Engineering, San Jose State University.                             08/27/2026
+Application of Recommendation Systems
+Product Recommendation Systems: Perhaps the most important use of recommendation
+systems is at on-line retailers. We have noted how Amazon or similar on-line vendors strive to present
+each returning user with some suggestions of products that they might like to buy. These suggestions are
+not random, but are based on the purchasing decisions made by similar
+customers.
+
+
+
+
+                                                                                                                                                           26
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Application of Recommendation Systems
+
+
+
+
+                                                                                                                                                           27
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Application of Recommendation Systems
+Movie Recommendations: Netflix offers its customers recommendations of movies they might like. These
+recommendations are based on ratings provided by users. The importance of predicting ratings accurately
+is so high, that Netflix offered a prize of one million dollars for the first algorithm that could beat its own
+recommendation system by 10%.
+
+
+
+
+                                                                                                                                                           28
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Application of Recommendation Systems
+News Articles: News services have attempted to identify articles of interest to readers, based on the
+articles that they have read in the past. The similarity might be based on the similarity of important words
+in the documents, or on the articles that are read by people with similar reading
+tastes. The same principles apply to recommending blogs from among the millions of blogs available,
+videos on YouTube, or other sites where content is provided regularly.
+
+
+
+
+                                                                                                                                                           29
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Content Based Recommendation System
+Content-Based systems focus on properties of items. Similarity of items is determined by measuring the
+similarity in their properties.
+
+Item Profiles
+In a content-based system, we must construct for each item a profile, which is a record or collection of
+records representing important characteristics of that item. In simple cases, the profile consists of some
+characteristics of the item that are easily discovered.
+
+For example, consider the features of a movie that might be relevant to a recommendation system.
+
+1. The set of actors of the movie. Some viewers prefer movies with their favorite actors.
+2. The director. Some viewers have a preference for the work of certain directors.
+3. The year in which the movie was made. Some viewers prefer old movies; others watch only the latest
+   releases.
+4. The genre or general type of movie. Some viewers like only comedies, others dramas or romances.
+
+
+
+
+                                                                                                                                                           30
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Item Profile (In-class assignment)
+Developing Recommendation Systems for Books - identify Key item attributes…
+
+
+
+
+                                                                                                                                                           31
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Content Based Recommendation System
+Content-Based systems focus on properties of items. Similarity of items is determined by measuring the
+similarity in their properties.
+
+Item Profiles
+In a content-based system, we must construct for each item a profile, which is a record or collection of
+records representing important characteristics of that item. In simple cases, the profile consists of some
+characteristics of the item that are easily discovered.
+
+For example, consider the features of a movie that might be relevant to a recommendation system.
+
+1. The set of actors of the movie. Some viewers prefer movies with their favorite actors.
+2. The director. Some viewers have a preference for the work of certain directors.
+3. The year in which the movie was made. Some viewers prefer old movies; others watch only the latest
+   releases.
+4. The genre or general type of movie. Some viewers like only comedies, others dramas or romances.
+
+
+
+
+                                                                                                                                                           32
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Discovering Features of a Document
+There are other classes of items where it is not immediately apparent what the values of features should
+be. We shall consider two of them: document collections and images. Documents present special
+problems, and we shall discuss the technology for extracting features from documents in this section.
+There are many kinds of documents for which a recommendation system can be useful. For example,
+there are many news articles published each day, and we cannot read all of them. A recommendation
+system can suggest articles on topics a user is interested in, but how can we distinguish among topics?
+Web pages are also a collection of documents. Can we suggest pages a user might want to see? Likewise,
+blogs could be recommended to interested users, if we
+could classify blogs by topics.
+
+Unfortunately, these classes of documents do not tend to have readily available information giving
+features. A substitute that has been useful in practice is the identification of words that characterize the
+topic of a document.
+How we do the identification:
+First, eliminate stop words – the several hundred most common words, which tend to say little about the
+topic of a document. For the remaining words, compute the TF.IDF score for each word in the document.
+The ones with the highest scores are the words that characterize the document.
+
+
+
+
+                                                                                                                                                           33
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Discovering Features of a Document
+There are other classes of items where it is not immediately apparent what the values of features should
+be. We shall consider two of them: document collections and images. Documents present special
+problems, and we shall discuss the technology for extracting features from documents in this section.
+There are many kinds of documents for which a recommendation system can be useful. For example,
+there are many news articles published each day, and we cannot read all of them. A recommendation
+system can suggest articles on topics a user is interested in, but how can we distinguish among topics?
+Web pages are also a collection of documents. Can we suggest pages a user might want to see? Likewise,
+blogs could be recommended to interested users, if we
+could classify blogs by topics.
+
+Unfortunately, these classes of documents do not tend to have readily available information giving
+features. A substitute that has been useful in practice is the identification of words that characterize the
+topic of a document.
+How we do the identification:
+First, eliminate stop words – the several hundred most common words, which tend to say little about the
+topic of a document. For the remaining words, compute the TF.IDF score for each word in the document.
+The ones with the highest scores are the words that characterize the document.
+
+
+
+
+                                                                                                                                                           34
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Discovering Features of a Document
+There are other classes of items where it is not immediately apparent what the values of features should
+be. We shall consider two of them: document collections and images. Documents present special
+problems, and we shall discuss the technology for extracting features from documents in this section.
+There are many kinds of documents for which a recommendation system can be useful. For example,
+there are many news articles published each day, and we cannot read all of them. A recommendation
+system can suggest articles on topics a user is interested in, but how can we distinguish among topics?
+Web pages are also a collection of documents. Can we suggest pages a user might want to see? Likewise,
+blogs could be recommended to interested users, if we
+could classify blogs by topics.
+
+Unfortunately, these classes of documents do not tend to have readily available information giving
+features. A substitute that has been useful in practice is the identification of words that characterize the
+topic of a document.
+How we do the identification:
+First, eliminate stop words – the several hundred most common words, which tend to say little about the
+topic of a document. For the remaining words, compute the TF.IDF score for each word in the document.
+The ones with the highest scores are the words that characterize the document.
+
+
+
+
+                                                                                                                                                           35
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Discovering Features of a Document
+We may then take as the features of a document the n words with the highest TF.IDF scores. It is possible
+to pick n to be the same for all documents, or to let n be a fixed percentage of the words in the document.
+We could also choose to make all words whose TF.IDF scores are above a given threshold to be a part of
+the feature set.
+
+Now, documents are represented by sets of words. Intuitively, we expect these words to express the
+subjects or main ideas of the document. For example, in a news article, we would expect the words with
+the highest TF.IDF score to include the names of people discussed in the article, unusual properties of the
+event described, and the location of the event. To measure the similarity of two documents, there are
+several natural distance measures we can use:
+
+1. We could use the Jaccard distance between the sets of words
+2. We could use the cosine distance between the sets, treated as vectors.
+
+
+
+
+                                                                                                                                                           36
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Discovering Features of a Document
+Application of NLTK (Natural Language Toolkit)
+• Load the raw text.
+• Split into tokens.
+• Convert to lowercase.
+• Remove punctuation from each token.
+• Filter out remaining tokens that are not alphabetic.
+• Filter out tokens that are stop words.
+
+
+
+
+                                                                                                                                                           37
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+NLTK
+
+
+
+
+                   https://www.nltk.org/data.html              Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.
+                                                                                                                                                           38
+                                                                                                                               CMPE 256 – Recommender Systems
+                                                                                                                                                  08/27/2026
+Discovering Features of a Document
+
+    python -m nltk.downloader all
+
+
+
+
+                                                                                                                                                           39
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Discovering Features of a Document
+
+    python -m nltk.downloader all
+
+
+
+
+             import nltk                                                                      import nltk
+             nltk.download('punkt')                                                           nltk.download('averaged_perceptron_tagger')
+                                                                                                                                                                  40
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                                      CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                        08/27/2026
+Discovering Features of a Document
+
+    python -m nltk.downloader all
+
+
+
+
+                                                                                                                                                           41
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Discovering Features of a Document
+# -*- coding: utf-8 -*-
+"""
+Created on Mon Aug 20 14:29:52 2018
+
+@author: cvuppalapati
+"""
+# https://machinelearningmastery.com/clean-text-machine-learning-python/
+#import nltk and download
+import nltk
+#nltk.download()
+# load text
+filename = 'textProc.txt'
+file = open(filename, 'rt')
+text = file.read()
+file.close()
+# split into words by white space
+# split into sentences
+from nltk import sent_tokenize
+sentences = sent_tokenize(text)
+
+
+
+                                                                                                                                                           42
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Discovering Features of a Document
+
+print("\n sentences \n")
+print(sentences)
+# remove punctuation from each word
+
+# split into words
+from nltk.tokenize import word_tokenize
+tokens = word_tokenize(text)
+print("\n Words - tokens \n")
+print(tokens)
+
+# remove all tokens that are not alphabetic
+words = [word for word in tokens if word.isalpha()]
+
+
+
+
+                                                                                                                                                           43
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Discovering Features of a Document
+
+# filter out stop words
+from nltk.corpus import stopwords
+stop_words = set(stopwords.words('english'))
+
+print("\n stop_words \n")
+print(stop_words)
+
+words = [w for w in words if not w in stop_words]
+
+print("\n filter out stop words \n")
+print(words)
+
+# stemming of words
+from nltk.stem.porter import PorterStemmer
+porter = PorterStemmer()
+stemmed = [porter.stem(word) for word in words]
+
+print("\n PorterStemmer \n")
+print(stemmed)
+
+                                                                                                                                                           44
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+           Natural language processing
+
+
+
+
+                                                                     45
+
+
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.
+       NLP
+         NLP
+         Background
+            •       NLP— Natural language processing (NLP) is used for tasks such as sentiment analysis, topic detection, language
+                    detection, key phrase extraction, and document categorization.
+
+            •       NLP can be use to classify documents, such as labeling documents as sensitive or spam. The output of NLP can be
+                    used for subsequent processing or search.
+
+            •       Another use for NLP is to summarize text by identifying the entities present in the document. These entities can also
+                    be used to tag documents with keywords, which enables search and retrieval based on content. Entities might be
+                    combined into topics, with summaries that describe the important topics present in each document. The detected topics
+                    may be used to categorize the documents for navigation, or to enumerate related documents given a selected topic.
+
+            •       Another use for NLP is to score text for sentiment, to assess the positive or negative tone of a document
+
+
+
+
+                                                                     Source: NLP https://docs.microsoft.com/en-us/azure/architecture/data-guide/scenarios/natural-language-processing
+
+
+
+
+                                                                                                                                                                                                                  46 46
+
+                                                                                            Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.                                Computer Engineering, San Jose State University.                                                         08/28/2025
+       NLP
+         NLP Techniques
+         Background
+            •       Tokenizer. Splitting the text into words or phrases.
+
+            •       Stemming and lemmatization. Normalizing words so that that different forms map to the canonical word with the
+                    same meaning. For example, "running" and "ran" map to "run."
+
+            •       Entity extraction. Identifying subjects in the text.
+
+            •       Part of speech detection. Identifying text as a verb, noun, participle, verb phrase, and so on.
+
+            •       Sentence boundary detection. Detecting complete sentences within paragraphs of text.
+
+
+
+
+                                                                     Source: NLP https://docs.microsoft.com/en-us/azure/architecture/data-guide/scenarios/natural-language-processing
+
+
+
+
+                                                                                                                                                                                                                  47 47
+
+                                                                                            Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.                                Computer Engineering, San Jose State University.                                                         08/28/2025
+         NLP Techniques
+         Background
+
+
+
+
+                                                                     Source: : http://download.microsoft.com/download/A/6/1/A613E11E-8F9C-424A-B99D-65344785C288/microsoft-machine-learning-algorithm-cheat-sheet-v6.pdf
+
+
+
+
+                                                                                                                                                                                                                 48 48
+
+                                                                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                     CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.                         Computer Engineering, San Jose State University.                                                               08/28/2025
+Algorithms
+
+
+
+
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.   49
+       NLP
+         NLP Techniques
+         Background
+            •       Tokenizer. Splitting the text into words or phrases.
+
+            •       Stemming and lemmatization. Normalizing words so that that different forms map to the canonical word with the
+                    same meaning. For example, "running" and "ran" map to "run."
+
+            •       Entity extraction. Identifying subjects in the text.
+
+            •       Part of speech detection. Identifying text as a verb, noun, participle, verb phrase, and so on.
+
+            •       Sentence boundary detection. Detecting complete sentences within paragraphs of text.
+
+
+
+
+                                                                     Source: NLP https://docs.microsoft.com/en-us/azure/architecture/data-guide/scenarios/natural-language-processing
+
+
+
+
+                                                                                                                                                                                                                  50 50
+
+                                                                                            Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.                                Computer Engineering, San Jose State University.                                                         08/28/2025
+       NLP
+         NLTK
+         Background
+
+
+               Language processing task                                               NLTK modules                                                               Functionality
+
+               Accessing Corpora                                                      nltk.corpus              Standardized interfaces
+                                                                                                               to corpora and lexicons
+               String processing                                                      nltk.tokenize, nltk.stem Tokenizers, sentence
+                                                                                                               tokenizers, stemmers
+               Collocation discovery                                                  nltk.collocations                                                          t-test, chi-squared,
+                                                                                                                                                                 point-wise mutual
+                                                                                                                                                                 information
+               Part-of-speech tagging                                                 nltk.tag                                                                   n-gram, backoff, Brill,
+                                                                                                                                                                 HMM, TnT
+
+
+
+                                                                     Source: Natural Language Processing with Python Steven Bird, Ewan Klein, and Edward Loper
+
+
+
+
+                                                                                                                                                                                                       51 51
+
+                                                                                      Chandrasekar Vuppalapati, Professor, MS Software Engineering,                          CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.                          Computer Engineering, San Jose State University.                                                    08/28/2025
+       NLP
+         NLTK
+         Background
+
+
+
+
+                                                                     Source: Natural Language Processing with Python Steven Bird, Ewan Klein, and Edward Loper
+
+
+
+
+                                                                                                                                                                                           52 52
+
+                                                                                      Chandrasekar Vuppalapati, Professor, MS Software Engineering,              CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.                          Computer Engineering, San Jose State University.                                        08/28/2025
+       NLP
+         As-Is Architecture
+         Process Features of Documents
+
+
+
+
+        •         Prepare Text for Analysis
+                   o Tokenize Text
+                   o Parse Spans
+                   o Parse Sentences
+                   o Get Lemma
+                        ▪ Lemmatization
+                           means to get the
+                           "dictionary
+                           entry" for a word
+        Return Processed Features List
+
+
+
+
+                                                                                                                                                               53 53
+
+                                                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.         Computer Engineering, San Jose State University.                             08/28/2025
+       NLP
+         NLP Techniques                                                                Code --- MLPOC>python D_tokenizer.py
+         Background
+            •       Tokenizer. Splitting the text into words or phrases.
+
+
+
+
+             from nltk.tokenize import word_tokenize
+             s = '''Good muffins cost $3.88\nin New York. Please buy me two of them.\n\nThanks.'''
+             print(word_tokenize(s))
+
+
+
+
+                                       NLTK Tokenizer Package
+
+                                       Tokenizers divide strings into lists of substrings. For example,
+                                       tokenizers can be used to find the words and punctuation in a string:
+
+
+
+
+                                                                                                                                                               54 54
+
+                                                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.         Computer Engineering, San Jose State University.                             08/28/2025
+       NLP
+         NLP Techniques                                                                Code --- MLPOC>python D_tokenizer.py
+         Background
+            •       Tokenizer. Splitting the text into words or phrases.
+
+
+
+
+             from nltk.tokenize import wordpunct_tokenize
+             s = '''Good muffins cost $3.88\nin New York. Please buy me two of them.\n\nThanks.'''
+             print(wordpunct_tokenize(s))
+
+
+
+
+                                                                                                                                                               55 55
+
+                                                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.         Computer Engineering, San Jose State University.                             08/28/2025
+       NLP
+         NLP Techniques                                                                           Code --- MLPOC>python D_tokenizer.py
+         Background
+            •       Tokenizer. Splitting the text into words or phrases.
+
+
+
+
+             from nltk.tokenize import wordpunct_tokenize
+             s = '''Good muffins cost $3.88\nin New York. Please buy me two of them.\n\nThanks.'''
+             print(wordpunct_tokenize(s))
+
+
+
+
+                                                                     Punkt sentence tokenization
+
+
+
+
+                                                                                                                                                                          56 56
+
+                                                                                Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.                    Computer Engineering, San Jose State University.                             08/28/2025
+       NLP
+         NLP Techniques                                                                  Code --- MLPOC>python D_tokenizer.py
+         Background
+            •       Tokenizer. Splitting the text into words or phrases.
+
+
+
+
+             from nltk.tokenize import sent_tokenize, word_tokenize
+             s = '''Good muffins cost $3.88\nin New York. Please buy me two of them.\n\nThanks.'‘’
+             print(sent_tokenize(s))
+
+
+
+
+                                                                     sentence
+                                                                     tokenizer
+
+
+
+
+                                                                                                                                                                 57 57
+
+                                                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.           Computer Engineering, San Jose State University.                             08/28/2025
+       NLP
+         NLP Techniques                                                                              Code --- MLPOC>python textProcwithNLTK.py
+         Background
+            •       Tokenizer. Splitting the text into words or phrases.
+
+
+
+
+                                                                     NLTK Tokenizer Package
+
+                                                                     Tokenizers divide strings into lists of substrings. For example,
+                                                                     tokenizers can be used to find the words and punctuation in a
+                                                                     string:
+
+
+
+
+                                                                                                                                                                             58 58
+
+                                                                                   Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.                       Computer Engineering, San Jose State University.                             08/28/2025
+       NLP
+         NLP Techniques
+         Background
+            •       Tokenizer. Splitting the text into words or phrases.
+
+
+
+
+                                                                                                                                                               59 59
+
+                                                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.         Computer Engineering, San Jose State University.                             08/28/2025
+Stemming and lemmatization
+
+
+
+
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.   60
+       NLP
+         NLP Techniques
+         Background
+            •       Tokenizer. Splitting the text into words or phrases.
+
+            •       Stemming and lemmatization. Normalizing words so that that different forms map to the canonical word with the
+                    same meaning. For example, "running" and "ran" map to "run."
+
+            •       Entity extraction. Identifying subjects in the text.
+
+            •       Part of speech detection. Identifying text as a verb, noun, participle, verb phrase, and so on.
+
+            •       Sentence boundary detection. Detecting complete sentences within paragraphs of text.
+
+
+
+
+                                                                                                                                                                                                   Argus
+
+
+
+
+                                                                     Source: NLP https://docs.microsoft.com/en-us/azure/architecture/data-guide/scenarios/natural-language-processing
+
+
+
+
+                                                                                                                                                                                                                  61 61
+
+                                                                                            Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.                                Computer Engineering, San Jose State University.                                                         08/28/2025
+Porter Stemmer
+
+
+
+
+                      http://www.eecis.udel.edu/~trnka/CISC889-
+                      11S/lectures/dan-porters.pdf
+
+
+       Source: http://www.site.uottawa.ca/~diana/csi4107/IR_draft.pdf
+
+
+
+
+                                                                                                                                                62
+                                                                                                                    CMPE 256 – Largescale Analytics
+                                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,                  09/14/2021
+                                                          Computer Engineering, San Jose State University.
+Porter Stemmer
+
+
+
+
+         http://www.eecis.udel.edu/~trnka/CISC889-
+         11S/lectures/dan-porters.pdf
+
+
+                                                                                                                 63
+                                                                                     CMPE 256 – Largescale Analytics
+                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,                  09/14/2021
+                           Computer Engineering, San Jose State University.
+Porter Stemmer
+
+
+
+
+         http://www.eecis.udel.edu/~trnka/CISC889-
+         11S/lectures/dan-porters.pdf
+
+
+                                                                                                                 64
+                                                                                     CMPE 256 – Largescale Analytics
+                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,                  09/14/2021
+                           Computer Engineering, San Jose State University.
+Porter Stemmer
+
+
+
+
+         http://www.eecis.udel.edu/~trnka/CISC889-
+         11S/lectures/dan-porters.pdf
+
+
+                                                                                                                 65
+                                                                                     CMPE 256 – Largescale Analytics
+                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,                  09/14/2021
+                           Computer Engineering, San Jose State University.
+Porter Stemmer
+
+
+
+
+         http://www.eecis.udel.edu/~trnka/CISC889-
+         11S/lectures/dan-porters.pdf
+
+
+                                                                                                                 66
+                                                                                     CMPE 256 – Largescale Analytics
+                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,                  09/14/2021
+                           Computer Engineering, San Jose State University.
+Porter Stemmer
+
+
+
+
+         http://www.eecis.udel.edu/~trnka/CISC889-
+         11S/lectures/dan-porters.pdf
+
+
+                                                                                                                 67
+                                                                                     CMPE 256 – Largescale Analytics
+                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,                  09/14/2021
+                           Computer Engineering, San Jose State University.
+Porter Stemmer
+
+
+
+
+         http://www.eecis.udel.edu/~trnka/CISC889-
+         11S/lectures/dan-porters.pdf
+
+
+                                                                                                                 68
+                                                                                     CMPE 256 – Largescale Analytics
+                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,                  09/14/2021
+                           Computer Engineering, San Jose State University.
+Porter Stemmer
+
+
+
+
+         http://www.eecis.udel.edu/~trnka/CISC889-
+         11S/lectures/dan-porters.pdf
+
+
+                                                                                                                 69
+                                                                                     CMPE 256 – Largescale Analytics
+                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,                  09/14/2021
+                           Computer Engineering, San Jose State University.
+Porter Stemmer
+
+
+
+
+         http://www.eecis.udel.edu/~trnka/CISC889-
+         11S/lectures/dan-porters.pdf
+
+
+                                                                                                                 70
+                                                                                     CMPE 256 – Largescale Analytics
+                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,                  09/14/2021
+                           Computer Engineering, San Jose State University.
+       Porter Stemmer
+         NLP Techniques
+         Stemmer                                                      python D_textProcwithStemmer.py
+
+
+                # Stemming of words
+                from nltk.stem.porter import PorterStemmer
+                porter = PorterStemmer()
+                stemmed = [porter.stem(word) for word in tokens]
+                print(stemmed[:100])
+
+
+
+
+                                                                                                                                                               71 71
+
+                                                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.         Computer Engineering, San Jose State University.                             08/28/2025
+         NLP Techniques
+         Stemmer                                                      python D_textProcwithStemmer.py
+
+
+                # Stemming of words
+                from nltk.stem.porter import PorterStemmer
+                porter = PorterStemmer()
+                stemmed = [porter.stem(word) for word in tokens]
+                print(stemmed[:100])
+                                                    https://tartarus.org/martin/PorterStemmer/pytho
+                                                    n.txt
+
+
+
+
+                                                                                                                                                               72 72
+
+                                                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.         Computer Engineering, San Jose State University.                             08/28/2025
+Entity Extraction
+
+
+
+
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.   73
+         NLP Techniques
+         Background
+            •       Tokenizer. Splitting the text into words or phrases.
+
+            •       Stemming and lemmatization. Normalizing words so that that different forms map to the canonical word with the
+                    same meaning. For example, "running" and "ran" map to "run."
+
+            •       Entity extraction. Identifying subjects in the text.
+
+            •       Part of speech detection. Identifying text as a verb, noun, participle, verb phrase, and so on.
+
+            •       Sentence boundary detection. Detecting complete sentences within paragraphs of text.
+
+
+
+
+                                                                                                                                                                                                   Argus
+
+
+
+
+                                                                     Source: NLP https://docs.microsoft.com/en-us/azure/architecture/data-guide/scenarios/natural-language-processing
+
+
+
+
+                                                                                                                                                                                                                  74 74
+
+                                                                                            Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.                                Computer Engineering, San Jose State University.                                                         08/28/2025
+         NLP Techniques
+         Entity Extraction                                            python D_spaCyExpSimilarity.py
+
+                # Process whole documents
+                text = (u"When Sebastian Thrun started working on self-driving cars at "
+                      u"Google in 2007, few people outside of the company took him "
+                      u"seriously. “I can tell you very senior CEOs of major American Delaware
+                "
+                      u"Pacific Ocean car companies would shake my hand and turn away
+                because I wasn’t "
+                      u"worth talking to,” said Thrun, now the co-founder and CEO of "
+                      u"online higher education startup Udacity, in an interview with "
+                      u"Recode earlier this week.")
+                doc = nlp(text)
+
+                # Find named entities, phrases and concepts                                                                                Entity
+                for entity in doc.ents:                                                                                                  Extraction
+                   print(entity.text, entity.label_)
+
+
+
+
+                                                                                                                                                               75 75
+
+                                                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.         Computer Engineering, San Jose State University.                             08/28/2025
+         NLP Techniques
+         Entity Extraction                                            python D_spaCyExpSimilarity.py
+
+
+
+
+                                                                                                                                           Entity
+                                                                                                                                         Extraction
+
+
+
+
+                                                                                                                                                               76 76
+
+                                                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.         Computer Engineering, San Jose State University.                             08/28/2025
+Part of Speech Detection
+
+
+
+
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.   77
+         NLP Techniques
+         Background
+            •       Tokenizer. Splitting the text into words or phrases.
+
+            •       Stemming and lemmatization. Normalizing words so that that different forms map to the canonical word with the
+                    same meaning. For example, "running" and "ran" map to "run."
+
+            •       Entity extraction. Identifying subjects in the text.
+
+            •       Part of speech detection. Identifying text as a verb, noun, participle, verb phrase, and so on.
+
+            •       Sentence boundary detection. Detecting complete sentences within paragraphs of text.
+
+
+
+
+                                                                                                                                                                                                   Argus
+
+
+
+
+                                                                     Source: NLP https://docs.microsoft.com/en-us/azure/architecture/data-guide/scenarios/natural-language-processing
+
+
+
+
+                                                                                                                                                                                                                  78 78
+
+                                                                                            Chandrasekar Vuppalapati, Professor, MS Software Engineering,                               CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.                                Computer Engineering, San Jose State University.                                                         08/28/2025
+         NLP Techniques
+         Parts of Speech                                                  python D_spaCyExpSimilarity.py
+
+
+
+
+              CC coordinating conjunction
+              CD cardinal digit
+                                                                                                        RB adverb very, silently,
+              DT determiner
+                                                                                                        RBR adverb, comparative better
+              EX existential there (like: “there is” … think of it like “there exists”)
+                                                                                                        RBS adverb, superlative best
+              FW foreign word
+                                                                                                        RP particle give up
+              IN preposition/subordinating conjunction
+                                                                                                        TO to go ‘to‘ the store.
+              JJ adjective ‘big’
+                                                                                                        UH interjection errrrrrrrm
+              JJR adjective, comparative ‘bigger’
+                                                                                                        VB verb, base form take
+              JJS adjective, superlative ‘biggest’
+                                                                                                        VBD verb, past tense took
+              LS list marker 1)
+                                                                                                        VBG verb, gerund/present participle taking
+              MD modal could, will
+                                                                                                        VBN verb, past participle taken
+              NN noun, singular ‘desk’
+                                                                                                        VBP verb, sing. present, non-3d take
+              NNS noun plural ‘desks’
+                                                                                                        VBZ verb, 3rd person sing. present takes
+              NNP proper noun, singular ‘Harrison’
+                                                                                                        WDT wh-determiner which
+              NNPS proper noun, plural ‘Americans’
+                                                                                                        WP wh-pronoun who, what
+              PDT predeterminer ‘all the kids’
+                                                                                                        WP$ possessive wh-pronoun whose
+              POS possessive ending parent‘s
+                                                                                                        WRB wh-abverb where, when
+              PRP personal pronoun I, he, she
+              PRP$ possessive pronoun my, his, hers
+
+
+
+
+                                                                                                                                                                               79 79
+
+                                                                        Chandrasekar Vuppalapati, Professor, MS Software Engineering,                CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.            Computer Engineering, San Jose State University.                                          08/28/2025
+         NLP Techniques
+         Part of Speech                                               python D_spaCyExpSimilarity.py
+
+                # print("\n Part of Speech \n")
+                # Using a Tagger. Which is part-of-speech
+                # tagger or POS-tagger.
+                tagged = nltk.pos_tag(words)
+                print(tagged)
+
+
+
+
+                                                                                                                                     Part of Speech
+
+
+
+
+                                                                                                                                                               80 80
+
+                                                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.         Computer Engineering, San Jose State University.                             08/28/2025
+         NLP Techniques
+         Entity Extraction                                            python D_textProcwithStemmer.py
+
+
+
+
+                                                                                                                                           Entity
+                                                                                                                                         Extraction
+
+
+
+
+                                                                                                                                                               81 81
+
+                                                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.         Computer Engineering, San Jose State University.                             08/28/2025
+         Text-Classification Demo                                                                                     Python text-classification.py
+
+                                                                                                                                      Demo
+
+                                                     Document Vector                                                                                                                            Text to Sequence
+
+                                                                                                                                                                                        [  1 14 6 1677 9831 1010 5 13 28 296 12 111 211 5
+                         •     <START> this a rip roaring western and i have watched it many times and it entertains on
+                                                                                                                                                                                          12 8583 23 175 651 190 48 129 103 4 283 2309 44 141
+                               every level however if your after the true facts about such legends as <UNK> cody and <UNK>
+                                                                                                                                                                                        5737 17 2 8379 5 2 1016 95 168 3300 17 308 2108 5062
+                               jane then look elsewhere as john ford suggested this is the west when the truth becomes
+                                                                                                                                                                                          14 9 4 1263 54 4 882 461 1795 2492 4 1795 4 65
+                               legend print the legend the story moves with a cracking pace and there is some great dialogue
+                                                                                                                                                                                        1102 19 6 5166 1062 5 50 9 49 87 414 200 1998 3061
+                               between gary cooper and jean arthur two very watchable stars who help to make this movie
+                                                                                                                                                                                           5 1560 1607 107 55 1753 381 37 339 8 97 14 20 4
+                               the sharp eyed amongst you might just spot <UNK> hayes as an indian <UNK> also there is a
+                                                                                                                                                                                        2455 3406 2923 25 238 43 1466 2 7348 17 35 1395 2 82
+                               very young anthony quinn making his debut as <UNK> warrior he actually married one of
+                                                                                                                                                                                          50 9 6 55 185 2047 5800 231 27 2016 17 2 3745 29
+                               <UNK> daughters in real life indeed its <UNK> character who informs cooper of the massacre
+                                                                                                                                                                                         165 1021 31 7 2 2847 11 147 113 849 94 2 109 37
+                               of <UNK> told in flash back the finale is well done and when the credits roll it <UNK> the
+                                                                                                                                                                                        8305 3061 7 4 3298 7 2 579 11 3174 145 4 1962 9
+                               american west with american history so please take time out to watch this classic western
+                                                                                                                                                                                          73 224 5 54 4 898 1686 12 2 4 298 1263 19 298
+                               <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD>
+                                                                                                                                                                                         479 38 591 193 58 46 8 106 14 356 1010 0 0 0
+                               <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD>
+                                                                                                                                                                                           0 0 0 0 0 0 0 0 0 0 0 0 0 0
+                               <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD>
+                                                                                                                                                                                           0 0 0 0 0 0 0 0 0 0 0 0 0 0
+                               <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD>
+                                                                                                                                                                                           0 0 0 0 0 0 0 0 0 0 0 0 0 0
+                               <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD>
+                                                                                                                                                                                           0 0 0 0 0 0 0 0 0 0 0 0 0 0
+                               <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD>
+                                                                                                                                                                                           0 0 0 0 0 0 0 0 0 0 0 0 0 0
+                               <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD>
+                                                                                                                                                                                           0 0 0 0 0 0 0 0 0 0 0 0 0 0
+                               <PAD> <PAD> <PAD> <PAD> <PAD> <PAD> <PAD>
+                                                                                                                                                                                           0 0 0 0]
+
+
+
+
+                                                                                                                         Text Classification
+
+
+
+
+                                                                                        Source: Preparing and Architecting for Machine Learning - https://www.gartner.com/binaries/content/assets/events/keywords/catalyst/catus8/preparing_and_architecting_for_machine_learning.pdf
+
+
+
+
+                                                                                                                                                                                                                                                                                   82 82
+
+                                                                                                                Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                                                            CMPE 256 – Recommender Systems
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.                                                    Computer Engineering, San Jose State University.                                                                                                      08/28/2025
+           Bag Of Words
+
+
+
+
+                                                                     83
+
+
+© 2018. For information, contact Deloitte Touche Tohmatsu Limited.
+Bag Of Words
+Amazon Reviews Data
+Bag Of Words
+Part of Speech
+Bag Of Words
+Part of Speech
+Cosine Distance
+The cosine distance makes sense in spaces that have dimensions, including Euclidean
+spaces and discrete versions of Euclidean spaces, such as spaces where points are vectors with integer
+components or boolean (0 or 1) components. In such a space, points may be thought of as directions. We
+do not distinguish between a vector and a multiple of that vector. Then the cosine distance between two
+points is the angle that the vectors to those points make. This angle will be in the range 0 to 180 degrees,
+regardless of how many dimensions the space has.
+
+We can calculate the cosine distance by first computing the cosine of the angle, and then applying the arc-
+cosine function to translate to an angle in the 0-180 degree range. Given two vectors x and y, the cosine of
+the angle between them is the dot product x.y divided by the L2-norms of x and y (i.e., their Euclidean
+distances from the origin). Recall that the dot product of vectors
+
+
+
+
+                                                                                                                                                           87
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Cosine Distance
+The cosine similarity between two vectors (or two documents on the Vector Space) is a measure that
+calculates the cosine of the angle between them. This metric is a measurement of orientation and not
+magnitude, it can be seen as a comparison between documents on a normalized space because we’re not
+taking into the consideration only the magnitude of each word count (Text Feature Extraction (tf-idf)) of
+each document, but the angle between the documents. What we have to do to build the cosine similarity
+equation is to solve the equation of the dot product for the
+
+
+
+
+                                                                                                                                                        88
+                                                            Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                            CMPE 256 – Recommender Systems
+Source: http://pyevolve.sourceforge.net/wordpress/?p=2497         Computer Engineering, San Jose State University.                             08/27/2026
+Cosine Distance
+And that is it, this is the cosine similarity formula. Cosine Similarity will generate a metric that says how
+related are two documents by looking at the angle instead of magnitude, like in the examples below:
+
+
+
+
+            THE COSINE SIMILARITY VALUES FOR DIFFERENT DOCUMENTS, 1 (SAME DIRECTION), 0 (90 DEG.), -1
+                                            (OPPOSITE DIRECTIONS).
+
+ Note that even if we had a vector pointing to a point far from another vector, they still could have an
+small angle and that is the central point on the use of Cosine Similarity, the measurement tends to ignore
+the higher term count on documents. Suppose we have a document with the word “sky” appearing 200
+times and another document with the word “sky” appearing 50, the Euclidean distance between them will
+be higher but the angle will still be small because they are pointing to the same direction, which is what
+matters when we are comparing documents.
+                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                         89
+                                                                                                               CMPE 256 – Recommender Systems
+Source: http://pyevolve.sourceforge.net/wordpress/?p=2497   Computer Engineering, San Jose State University.                      08/27/2026
+Cosine Similarity
+Suppose the only features of movies are the set of actors and the average rating. Consider two movies
+with five actors each. Two of the actors are in both movies. Also, one movie has an average rating of 3 and
+the other an average of 4. The vectors look something like
+
+                                                                              0 1 1 0 1 1 0 1 3α
+                                                                              1 1 0 1 0 1 1 0 4α
+
+Calculate Cosine Similarity?
+
+Dot Product = (0 x 1 ) + (1 x 1) + (1 x 0) + (0 x 1) + (1 x 0) + (1 x 1) + (0 x 1) + (1 x 0) + (3α
+ x 4α)
+Dot Product = 2 + 12 α2
+Lengths of the Vectors =
+
+                                 Cosine Similarity =
+
+If we choose α = 1, that is, we take the average ratings as they are, then the value of the above expression
+is 0.816. If we use α = 2, that is, we double the ratings, then the cosine is 0.940. That is, the vectors appear
+much closer in direction than if we use α = 1. Likewise, if we use α = 1/2, then the cosine is 0.619, making
+the vectors look quite different. We cannot tell which value of
+α is “right,” but we see that the choice of scaling factor for numerical features affects our decision about
+how similar items are.
+                                                                                                                                                           90
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Classification Algorithms
+A completely different approach to a recommendation system using item profiles and utility matrices is to
+treat the problem as one of machine learning. Regard the given data as a training set, and for each user,
+build a classifier that predicts the rating of all items. There are a great number of different classifiers, and
+it is not our purpose to teach this subject here. However, you should be aware of the option of developing
+a classifier for recommendation, so we shall discuss
+one common classifier – decision trees – briefly.
+
+A decision tree is a collection of nodes, arranged as a binary tree. The leaves render decisions; in our case,
+the decision would be “likes” or “doesn’t like.” Each interior node is a condition on the objects being
+classified; in our case the condition would be a predicate involving one or more features of an item.
+
+
+
+
+                                                                                                                                                           91
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Classification Algorithms
+User Profiles - Who is similar?
+
+
+                     Harry                 Harry                 Harry                   Twilight           Star Wars 1        Star Wars 2       Star Wars
+                     Potter I              Potter II             Potter III                                                                      3
+
+Sriya                4                                                                   5                  1
+Shruti               5                     5                     4
+John                                                                                     2                  4                  5
+Tracy                                      3                                                                                                     3
+
+
+
+
+                                                                                                                                                                         92
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                                             CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                               08/27/2026
+ Classification Algorithms
+ We can treat blanks as a 0 value. This choice is questionable, since it has the
+ eﬀect of treating the lack of a rating as more similar to disliking the movie than
+ liking it.
+
+                       Harry                 Harry                 Harry                   Twilight           Star Wars 1        Star Wars 2       Star Wars
+                       Potter I              Potter I              Potter I                                                                        3
+
+  Sriya                4                                                                   5                  1
+  Shruti               5                     5                     4
+  John                                                                                     2                  4                  5
+  Tracy                                      3                                                                                                     3
+
+The cosine of the angle between Sriya and Shruti is
+ The cosine of the angle between Sriya and John is
+
+
+  Sriya & John are similar move watching profiles.
+
+                                                                                                                                                                           93
+                                                                 Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                                               CMPE 256 – Recommender Systems
+  Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                               08/27/2026
+High level architecture of a Content-based
+Recommender
+
+
+
+
+                                                                                                                                                          94
+                                                              Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                              CMPE 256 – Recommender Systems
+Source: http://www.ics.uci.edu/~welling/teaching/CS77Bwinter12/handbook/ContentBasedRS.pdf
+                                                                Computer Engineering, San Jose State University.                                 08/27/2026
+In-Class Exercise
+
+
+
+
+                                                                                                                                                           95
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Discovering Features of a Document
+There are other classes of items where it is not immediately apparent what the values of features should
+be. We shall consider two of them: document collections and images. Documents present special
+problems, and we shall discuss the technology for extracting features from documents in this section.
+There are many kinds of documents for which a recommendation system can be useful. For example,
+there are many news articles published each day, and we cannot read all of them. A recommendation
+system can suggest articles on topics a user is interested in, but how can we distinguish among topics?
+Web pages are also a collection of documents. Can we suggest pages a user might want to see? Likewise,
+blogs could be recommended to interested users, if we
+could classify blogs by topics.
+
+Unfortunately, these classes of documents do not tend to have readily available information giving
+features. A substitute that has been useful in practice is the identification of words that characterize the
+topic of a document.
+How we do the identification:
+First, eliminate stop words – the several hundred most common words, which tend to say little about the
+topic of a document. For the remaining words, compute the TF.IDF score for each word in the document.
+The ones with the highest scores are the words that characterize the document.
+
+
+
+
+                                                                                                                                                           96
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Discovering Features of a Document
+There are other classes of items where it is not immediately apparent what the values of features should
+be. We shall consider two of them: document collections and images. Documents present special
+problems, and we shall discuss the technology for extracting features from documents in this section.
+
+There are many kinds of documents for which a recommendation system can be useful. For example,
+there are many news articles published each day, and we cannot read all of them. A recommendation
+system can suggest articles on topics a user is interested in, but how can we distinguish among topics?
+Web pages are also a collection of documents. Can we suggest pages a user might want to see? Likewise,
+blogs could be recommended to interested users, if we
+could classify blogs by topics.
+
+Unfortunately, these classes of documents do not tend to have readily available information giving
+features. A substitute that has been useful in practice is the identification of words that characterize the
+topic of a document.
+
+
+
+
+                                                                                                                                                           97
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Vector Space Model
+The basic idea of the vector space model is the following: We represent a document and a query both
+as vectors in a high-dimensional space corresponding to all the keywords and use an appropriate
+similarity measure to compute the similarity between the query vector and the document vector. The
+similarity values can then be used for ranking documents.
+
+“How do we tokenize text?” The first step in most retrieval systems is to identify keywords
+for representing documents, a preprocessing step often called tokenization. To avoid indexing useless
+words, a text retrieval system often associates a stop list with a set of documents. A stop list is a set of
+words that are deemed “irrelevant.” For example, a, the, of, for, with, and so on are stop words, even
+though they may appear frequently. Stop lists may vary per document set. For example, database systems
+could be an important keyword in a newspaper. However, it may be considered as a stop word in a set of
+research papers presented in a database systems conference.
+
+A group of different words may share the same word stem. A text retrieval system
+needs to identify groups of words where the words in a group are small syntactic variants
+of one another and collect only the common word stem per group. For example, the
+group of words drug, drugged, and drugs, share a common word stem, drug, and can be
+viewed as different occurrences of the same word.
+
+
+
+
+                                                                                                                                                          98
+                                                              Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                              CMPE 256 – Recommender Systems
+Source: Data Mining Concepts and Techniques, Jaiwei Han and Micheline Kamber
+                                                                Computer Engineering, San Jose State University.                                 08/27/2026
+Vector Space Model
+“How can we model a document to facilitate information retrieval?”
+ Starting with a set of d documents and a set of t terms, we can model each document as a vector v in the
+t dimensional space Rt , which is why this method is called the vector-space model.
+
+Let the term frequency be the number of occurrences of term t in the document d, that is,
+freq(d; t). The (weighted) term-frequency matrix TF(d; t) measures the association of a
+Term t with respect to the given document d: it is generally defined as 0 if the document
+does not contain the term, and nonzero otherwise. There are many ways to define the
+term-weighting for the nonzero entries in such a vector.
+
+For example, we can simply set TF(d; t) = 1 if the term t occurs in the document d, or use the term
+frequency freq(d; t), or the relative term frequency, that is, the term frequency versus the total number of
+occurrences of all the terms in the document. There are also other ways to normalize the term frequency.
+For example, the Cornell SMART system uses the following formula to compute the (normalized) term
+frequency:
+
+
+
+
+                                                                                                                                                          99
+                                                              Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                              CMPE 256 – Recommender Systems
+Source: Data Mining Concepts and Techniques, Jaiwei Han and Micheline Kamber
+                                                                Computer Engineering, San Jose State University.                                 08/27/2026
+Vector Space Model
+Besides the term frequency measure, there is another important measure, called
+inverse document frequency (IDF), that represents the scaling factor, or the importance,
+of a term t. If a term t occurs in many documents, its importance will be scaled down
+due to its reduced discriminative power. For example, the term database systems may
+likely be less important if it occurs in many research papers in a database system conference.
+According to the same Cornell SMART system, IDF(t) is defined by the following
+formula:
+
+
+
+
+In a complete vector-space model, TF and IDF are combined together, which forms
+the TF-IDF measure:
+
+
+
+
+                                                                                                                                                         100
+                                                              Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                              CMPE 256 – Recommender Systems
+Source: Data Mining Concepts and Techniques, Jaiwei Han and Micheline Kamber
+                                                                Computer Engineering, San Jose State University.                                 08/27/2026
+TF-IDF Calculation
+Calculate TF-IDF of a Document matrix:
+
+
+
+
+                                                                                                                                                         101
+                                                              Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                              CMPE 256 – Recommender Systems
+Source: Data Mining Concepts and Techniques, Jaiwei Han and Micheline Kamber
+                                                                Computer Engineering, San Jose State University.                                 08/27/2026
+TF-IDF Calculation
+shows a term frequency matrix where each row represents a document vector, each column represents a
+term, and each entry registers freq(di; t j), the number of occurrences of termt j in document di. Based on
+this table we can calculate the TF-IDF value of a term in a document. For
+example, for t6 in d4, we have
+
+
+
+
+                                             “How can we determine if two
+                                               documents are similar?”
+                                                                                                                                                         102
+                                                              Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                              CMPE 256 – Recommender Systems
+Source: Data Mining Concepts and Techniques, Jaiwei Han and Micheline Kamber
+                                                                Computer Engineering, San Jose State University.                                 08/27/2026
+TF-IDF Calculation – In class
+Calculate TF-IDF for (d1, t3) and (d6,t7)
+
+
+
+                                t1                    t2                    t3                     t4                         t5   t6               t7
+
+           d1                   0                     40                    5                      9                          1    0                0
+           d2                   0                     0                     10                     11                         12   0                0
+           d3                   1                     2                     3                      29                         0    0                1
+           d4                   20                    12                    11                     10                         9    5                1
+           d5                   12                    10                    22                     43                         9    12               10
+           d6                   10                    10                    100                    100                        10   10               1
+
+
+
+
+                                                                                                                                                                   103
+                                                              Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                                        CMPE 256 – Recommender Systems
+Source: Data Mining Concepts and Techniques, Jaiwei Han and Micheline Kamber
+                                                                Computer Engineering, San Jose State University.                                           08/27/2026
+Home Assignment – Spam Filter
+Calculate TF-IDF of a Document matrix:
+
+
+
+
+                                                                                                                                                         104
+                                                              Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                              CMPE 256 – Recommender Systems
+Source: Data Mining Concepts and Techniques, Jaiwei Han and Micheline Kamber
+                                                                Computer Engineering, San Jose State University.                                 08/27/2026
+Vector Space Model
+
+
+
+
+The first step in modeling the document into a vector space is to create a dictionary of terms present in
+documents. To do that, you can simple select all terms from the document and convert it to a dimension
+in the vector space, but we know that there are some kind of words (stop words) that are present in
+almost all documents, and what we’re doing is extracting important features from documents, features do
+identify them among other similar documents, so using terms like “the, is, at, on”, etc.. isn’t going to help
+us, so in the information extraction, we’ll just ignore them.
+
+
+
+
+                                                                                                                                                105
+        Source: http://pyevolve.sourceforge.net/wordpress/?p=1589
+                                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                     CMPE 256 – Recommender Systems
+                                                               Computer Engineering, San Jose State University.                         08/27/2026
+ Vector Space Model
+Now, what we have to do is to create a index vocabulary (dictionary) of the words of the train document
+set, using the documents and from the document set, using documents d1 and d2 from the document
+set, we’ll have the following index vocabulary denoted as where the is the term:
+
+
+
+
+Note that the terms like “is” and “the” were ignored as cited before. Now that we have an index
+vocabulary, we can convert the test document set into a vector space where each term of the vector is
+indexed as our index vocabulary, so the first term of the vector represents the “blue” term of our
+vocabulary, the second represents “sun” and so on. Now, we’re going to use the term-frequency to
+represent each term in our vector space; the term-frequency is nothing more than a measure of how
+many times the terms present in our vocabulary E(t) are present in the documents d3 or d4
+
+
+
+                                                                                                                                                 106
+         Source: http://pyevolve.sourceforge.net/wordpress/?p=1589
+                                                      Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                      CMPE 256 – Recommender Systems
+                                                                Computer Engineering, San Jose State University.                         08/27/2026
+ Vector Space Model
+we define the term-frequency as a counting function:
+
+
+
+
+                                                                                                                                                 107
+         Source: http://pyevolve.sourceforge.net/wordpress/?p=1589
+                                                      Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                      CMPE 256 – Recommender Systems
+                                                                Computer Engineering, San Jose State University.                         08/27/2026
+Vector Space Model
+
+
+
+
+                                                                                                                                           108
+   Source: http://pyevolve.sourceforge.net/wordpress/?p=1589
+                                                Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                CMPE 256 – Recommender Systems
+                                                          Computer Engineering, San Jose State University.                         08/27/2026
+Vector Space Model
+Let’s now show a concrete example of how the documents and are represented as vectors:
+
+
+
+
+                                             Document
+
+
+                                                                                                                  index vocabulary
+             Vd3 = (0,1,1,1)                                                                                        (dictionary)
+             Vd4 = (0,2,1,0)
+
+      The resulting vector Vd shows that we have, in order, 0 occurrences of
+      the term “blue”, 1 occurrence of the term “sun”, and so on. In the , we
+      have 0 occurrences of the term “blue”, 2 occurrences of the term
+      “sun”, etc.
+
+                                                                                                                                                       109
+        Source: http://pyevolve.sourceforge.net/wordpress/?p=1589
+                                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                            CMPE 256 – Recommender Systems
+                                                                       Computer Engineering, San Jose State University.                        08/27/2026
+Vector Space Model
+
+
+
+
+                                                                                                                                           110
+   Source: http://pyevolve.sourceforge.net/wordpress/?p=1589
+                                                Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                CMPE 256 – Recommender Systems
+                                                          Computer Engineering, San Jose State University.                         08/27/2026
+In-Class Assignment
+Develop Vector Space Model?
+
+
+
+
+d1: User selected Wedding gown.
+d2: User ordered on-line rose flowers.
+d3: User searched diamond ring.
+d4: User selected white wedding gown, online flowers, 3 carat
+diamond ring.
+
+
+
+
+                                                                                                                                                          111
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Patents – Item based Recommendation System
+& TFIDF
+
+ Patent                                         Description
+  US 8266003 B1                                 Data feed item classification
+ US 8510307 B1                                  Systems and methods for automatic
+                                                item classification
+ US 8489603 B1                                  Automatic item categorizer
+ US 8838618 B1                                  System and method for identifying
+                                                feature phrases in item description
+                                                information
+
+
+
+
+                                                                                                             112
+                  Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                  CMPE 256 – Recommender Systems
+                        Computer Engineering, San Jose State University.                             08/27/2026
+Patents – Item based Recommendation System
+& TFIDF
+How we do the identification:
+
+First, eliminate stop words – the several hundred most common words, which tend to say little about the
+topic of a document. For the remaining words, compute the TF.IDF score for each word in the document.
+The ones with the highest scores are the words that characterize the document.
+
+We may then take as the features of a document the n words with the highest TF.IDF scores. It is possible
+to pick n to be the same for all documents, or to let n be a fixed percentage of the words in the document.
+We could also choose to make all words whose TF.IDF scores are above a given threshold to be a part of
+the feature set.
+
+Now, documents are represented by sets of words. Intuitively, we expect these words to express the
+subjects or main ideas of the document. For example, in a news article, we would expect the words with
+the highest TF.IDF score to include the names of people discussed in the article, unusual properties of the
+event described, and the location of the event. To measure the similarity of two documents, there are
+several natural distance measures we can use:
+
+1. We could use the Jaccard distance between the sets of words
+2. We could use the cosine distance between the sets, treated as vectors.
+
+
+
+                                                                                                                                                           113
+                                                                Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                                CMPE 256 – Recommender Systems
+ Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Cosine Distance
+The cosine distance makes sense in spaces that have dimensions, including Euclidean
+spaces and discrete versions of Euclidean spaces, such as spaces where points are vectors with integer
+components or boolean (0 or 1) components. In such a space, points may be thought of as directions. We
+do not distinguish between a vector and a multiple of that vector. Then the cosine distance between two
+points is the angle that the vectors to those points make. This angle will be in the range 0 to 180 degrees,
+regardless of how many dimensions the space has.
+
+We can calculate the cosine distance by first computing the cosine of the angle, and then applying the arc-
+cosine function to translate to an angle in the 0-180 degree range. Given two vectors x and y, the cosine of
+the angle between them is the dot product x.y divided by the L2-norms of x and y (i.e., their Euclidean
+distances from the origin). Recall that the dot product of vectors
+
+
+
+
+                                                                                                                                                          114
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Cosine Distance
+The cosine similarity between two vectors (or two documents on the Vector Space) is a measure that
+calculates the cosine of the angle between them. This metric is a measurement of orientation and not
+magnitude, it can be seen as a comparison between documents on a normalized space because we’re not
+taking into the consideration only the magnitude of each word count (Text Feature Extraction (tf-idf)) of
+each document, but the angle between the documents. What we have to do to build the cosine similarity
+equation is to solve the equation of the dot product for the
+
+
+
+
+ Source: http://pyevolve.sourceforge.net/wordpress/?p=2497
+
+                                                                                                                                                   115
+                                                        Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                        CMPE 256 – Recommender Systems
+                                                              Computer Engineering, San Jose State University.                             08/27/2026
+Cosine Distance
+And that is it, this is the cosine similarity formula. Cosine Similarity will generate a metric that says how
+related are two documents by looking at the angle instead of magnitude, like in the examples below:
+
+
+
+
+            THE COSINE SIMILARITY VALUES FOR DIFFERENT DOCUMENTS, 1 (SAME DIRECTION), 0 (90 DEG.), -1
+                                            (OPPOSITE DIRECTIONS).
+
+ Note that even if we had a vector pointing to a point far from another vector, they still could have an
+small angle and that is the central point on the use of Cosine Similarity, the measurement tends to ignore
+the higher term count on documents. Suppose we have a document with the word “sky” appearing 200
+times and another document with the word “sky” appearing 50, the Euclidean distance between them will
+be higher but the angle will still be small because they are pointing to the same direction, which is what
+matters when we are comparing documents.
+                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                         116
+                                                                                                               CMPE 256 – Recommender Systems
+Source: http://pyevolve.sourceforge.net/wordpress/?p=2497   Computer Engineering, San Jose State University.                      08/27/2026
+Cosine Similarity
+Suppose the only features of movies are the set of actors and the average rating. Consider two movies
+with five actors each. Two of the actors are in both movies. Also, one movie has an average rating of 3 and
+the other an average of 4. The vectors look something like
+
+                                                                              0 1 1 0 1 1 0 1 3α
+                                                                              1 1 0 1 0 1 1 0 4α
+
+Calculate Cosine Similarity?
+
+Dot Product = (0 x 1 ) + (1 x 1) + (1 x 0) + (0 x 1) + (1 x 0) + (1 x 1) + (0 x 1) + (1 x 0) + (3α
+ x 4α)
+Dot Product = 2 + 12 α2
+Lengths of the Vectors =
+
+                                 Cosine Similarity =
+
+If we choose α = 1, that is, we take the average ratings as they are, then the value of the above expression
+is 0.816. If we use α = 2, that is, we double the ratings, then the cosine is 0.940. That is, the vectors appear
+much closer in direction than if we use α = 1. Likewise, if we use α = 1/2, then the cosine is 0.619, making
+the vectors look quite different. We cannot tell which value of
+α is “right,” but we see that the choice of scaling factor for numerical features affects our decision about
+how similar items are.
+                                                                                                                                                          117
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Classification Algorithms
+A completely different approach to a recommendation system using item profiles and utility matrices is to
+treat the problem as one of machine learning. Regard the given data as a training set, and for each user,
+build a classifier that predicts the rating of all items. There are a great number of different classifiers, and
+it is not our purpose to teach this subject here. However, you should be aware of the option of developing
+a classifier for recommendation, so we shall discuss
+one common classifier – decision trees – briefly.
+
+A decision tree is a collection of nodes, arranged as a binary tree. The leaves render decisions; in our case,
+the decision would be “likes” or “doesn’t like.” Each interior node is a condition on the objects being
+classified; in our case the condition would be a predicate involving one or more features of an item.
+
+
+
+
+                                                                                                                                                          118
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+Classification Algorithms
+User Profiles - Who is similar?
+
+
+                     Harry                 Harry                 Harry                   Twilight           Star Wars 1        Star Wars 2       Star Wars
+                     Potter I              Potter II             Potter III                                                                      3
+
+Sriya                4                                                                   5                  1
+Shruti               5                     5                     4
+John                                                                                     2                  4                  5
+Tracy                                      3                                                                                                     3
+
+
+
+
+                                                                                                                                                                        119
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                                             CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                               08/27/2026
+ Classification Algorithms
+ We can treat blanks as a 0 value. This choice is questionable, since it has the
+ eﬀect of treating the lack of a rating as more similar to disliking the movie than
+ liking it.
+
+                       Harry                 Harry                 Harry                   Twilight           Star Wars 1        Star Wars 2       Star Wars
+                       Potter I              Potter I              Potter I                                                                        3
+
+  Sriya                4                                                                   5                  1
+  Shruti               5                     5                     4
+  John                                                                                     2                  4                  5
+  Tracy                                      3                                                                                                     3
+
+The cosine of the angle between Sriya and Shruti is
+ The cosine of the angle between Sriya and John is
+
+
+  Sriya & Shruti are similar move watching profiles.
+
+                                                                                                                                                                          120
+                                                                 Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                                               CMPE 256 – Recommender Systems
+  Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                               08/27/2026
+High level architecture of a Content-based
+Recommender
+
+
+
+
+                                                                                                                                                         121
+                                                              Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                              CMPE 256 – Recommender Systems
+Source: http://www.ics.uci.edu/~welling/teaching/CS77Bwinter12/handbook/ContentBasedRS.pdf
+                                                                Computer Engineering, San Jose State University.                                 08/27/2026
+In-Class Exercise
+
+
+
+
+                                                                                                                                                          122
+                                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                               CMPE 256 – Recommender Systems
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets” Computer Engineering, San Jose State University.                                 08/27/2026
+References
+•   Mining of Massive Data Sets, http://infolab.stanford.edu/~ullman/mmds/book.pdf
+•   http://hbr.org/download/locating-your-next-strategic-opportunity/F1103Z-PDF-ENG/F1103Z-PDF-
+    ENG.PDF
+•   http://infolab.stanford.edu/~ullman/mmds.html
+•   http://home.deib.polimi.it/matteucc/Clustering/tutorial_html/hierarchical.html
+•   Content-based Recommender Systems: State of the Art and Trends,
+    http://www.ics.uci.edu/~welling/teaching/CS77Bwinter12/handbook/ContentBasedRS.pdf
+•   Content-based Recommender Systems: State of the Art and Trends,
+    http://www.ics.uci.edu/~welling/teaching/CS77Bwinter12/handbook/ContentBasedRS.pdf
+
+
+
+
+                                                                                                                             123
+                                  Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                  CMPE 256 – Recommender Systems
+                                        Computer Engineering, San Jose State University.                             08/27/2026
+US 8510307 B1
+An item categorization service is described that automatically categorizes items of interest to a user. The
+user may possess an item that they wish to offer for sale using a network-based service. The user may
+submit item information to the categorization service to categorize the item of interest. Upon receipt, the
+categorization service may assess the relevance of the item information to hierarchically organized
+categories maintained by the network-based service. Categories having the highest relevance may be
+identified as first category candidates. The deepest common ancestor of the first category candidates may
+be identified the first category. One or more categories related to the first category may also be identified
+and subjected to relevance assessment. Those related categories having the highest relevance may be
+identified as second category candidates. The deepest common ancestor of the second category
+candidates may be identified as a second category for the item of interest.
+
+
+
+
+                                                                                                                                               124
+                                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                    CMPE 256 – Recommender Systems
+Source: https://www.google.com/patents/US8510307?dq=inassignee:%22Amazon%22+%2B+item+based+Recommendation+%2B+TF-
+                                                             Computer Engineering, San Jose State University.                          08/27/2026
+IDF&hl=en&sa=X&ei=TZ09VPaYNuHpiwL6nIDoDA&ved=0CEkQ6AEwBg
+Recommendation System Patents For Reference
+                              * Not all – Amazon Patents
+
+
+
+
+                                                                                                         125
+              Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                              CMPE 256 – Recommender Systems
+                    Computer Engineering, San Jose State University.                             08/27/2026
+US 8510307 B1
+
+
+
+
+                                                                                                                                               126
+                                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                    CMPE 256 – Recommender Systems
+Source: https://www.google.com/patents/US8510307?dq=inassignee:%22Amazon%22+%2B+item+based+Recommendation+%2B+TF-
+                                                             Computer Engineering, San Jose State University.                          08/27/2026
+IDF&hl=en&sa=X&ei=TZ09VPaYNuHpiwL6nIDoDA&ved=0CEkQ6AEwBg
+US 8510307 B1
+
+
+
+
+                                                                                                                                               127
+                                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                    CMPE 256 – Recommender Systems
+Source: https://www.google.com/patents/US8510307?dq=inassignee:%22Amazon%22+%2B+item+based+Recommendation+%2B+TF-
+                                                             Computer Engineering, San Jose State University.                          08/27/2026
+IDF&hl=en&sa=X&ei=TZ09VPaYNuHpiwL6nIDoDA&ved=0CEkQ6AEwBg
+US 8510307 B1
+
+
+
+
+                                                                                                                                               128
+                                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                    CMPE 256 – Recommender Systems
+Source: https://www.google.com/patents/US8510307?dq=inassignee:%22Amazon%22+%2B+item+based+Recommendation+%2B+TF-
+                                                             Computer Engineering, San Jose State University.                          08/27/2026
+IDF&hl=en&sa=X&ei=TZ09VPaYNuHpiwL6nIDoDA&ved=0CEkQ6AEwBg
+US 8489603 B1
+Abstract:
+
+A categorization service is described that automatically categorizes items of interest to a user. The user
+may possess an item that they wish to offer for sale using the network-based service. The user may
+prepare an electronic description of the item and submit this item information to a categorization service
+for categorization. Upon receipt, the categorization service may compare the item information
+to item category descriptions representing item categories of the network-based server in order to
+determine category recommendations for the item of interest. The recommended categories are returned
+to the user to enable the user to assign a category, selected from the category recommendations, to
+the item of interest.
+
+
+
+
+                                                                                                                                                         129
+                                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                              CMPE 256 – Recommender Systems
+Source: https://www.google.com/patents/US8489603?dq=inassignee:"Amazon"+%2B+item+based+Recommendation+%2B+TF-IDF&hl=en&sa=X&ei=WS0-
+                                                             Computer Engineering, San Jose State University.                                    08/27/2026
+VIXWMuK7igLM7YG4BA&ved=0CCYQ6AEwAQ
+US 8489603 B1
+
+
+
+
+                                                                                                                                                         130
+                                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                              CMPE 256 – Recommender Systems
+Source: https://www.google.com/patents/US8489603?dq=inassignee:"Amazon"+%2B+item+based+Recommendation+%2B+TF-IDF&hl=en&sa=X&ei=WS0-
+                                                             Computer Engineering, San Jose State University.                                    08/27/2026
+VIXWMuK7igLM7YG4BA&ved=0CCYQ6AEwAQ
+US 8489603 B1
+Background:
+
+Generally described, computing devices and communication networks facilitate network-based
+commerce. For example, a user may employ his or her computing device to access a network-based
+retailer for the purchase of items and services (collectively and individually referred to as “items”) such as
+music, books, and electronics, just to name a few.
+
+To take advantage of this growing marketplace, sellers frequently elect to sell items through network-
+based retailers. For example, a book-seller may elect to sell books through a network-based retailer which
+offers books for sale. Accordingly, a seller may record some information regarding items they wish to offer
+for sale in an electronic form, such as a written description. This recorded item information may be
+provided to the network-based retailer to enable the item to be offered for sale by the network-based
+retailer.
+
+
+
+
+                                                                                                                                                         131
+                                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                              CMPE 256 – Recommender Systems
+Source: https://www.google.com/patents/US8489603?dq=inassignee:"Amazon"+%2B+item+based+Recommendation+%2B+TF-IDF&hl=en&sa=X&ei=WS0-
+                                                             Computer Engineering, San Jose State University.                                    08/27/2026
+VIXWMuK7igLM7YG4BA&ved=0CCYQ6AEwAQ
+US 8489603 B1
+Background:
+
+Such a system may be problematic, however. Sellers may need to identify one or more categories into
+which their item(s) falls before they may be offered for sale. However, a network-based retailer may have
+many possible categories into which an item may possibly be categorized. Furthermore, different network-
+based services may categorize items into different categories. As a result, it may be difficult for a seller to
+identify an appropriate category for categorizing their item.
+
+Furthermore, network-based retailers receiving item information submissions from a seller are faced with
+a difficult choice. The retailer may choose to accept seller submissions as they are received, with the
+possibility that the seller submissions may be mis-categorized. Alternatively, network-based services may
+revise seller submissions, which is a costly and time-consuming activity. Thus, categorization accuracy may
+be compromised if the retailer takes no action, while, categorization costs may be significantly increased if
+the retailer revises seller submissions.
+
+
+
+
+                                                                                                                                                         132
+                                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                              CMPE 256 – Recommender Systems
+Source: https://www.google.com/patents/US8489603?dq=inassignee:"Amazon"+%2B+item+based+Recommendation+%2B+TF-IDF&hl=en&sa=X&ei=WS0-
+                                                             Computer Engineering, San Jose State University.                                    08/27/2026
+VIXWMuK7igLM7YG4BA&ved=0CCYQ6AEwAQ
+US 8489603 B1
+Detailed Description:
+
+Generally described, embodiments of the present disclosure relate to automatically categorizing items of
+interest to user (e.g., a seller of the item, such a manufacturer, wholesaler, or retailer) based upon
+associated item information. The items of interest may be categorized in accordance with item categories
+maintained by a network-based service (e.g., a web site).
+
+In this regard, a categorization service is described that categorizes the items of interest on behalf of the
+user. For example, a user employing a user computing device may possess an item that they wish to offer
+for sale using the network-based service. The item may be anything capable of being offered for sale, for
+example, any good, service, or information. Accordingly, the network-based service may include network-
+based retailers such as those which sell items for purchase to the customer, network-based sources of
+entertainment and/or information (e.g., network-based encyclopedias, media sharing, etc), network-
+based social networking services which enable users to share content with one another, and the like.
+
+
+
+
+                                                                                                                                                         133
+                                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                              CMPE 256 – Recommender Systems
+Source: https://www.google.com/patents/US8489603?dq=inassignee:"Amazon"+%2B+item+based+Recommendation+%2B+TF-IDF&hl=en&sa=X&ei=WS0-
+                                                             Computer Engineering, San Jose State University.                                    08/27/2026
+VIXWMuK7igLM7YG4BA&ved=0CCYQ6AEwAQ
+US 8489603 B1
+Detailed Description:
+
+Upon receipt of the item information, the categorization service analyzes the item information and
+compares the item information to item categories descriptions representing item categories of a selected
+network-based server in order to determine category recommendations for the items of interest
+represented by the item information. The categorization service may receive the item information directly
+from the user computing device or via the network-based service. For example, the categorization service
+may generate a mathematical description of the item information and compare this to a mathematical
+description of the item category descriptions.
+Based upon these mathematical descriptions, the degree of similarity between the item information
+and item category descriptions may be established. Categories having item category descriptions that
+are determined to be sufficiently similar to the submitted item information may be determined to be
+category recommendations. Categories having item category descriptions that are determined to lack
+sufficient similarity with the item information may be ignored as category recommendations.
+
+
+
+
+                                                                                                                                                         134
+                                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                              CMPE 256 – Recommender Systems
+Source: https://www.google.com/patents/US8489603?dq=inassignee:"Amazon"+%2B+item+based+Recommendation+%2B+TF-IDF&hl=en&sa=X&ei=WS0-
+                                                             Computer Engineering, San Jose State University.                                    08/27/2026
+VIXWMuK7igLM7YG4BA&ved=0CCYQ6AEwAQ
+US 8838618 B1
+Abstract
+
+Embodiments may include, for each item in a subset of items from a larger group of items, evaluating item
+description information about that item to identify a respective set of candidate phrases to be evaluated.
+Embodiments may also include, for each phrase in the sets of candidate phrases, generating multiple
+component scores based on one or more of the frequency with which that phrase occurs in the item
+description information for the subset of items and/or the frequency with which that phrase occurs in a
+corpus of item description information for the overall group of items. Embodiments may also include, for
+each phrase in the sets of candidate phrases, generating a respective phrase score based on the
+component scores generated for that phrase. Embodiments may include, based on phrase scores,
+selecting a subset of phrases from the sets of candidate phrases as being feature phrases for the subset of
+items.
+
+
+
+
+                                                                                                                                                       135
+                                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                            CMPE 256 – Recommender Systems
+Source: https://www.google.com/patents/US8838618?dq=inassignee:%22Amazon%22+%2B+item+based+Recommendation+%2B+TF-IDF&hl=en&sa=X&ei=WS0-
+                                                             Computer Engineering, San Jose State University.                                  08/27/2026
+VIXWMuK7igLM7YG4BA&ved=0CDQQ6AEwAw
+US 8838618 B1
+Background
+
+Merchants that operate network-accessible marketplaces may maintain electronic catalogs that include
+thousands of items (or more) offered for sale. These electronic catalogs often include item detail pages
+accessible through one or more networks (e.g., web pages accessible over the Internet). Theseitem detail
+pages often include descriptive information (e.g., text descriptions, pictures or video) in order to assist a
+buyer in determining whether an item is worth purchasing. In many cases, this descriptive information
+may be based on information from manufacturers or suppliers of the items offered for sale. In some cases,
+different manufacturers and suppliers may provide the descriptive information according to different
+structured formats. The merchant may synthesize this information into lists of features that are useful for
+categorizing and/or searching for items. As feature sets may vary widely among different product types,
+identifying these features is not in insignificant undertaking in some cases, particularly for large electronic
+catalogs with many different items.
+
+
+
+
+                                                                                                                                                       136
+                                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                            CMPE 256 – Recommender Systems
+Source: https://www.google.com/patents/US8838618?dq=inassignee:%22Amazon%22+%2B+item+based+Recommendation+%2B+TF-IDF&hl=en&sa=X&ei=WS0-
+                                                             Computer Engineering, San Jose State University.                                  08/27/2026
+VIXWMuK7igLM7YG4BA&ved=0CDQQ6AEwAw
+US 8838618 B1
+ETAILED DESCRIPTION OF EMBODIMENTS Introduction
+
+Various embodiments of a system and method for identifying feature phrases in item description
+information are described. Generally, item description information may include any information that is
+descriptive of an item, such as an item offered in commerce (e.g., for sale or trade). For example, a
+merchant that offers items for sale may receive item description information from suppliers or
+manufacturers. For clarity, portions of this description may refer to suppliers alone in some instances. It
+should be understood that these portions also apply to item manufacturers. In some cases, at least a
+portion of the item description information may adhere to a structured format, such as a format including
+structured fields for an item's name, brand, color, product type, weight or other common characteristics.
+For instance, these characteristics may include general characteristics that are largely applicable to any
+item offered for sale. For example, in almost all cases, any given item may have a name, brand and
+product type. Similarly, physical items (as opposed to electronic content, such as downloadable music) will
+in most cases have physical dimensions and weight. In some cases, a supplier may provide item
+description information to the merchant when the merchant orders supply of items from the supplier.
+
+
+
+
+                                                                                                                                                       137
+                                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                            CMPE 256 – Recommender Systems
+Source: https://www.google.com/patents/US8838618?dq=inassignee:%22Amazon%22+%2B+item+based+Recommendation+%2B+TF-IDF&hl=en&sa=X&ei=WS0-
+                                                             Computer Engineering, San Jose State University.                                  08/27/2026
+VIXWMuK7igLM7YG4BA&ved=0CDQQ6AEwAw
+US 8838618 B1
+While some item description information may include item characteristics that are easily identifiable due
+to the use of the aforesaid structured fields, item description information may include useful item features
+that are not explicitly enumerated by the item description information. This information may be found
+both within and outside of structured fields. For instance, item description information may include a
+miscellaneous field that includes a textual description of a respective item. For instance, such information
+might include a few paragraphs of marketing literature that describes a product's features. In other cases,
+an existing field (e.g., a field that specifies a product name) may specify one or more features for which
+there is not a structured field. For instance, consider the non-limiting example product name “ACME 52
+inch 1080P HDTV with 120 Hz Refresh Rate.” While this information may be enumerated as a product
+name, this information also includes phrases that convey features of the product, such as a specific display
+resolution (e.g., 1080P) and a specific refresh rate (e.g., 120 Hz). In various embodiments, the presence of
+theses features may be applicable for some sub-portion of a larger group of items, such as a particular
+type of item in a product catalog that include many different types of items. For instance, while display
+resolutions and refresh rates may be pertinent to televisions and other electronic displays, they may not
+be relevant to apparel items, such as shirts or pants. In many cases, a merchant may have numerous
+different types of items within its catalog. As item description information may not explicitly enumerate
+these types of feature phrases, embodiments may include techniques to identify feature phrases
+pertinent to different product types. In various embodiments, a given feature phrase may include one or
+more words that specify a feature or characteristic of an item, such as an item offered in commerce. For
+example, in various embodiments, a feature phrase may include one or more words (e.g., words from
+an item's name or product description) that differentiate that item from other similar items.
+
+
+                                                                                                                                                         138
+                                                      Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                              CMPE 256 – Recommender Systems
+  Source: https://www.google.com/patents/US8838618?dq=inassignee:%22Amazon%22+%2B+item+based+Recommendation+%2B+TF-IDF&hl=en&sa=X&ei=WS0-
+                                                               Computer Engineering, San Jose State University.                                  08/27/2026
+  VIXWMuK7igLM7YG4BA&ved=0CDQQ6AEwAw
+US 8838618 B1
+
+
+
+
+                                                                                                                                                       139
+                                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                            CMPE 256 – Recommender Systems
+Source: https://www.google.com/patents/US8838618?dq=inassignee:%22Amazon%22+%2B+item+based+Recommendation+%2B+TF-IDF&hl=en&sa=X&ei=WS0-
+                                                             Computer Engineering, San Jose State University.                                  08/27/2026
+VIXWMuK7igLM7YG4BA&ved=0CDQQ6AEwAw
+US 8838618 B1
+
+
+
+
+                                                                                                                                                       140
+                                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                            CMPE 256 – Recommender Systems
+Source: https://www.google.com/patents/US8838618?dq=inassignee:%22Amazon%22+%2B+item+based+Recommendation+%2B+TF-IDF&hl=en&sa=X&ei=WS0-
+                                                             Computer Engineering, San Jose State University.                                  08/27/2026
+VIXWMuK7igLM7YG4BA&ved=0CDQQ6AEwAw
+US 8838618 B1
+
+
+
+
+                                                                                                                                                       141
+                                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                            CMPE 256 – Recommender Systems
+Source: https://www.google.com/patents/US8838618?dq=inassignee:%22Amazon%22+%2B+item+based+Recommendation+%2B+TF-IDF&hl=en&sa=X&ei=WS0-
+                                                             Computer Engineering, San Jose State University.                                  08/27/2026
+VIXWMuK7igLM7YG4BA&ved=0CDQQ6AEwAw
+US 8838618 B1
+
+
+
+
+                                                                                                                                                       142
+                                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                            CMPE 256 – Recommender Systems
+Source: https://www.google.com/patents/US8838618?dq=inassignee:%22Amazon%22+%2B+item+based+Recommendation+%2B+TF-IDF&hl=en&sa=X&ei=WS0-
+                                                             Computer Engineering, San Jose State University.                                  08/27/2026
+VIXWMuK7igLM7YG4BA&ved=0CDQQ6AEwAw
+References
+•   Mining of Massive Data Sets, http://infolab.stanford.edu/~ullman/mmds/book.pdf
+•   http://hbr.org/download/locating-your-next-strategic-opportunity/F1103Z-PDF-ENG/F1103Z-PDF-
+    ENG.PDF
+•   http://infolab.stanford.edu/~ullman/mmds.html
+•   http://home.deib.polimi.it/matteucc/Clustering/tutorial_html/hierarchical.html
+•   Content-based Recommender Systems: State of the Art and Trends,
+    http://www.ics.uci.edu/~welling/teaching/CS77Bwinter12/handbook/ContentBasedRS.pdf
+•   Content-based Recommender Systems: State of the Art and Trends,
+    http://www.ics.uci.edu/~welling/teaching/CS77Bwinter12/handbook/ContentBasedRS.pdf
+
+
+
+
+                                                                                                                             143
+                                  Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                  CMPE 256 – Recommender Systems
+                                        Computer Engineering, San Jose State University.                             08/27/2026
+

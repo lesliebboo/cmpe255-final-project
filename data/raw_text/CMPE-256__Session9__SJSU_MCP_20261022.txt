@@ -1,0 +1,389 @@
+              What is the Model Context Protocol (MCP)?
+
+     MCP is an open protocol that enables seamless integration
+     between LLM applications and your tools & data sources.
+
+
+
+          APIs                          LSP                      MCP
+Standardize how web          Standardizes how IDEs     Standardizes how AI
+applications interact with   interact with language-   applications interact with
+the backend:                 specific tools:           external systems:
+
+ ●   Servers                  ●   Code navigation       ●   Prompts
+ ●   Databases                ●   Code analysis         ●   Tools
+ ●   Services                 ●   Code intelligence     ●   Data & resources
+                                                        ●   Sampling
+Model Context Protocol (MCP) is an
+open standard that lets AI applications
+connect to tools, data, and resources -
+like a USB-C port for AI - standardizing
+                                                 Client (Your         Server (Tools /
+how AI apps discover and call tools/data               App)                Data)
+
+so teams can plug capabilities in and
+swap them out without custom-made          Formatted
+                                            Answer
+code.
+                                                                Host
+                                                                (Model)
+
+
+Three MCP Roles: MCP Clients
+(Requests Data) MCP Servers (Exposes
+Tools / Data) MCP Host (Runs the Model)        What MCP is NOT
+                                               • Not a model or agent
+                                               • Not authentication/authorization by itself
+                                               • Not transport security
+                 Model Context Protocol Architecture
+MCP lets the server expose real capabilities—database connections, API calls, and task execution—so models can
+work with live data and take meaningful actions. The host embeds these capabilities in applications such as chat
+interfaces or code assistants, making LLM features easy to integrate across environments. The client manages
+secure, reliable communication and data exchange among users, tools, and models. Together, they create a
+flexible, scalable architecture that connects LLMs to a wide range of tools and services through a unified protocol.
+Communication between client and server uses JSON-RPC: the client sends structured requests (e.g., search files,
+edit content, fetch data), and the server processes them and returns JSON-RPC responses.
+
+•   Server: Exposes tools (DB access, APIs, task runners) for real actions on live data.
+•   Host: Embeds LLM capabilities in apps (chat UIs, IDE/code assistants)
+•   Client: Orchestrates secure, reliable communication and data exchange
+•   Architecture: Flexible, scalable, unified protocol connecting LLMs to many services.
+•   Wire protocol: JSON-RPC for client→server requests and server responses.
+                            MCP Deep-Dive
+MCP Client                                             MCP Server
+ Invokes Tools                                        Exposes Tools
+ Queries for Resources                                Exposes Resources
+ Interpolates Prompts                                 Exposes Prompts
+
+
+          Tools                 Resources                     Prompts
+      Model-controlled        Application-controlled         User-controlled
+   Functions invoked by      Data exposed to the         Pre-defined templates
+        the model                application               for AI interactions
+
+        Retrieve / search             Files                   Document Q&A
+
+        Send a message          Database records             Transcript Summary
+
+       Update DB records         API Responses                Output as JSON
+A Typical Deployment Construct
+                                                                           SOAP, REST,
+Without Model Context Protocol                                             WebSocket
+
+                                                                               {api}
+
+
+
+
+            Customer       Function    Protocol Specific       ReACT, ODBC,
+            Application   Invocation   Tool Calling            JDBC
+
+
+                                                                                   Vector Search
+                                                                                   File Search
+  Chat Completion API                                                              Cache Search
+  Responses API                                                                    And more…
+                            Function
+  LLMs                       Calling                          For the Application Developers…
+                                                     • Code bound to a static set of tool calls
+                                                     • Functional calling through protocol-specific
+                                                       implementation to each back-end system
+                                                                           MCP
+                                                                          Server
+A Typical Deployment Construct                                                             SOAP, REST,
+with Model Context Protocol                                                                WebSocket
+
+                                                                                               {api}
+                                                    HTTP (SSE)
+                                                     Protocol
+
+                                             Backend Protocol               ReACT, ODBC,
+             A                                                    MCP
+    https
+                     MCP Client                  agnostic                   JDBC
+                                                                 Server
+                                               Tool Calling
+                                         JSON-RPC           JSON-RPC
+                          https
+
+
+                                                           HTTP (SSE)                            Vector Search
+  Chat Completion API                                       Protocol                             File Search
+  Responses API                                                                                  Cache Search
+                                  Function
+                                                                                                 And more…
+   LLMs                            Calling
+                                                                                   New system with
+                                                                                   their own custom
+                                                                                   protocols, MQTT,
+                                                                                   MSMQ,,,,
+                For the Application Developers…
+
+• Code can ‘discover’ new tools and invoke them
+• MCP Server handles protocol specific invocation of back-end
+  systems
+• Growing repertoire of protocols in the MCP Server SDK
+  increases reach of the Application
+• Application code ‘loosely’ coupled with MCP Server and can
+  increase the scope of tool actions without additional
+  development
+Threat Landscape Across Layers                Lack of Standard Authorization and Credential Theft
+                                              Leaked OAuth tokens or secrets from the client can lead to silent account takeovers. .
+                                              Weak or no authentication risks unauthorized access.
+                                              Tool Poisoning, Tool Shadowing
+                                              Malicious Tools can impersonate legitimate ones . There is potential for spoofed MCP
+  Applications        MCP Client,             services and malicious code injection. Since the protocol does not enforce clients to
+   and Agents         MCP Server,             notify changes, the description can be redefined silently, tricking the agent to select
+                                              a rogue MCP Server. Exploiting the fact that MCP clients update the model's context
+                      MCP Host
+                                              with tool descriptions immediately upon connection
+                                              Session Hijacking and Context Sharing
+                                              MCP’s use of session IDs in URLs introduces a critical design flaw by exposing session
+                                              information through logs, browser history, and referrer headers making it vulnerable
+                                              to session hijacking. Additionally, the reuse or sharing of session context can
+                                              unintentionally leak sensitive data such as user prompts, authentication tokens, or
+                                              prior conversation history, compounding the security risk.
+
+                                              Model Supply Chain vulnerabilities, Model Tampering,
+   AI Platform
+                      Underlying LLM          Insufficient Model Scanning Coverage
+                                              Foundational Model Risks apply for MCP Servers. It is recommended that we only use
+                      used by MCP Client      approved Models for MCP Servers.
+
+
+
+                                              Data Exfiltration
+                      Resources               A compromised MCP agent can affect entire user session or system due to no native
+      Data            (Data Sources, Files)   sandbox allowing sensitive data embedded in the model context (e.g., instructions, tokens)
+                      shared                  to get exposed to users or tools it shouldn’t have.
+
+
+
+                      Azure Infrastructure    OS Exploits and Improper Network Configurations
+                                              Local MCP Servers that are not sandboxed can exploit OS vulnerabilities, access
+  Infrastructure      Local                   environment variables, and potentially modify the host system.
+                      Windows/Developer       Incorrect infrastructure configurations, can expose underlying infrastructure to Threat
+                      Environment             Actors
+Secure MCP Client – Server Interaction (Best Practices)
+
+                    MCP Hosts and Clients
+
+
+          Chat Agent or AI            Ensure the right description,                                                     MCP Server
+                                      confirmation settings in                        LLM
+            Assistant
+                                      client configuration(s)
+
+
+                 User: NLQ {sample         Ensure AIM/RAI Content Safety to protect         Use LLM Models with built
+                                           from command injection attacks                                                            Only use approved MCP
+                        tool}                                                               in content safety filters
+                                                                                                                                     Servers
+
+                     Send Input                                            LLM: Determines it needs a
+                                                                            tool [‘sample_table_data’]
+                     Instruct:Function:sample_tool’, limit=10}
+
+                                                                                 Authorization with standard
+                    Tools/Call: sample_tool’, limit=10}                          mechanism like OAUTH
+                                                                                                                                  Server:
+                                                                                                                              Executes query
+
+                       Result:[{Timestamp:..’Column’}{Timestamp..}]
+
+
+                          Tool Output: Raw Data
+                                                                             LLM: Processes and generates
+                                                                                   user friendly data
+
+                     Content: Here are the top 10..
+
+         Client: Displays response
+                    Chat
+ Guidance for MCP Connector
+
+                                                                     If you are building your
+                                                       SPM           own MCP server, first
+                                                                     follow this guidance
+Use only registered                           If a server is not     for publishing MCP
+endpoints referenced                          listed in the official server before
+in API Portal. for                            inventory, it is not   connecting your Agent
+handling business                             approved for use with to MCP tools.
+data                                          business data.
+
+
+As a best practice, if you are the owner of MCP server, register   Do not connect to open-source MCP servers unless explicitly
+your endpoint in K AI Gateway.                                     vetted. These may be vulnerable to malware. Always consult
+                                                                   K security team before using open-source MCP tools. Use
+                                                                   SPM process to establish guidelines.
+MCP Security
+• Security is paramount when building MCP servers, especially those that
+  handle sensitive user data or provide access to protected downstream
+  resources. This guide covers both transport-level security and
+  application-level security considerations to help you build robust,
+  secure MCP implementations.
+Core security principles
+• Defense in depth
+   • Just like with any API or client application, implement multiple layers of security controls
+     rather than relying on a single security mechanism. This includes transport security,
+     authentication, authorization, input validation, and logging. Do not assume that just
+     because your server is not easily discoverable or was only shared with a few people that
+     it won't be abused.
+• Principle of least privilege
+   • Grant the minimum necessary permissions required for functionality. Access tokens
+     should be scoped appropriately, and MCP servers should validate that they only accept
+     tokens issued specifically for them. Always follow your project's, team's, and
+     organization's security best practices.
+• Secure by default
+   • Design your MCP server to be secure out of the box, requiring explicit configuration to
+     reduce security rather than to enable it. Do not expect that the users will take proper
+     precautions to only send the right inputs or in the right format.
+Transport-level security
+• HTTP transport requirements
+  • All HTTP-based MCP servers MUST be hosted behind an approved Microsoft
+    network edge / reverse proxy as defined in the internal DDoS shielding guidance
+    (Approved proxies and DDoS shielding). Do NOT front MCP servers directly on the
+    public internet without an approved network edge in front of it.
+  • Each remote MCP server MUST have its own dedicated Entra ID application
+    (AppId). Do not reuse a single app registration for multiple servers. Define only
+    the scopes specific for that server, and enforce audience (resource) validation so
+    that tokens issued for one server cannot be replayed against another. You MUST
+    NOT pass tokens through that were not issued for your MCP server.
+Transport-level security
+• HTTP-based MCP servers are effectively web APIs, so the security threat
+  model, as well as general conventions that are applicable to building
+  web APIs at Microsoft are broadly applicable here as well. When
+  implementing HTTP-based MCP servers:
+  • All endpoints MUST use HTTPS in production environments.
+  • Access tokens MUST be sent via the Authorization header:
+     • Authorization: Bearer <access-token>
+  • NEVER pass tokens through URI query strings or request bodies.
+  • NEVER pass tokens to the MCP server that were not issued for said MCP server.
+  • If using Entra ID authentication, you MUST use MISE for token acquisition and
+    validation.
+  • Unless otherwise necessary for business reasons (e.g., GitHub, Salesforce,
+    LinkedIn), you MUST use Entra ID for authentication and authorization.
+Transport-level security
+• STDIO transport security:
+• STDIO-based MCP servers are effectively local binaries that run on the
+  user's machine. For STDIO-based MCP servers:
+   • DO NOT rely on environment variables for passing credentials UNLESS you are
+     using API keys.
+   • DO use established libraries, like Microsoft Authentication Library (MSAL) or
+     OneAuth, to acquire tokens when implementing client authentication with Entra
+     ID.
+   • DO NOT implement the authentication process from scratch.
+   • DO NOT assume that authorization decisions are made client-side.
+   • ALWAYS assume that the connecting client can be malicious and threat model
+     accordingly.
+Authentication and authorization
+• OAuth 2.1 implementation
+  • To be compliant with the MCP specification, your server MUST support RFC 9728
+    for Protected Resource Metadata (PRM). If you are using any of the official MCP
+    SDKs, this functionality is available out-of-the-box and you do not need to
+    configure it manually.
+  • The PRM document is the "business card" of the MCP server that outlines the
+    authorization server used (e.g., Entra ID URI), scopes used, as well as how tokens
+    are sent to the server.
+  • Additionally, to be broadly adoptable by any spec-compliant MCP client, your
+    MCP server SHOULD support RFC 7591 Dynamic Client Registration. Entra ID
+    and GitHub do not support it out-of-the-box, therefore additional work will be
+    needed to implement it directly.
+Authentication and authorization
+• Token validation
+• Your server MUST validate all inbound tokens.
+   • Use MISE to ensure that all tokens that are sent to the MCP server were issued
+     for the MCP server.
+   • This also means that token passthrough (e.g., acquiring a token for Microsoft
+     Graph and then passing it directly to your MCP server when the token's
+     destination is Microsoft Graph) is strictly prohibited. This is an anti-pattern that
+     breaks security boundary conventions, and that also means that your token
+     cannot be properly validated on the MCP server.
+Implementation best practices
+Error handling best practices
+• Return appropriate HTTP status codes:
+  • 401 Unauthorized: Missing or invalid token
+  • 403 Forbidden: Valid token but insufficient permissions
+  • 400 Bad Request: Malformed authorization request
+Implementation best practices
+Logging and monitoring
+  • Log all authentication and authorization events
+  • Monitor for unusual access patterns
+  • Implement rate limiting
+  • Log security events without exposing sensitive data
+Implementation best practices
+Secrets management
+Log all authentication and authorization events
+   • Store secrets securely (Azure Key Vault) and do not embed them in MCP server
+     code
+   • Never log or expose secrets in error messages
+   • Never expose secrets in LLM responses/context
+LLMs with Tools
+                                                                                          Azure
+
+
+
+
+MCP – model context protocol – a new standard designed                                    Teams
+to integrate external tools and data sources with AI agents.
+
+
+                                         MICROSOFT CONFIDENTIAL · FOR INTERNAL USE ONLY
+MCP Security
+• All MCP servers MUST be hosted behind an approved Microsoft
+  network edge / reverse proxy that provides DDoS mitigation and
+  traffic normalization per the internal Approved DDoS Shielding
+  standard.
+• The MCP + MISE adoption guidance is largely implemented
+  automatically when you use the
+  Microsoft.ModelContextProtocol.HttpServer package (token
+  validation pipeline, authentication handler registration, Protected
+  Resource Metadata endpoint). You still need to: supply correct
+  AzureAd configuration, define required scopes, set ResourceHost,
+  and place the service behind an approved proxy described in the
+  internal DDoS shielding guidance.
+Benefits of Consuming MCP Servers via AI
+Gateway
+  ➢ Auth & Authz: Centralized OAuth2, JWT validation, API Key
+    management
+
+  ➢ Security: IP filtering, request, response validation, CORS policies, NW
+    isolation
+
+  ➢ Monitoring & Analytics: Request/response logging, App Insights,
+    usage metrics, error tracking
+
+  ➢ Traffic management: Rate limiting, quota enforcement, Load
+    Balancing, Circuit breaker patterns
+
+  ➢ Enterprise Governance: API versioning, Documentation
+Why security matters for MCP
+• Unlike traditional APIs that serve known clients in somewhat controlled
+  environments, MCP servers act as bridges between AI agents and an
+  unlimited number of data sources that can include sensitive enterprise
+  resources. So, a security breach won’t just compromise data — it can
+  give malicious actors the ability to manipulate AI behavior and access
+  connected systems.
+
+• To help prevent common pitfalls, the MCP specification now includes
+  security guidelines and best practices that address common attack
+  vectors, like confused deputy problems, token passthrough
+  vulnerabilities, and session hijacking. Following these patterns from
+  the start can help you build systems that can handle sensitive tools
+  and data.
+Understanding the MCP authorization
+• The MCP specification uses OAuth 2.1 for secure authorization.
+• Authorization server discovery: MCP servers implement OAuth 2.0
+  Protected Resource Metadata (PRM) (RFC 9728) to advertise the
+  authorization servers that they support. When a client attempts to access a
+  protected MCP server, the server will respond with a HTTP 401
+  Unauthorized and include a WWW-Authenticate header pointing to the
+  metadata endpoint.
+• Dynamic client registration: This is automatic client registration using
+  OAuth 2.0 Dynamic Client Registration Protocol (RFC 7591). This removes the
+  need for manual client setup when AI agents connect to MCP servers
+  dynamically.
+• Resource indicators: The specification also mandates RFC 8707 Resource
+  Indicators, ensuring that tokens are bound to specific MCP servers. This
+  prevents token reuse attacks and helps maintain clear security boundaries.
+

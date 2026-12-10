@@ -1,0 +1,443 @@
+          CMPE 272
+Enterprise Software Platforms
+                                      IT News
+•   Microsoft's Charles Lamanna predicts traditional
+    business apps will become obsolete by 2030,
+    replaced by AI agents that dynamically adapt to
+    user needs.
+     – “business agents”: AI-powered entities featuring
+       generative AI (GenAI) user interfaces that dynamically
+       adapt to user needs, goal-oriented agents that find
+       optimal paths rather than following predetermined
+       workflows and vector databases designed for AI-native
+       operations.
+•   Linux Turns 34 – This week, 34 years ago, an
+    unknown computer science student from Finland
+    announced that a new free operating system
+    project was "starting to get ready." Linus Benedict
+    Torvalds elaborated by explaining that the OS was
+    "just a hobby, [it] won't be big and professional like
+    GNU." Of course, this was the first public outing for
+    the colossal collaborative project that is now
+    known as Linux.
+•   Operating System History
+•   Compute Platforms
+•   Modern Enterprise Operating Systems
+•   Identity Management
+•   Filesystems & Storage Networking
+•   Enterprise Management (Puppet/Chef/Ansible/Nagios)
+
+
+
+UNIT 1 · ENTERPRISE INFRASTRUCTURE
+              Types of OS’s
+
+• Single- and multi-tasking
+• Single- and multi-user
+• Distributed (clustered/networked/infiniband)
+• Templated (VM/container template/image)
+• Lightweight (minimal e.g. CoreOS)
+• Embedded (IoT) / Real-time (event driven)
+                         Linux
+• Linux began in 1991 as a
+  personal project by Finnish               "LINUX is obsolete"
+  student Linus Torvalds: to
+  create a new free operating    …writing a monolithic kernel in 1991 is
+  system kernel. The resulting   "a giant step back into the 1970s".
+  Linux kernel has been
+  marked by constant growth
+  throughout its history.
+• How Linux was born, as told
+  by Linus Torvalds himself
+• Slackware, Redhat/CentOS,
+  Debian/Ubuntu, SUSE
+• Tanenbaum–Torvalds debate
+             The end of CentOS 
+• CentOS Linux 8 will end in 2021 and shifts focus to CentOS
+  Stream
+• While RHEL costs money, CentOS offered as a free community-
+  supported enterprise Linux distro
+• Developers and companies who are good at Linux and don’t
+  want to pay RHEL support fees always selected CentOS to save
+  money and get enterprise-class software
+• The free ride is over
+• Red Hat announced that CentOS Linux 8, as a rebuild of RHEL 8,
+  will end at 2021
+• CentOS Stream continues after that date, serving as the
+  upstream (development) branch of Red Hat Enterprise Linux
+systemd is a software suite that provides an array of system components for Linux operating
+systems, unifying service configuration and behavior across Linux distributions
+systemd's primary component is a "system and service manager"—an init system used to
+bootstrap user space and manage user processes
+systemd also provides replacements for various daemons and utilities, including device
+management, login management, network connection management, and event logging
+ ⚫  Replace init.d scripts with declarative config files
+ ⚫  Expose newer kernel APIs to userspace via a simple interface
+ ⚫  Control behavior of applications via unit files rather than with code changes
+ Benefits
+ ⚫  Modulararity
+ ⚫  Asynchronous and concurrent;
+ ⚫  Described by declarative sets of properties;
+ ⚫  Bundled with analysis tools and tests;
+ ⚫  Features a fully language-agnostic API.
+      GPL
+• The GNU General Public License (GNU GPL or GPL) is a
+  widely-used free software license, which guarantees
+  end users the freedom to run, study, share and modify
+  the software
+• The GPL is a copyleft license, which means that
+  derivative work can only be distributed under the same
+  license terms. This is in distinction to permissive free
+  software licenses, of which the BSD licenses and the
+  MIT License are widely-used examples. GPL was the
+  first copyleft license for general use.
+Example OS Services (High Level)
+•   Directory Services (LDAP, AD, DNS)
+•   OS Firewall
+•   VPN/Encryption
+•   Antivirus / AntiSpam / anti-
+    malware/spyware/ransomeware
+•   Print Clients
+•   Patching / Updating / Upgrading
+•   Remote management (SNMP/Telegraf)
+•   Web Services (Web Server / REST API)
+•   License Server
+      Load Averages and Performance
+               Monitoring
+• System load/CPU Load – is a measurement of CPU over or under-
+  utilization in a Linux system; the number of processes which are being
+  executed by the CPU or in waiting state
+• Load average – is the average system load calculated over a given period
+  of time of 1, 5 and 15 minutes
+• In Linux, the load-average is technically believed to be a running average
+  of processes in it’s (kernel) execution queue tagged as running or
+  uninterruptible
+• Shown by utilities such as uptime, top and ‘cat /proc/loadavg’
+
+       $ uptime
+
+       07:13:53 up 8 days, 19 min,     1 user,   load average: 1.98, 2.15,
+       2.21
+IDENTITY MANAGEMENT
+               What is SAML?
+• What is SAML?
+  – Security Assertion and Markup Language is an XML-
+    based standard for exchanging authentication and
+    authorization between security domains.
+
+
+• Why is it Important?
+  – SAML abstracts the security away from platform
+    architectures and vendor implementations.
+                                               OAuth
+•   OAuth is an open standard for access
+    delegation, commonly used as a way for
+    Internet users to grant websites or applications
+    access to their information on other websites
+    but without giving them the passwords
+•   This mechanism is used by companies such as
+    Amazon,[2] Google, Facebook, Microsoft and
+    Twitter to permit the users to share
+    information about their accounts with third
+    party applications or websites
+•   OAuth is a service that is complementary to
+    and distinct from OpenID. OAuth is unrelated
+    to OATH, which is a reference architecture for
+    authentication, not a standard for
+    authorization. However, OAuth is directly
+    related to OpenID Connect (OIDC), since OIDC
+    is an authentication layer built on top of OAuth
+    2.0
+•   https://tools.ietf.org/html/rfc6749 The OAuth
+    2.0 Authorization Framework
+                   Identity Provider
+• An Identity Provider is a trusted
+  system that authenticates users for
+  the benefit of other, unaffiliated
+  websites or digital resources
+• By properly utilizing multi-factor and
+  context-based authentication, as well
+  as strong encryption, even security-
+  naive enterprises can build secure
+  software platforms
+
+    •   OneLogin
+    •   Okta
+    •   Auth0
+    •   Duo
+                    What is Active Directory
+•   Active Directory (AD) is Microsoft's
+    proprietary directory service.                                               Domain
+                                                                                 Services
+•   AD runs on Windows Server and allows
+                                                                             •     Internal
+    administrators to manage permissions                  Federation               Accounts          Certificate
+    and access to network resources.                      Services           •     Authorization     Services
+                                                      •     Network          •     Authentication   • Identity
+•   It consists of a collection of services                                                         • Non-
+                                                            Access for
+    (Server Roles and Features) used to                     External                                    Repudiation
+    manage identity and access for and to                   Resources
+    resources on a network
+                                                                         Active Directory
+•   A server running Active Directory Domain
+                                                                         •       Identity
+    Service (AD DS) role is called a domain                              •       Access
+    controller. It authenticates and authorizes       Rights             •       Centralized               Lightweight
+    all users and computers in a Windows              Management                 Management                Directory
+    domain type network—assigning and                 Services                                             Services
+    enforcing security policies for all           •       Content                                      •     Application
+    computers and installing or updating                  Security and                                       Templates
+    software                                              Control
+           Active Directory Roles
+• AD Domain Services (AD DS)
+  – Users, Computers, Policies
+• AD Certificate Services (AD CS)
+  – Service, Client, Server and User identification
+• AD Federation Services (AD FS)
+  – Resource access across traditional boundaries
+• AD Rights Management Services (AD RMS)
+  – Maintain security of data
+• AD Lightweight Directory Services (AD LDS)
+BREAK
+           Virtual File System (VFS)
+• VFS is the essential concept in UNIX-like FS
+   – Specify an interface between the kernel and a concrete file
+     system
+       • Introduced by SUN in 1985
+   – Pass system calls to the underlying file systems
+       • E.g. pass sys_write() to Ext4 (i.e. ext4_write())
+• Three major metadata in VFS
+   – Metadata: the data about data (wikipedia)
+   – Super block, dentry and inode
+   – OO design
+       • Each component defines a set of data members and the functions to
+         access them
+                            Inode
+• “Index-node” in Unix-style file system
+  – All information about one file (or directory)
+     • Except its name
+        – In UNIX-like system, file names are stored in the directory file:
+          the content of it is an “array” of file names
+     • E.g. owner, access rights, mode, size, time and etc.
+     • Pointers to data
+          General Optimizations
+• Based on two principles:
+  – RAM access is much faster than the access on disk
+  – Sequential IOs is much faster than random IOs on disk
+• So we design file systems that
+  – Largely utilizes CPU/RAM to reduce IO to disks
+    (various caches/write buffers)
+  – Prefers sequential IOs
+     • Computes disk layout to arrange related data sequentially
+       located on disks
+                          Page Cache
+• …a “transparent” buffer for disk-backed pages kept in RAM
+  for fast access… [wikipedia]
+   – A write-back cache
+   – Main purpose: reducing the # of IOs to disks
+   – Access based on page (usually 4KB).
+       • Page cache is per-file based.
+       • A Redix-tree in inode object.
+       • Prefetch pages to serve future read
+       • Absorb writes to reduce # of IOs
+   – The dirty pages (modified) are flushed to disks for : 1) each 30s
+     or 5s, or 2) OS wants to reclaim RAMs
+       • Also can be forced to flush by calling “fsync()” system call
+          Hard Disk Drive (HDD)
+• Stores data on one or
+  more rotating disks,
+  coated with magnetic
+  material
+   – Introduce by IBM in
+     1956
+   – Use magnetic head to
+     read data
+SSD
+RAID, Redundant Array of Inexpensive Disks, or Redundant Array of Independent Disks, is a
+data storage virtualization technology that combines multiple physical disk drive components
+into one or more logical units for the purposes of data redundancy, performance improvement,
+or both
+                      Block Storage
+•Structure & Access:
+  •Stores data in fixed-size blocks.
+  •Presents raw storage volumes that must be formatted with a file system.
+  •Accessed via protocols like iSCSI or Fibre Channel (common in SANs).
+•Characteristics:
+  •Provides high performance and low latency.
+  •Offers fine-grained control over data placement and caching.
+•Common Use Cases:
+  •Databases, virtual machine storage, transactional applications where speed
+  and efficiency are critical.
+                         File Storage
+•Structure & Access:
+  •Organizes data into files and directories using hierarchical file systems.
+  •Accessed over network protocols such as NFS, SMB, or CIFS (typical of
+  NAS systems).
+•Characteristics:
+  •Familiar to users with traditional folder/file organization.
+  •Ideal for collaborative environments with shared access and file-level
+  permissions.
+•Common Use Cases:
+  •Document management, user home directories, content repositories,
+  and collaborative file sharing.
+                     Object Storage
+•Structure & Access:
+  •Stores data as discrete objects that include the data itself, metadata, and
+  a unique identifier.
+  •Uses RESTful APIs (HTTP/HTTPS) for access, rather than traditional file
+  system protocols.
+•Characteristics:
+  •Highly scalable and distributed, making it well-suited for large volumes of
+  unstructured data.
+  •The embedded metadata enables sophisticated data management,
+  search, and retrieval.
+•Common Use Cases:
+  •Cloud storage services, backup and archival systems, media storage,
+  and big data analytics where scalability and cost-effectiveness are key.
+               Comparative Summary
+•Performance:
+   •Block Storage: Excels in performance and low latency, ideal for high-demand
+   applications.
+   •File Storage: Provides ease of use and collaborative sharing, with moderate
+   performance.
+   •Object Storage: Offers scalability and metadata-rich storage, often with higher latency
+   than block storage.
+•Scalability & Management:
+   •Object Storage: Designed to scale out massively with a flat namespace and efficient
+   metadata handling.
+   •Block & File Storage: May require more planning to scale and often need additional
+   management tools for large environments.
+•Choosing the Right Storage:
+   •Block Storage: Best for applications requiring high I/O performance and direct disk
+   access.
+   •File Storage: Suitable for environments where ease of file sharing and hierarchical
+   data organization are essential.
+   •Object Storage: Ideal for unstructured data at scale, especially when cost and long-
+   term data management are priorities.
+Enterprise Management
+
+PUPPET/CHEF/ANSIBLE
+    What are Puppet and Chef?
+
+•    Puppet is a next-generation server automation tool. It is composed of a declarative
+     language for expressing system configuration, a client and server for distributing it,
+     and a library for realizing the configuration.
+•    Chef is a configuration management tool written in Ruby and Erlang. It uses a pure-
+     Ruby, domain-specific language (DSL) for writing system configuration "recipes".
+     Chef is used to streamline the task of configuring & maintaining a company's
+     servers, and can integrate with cloud-based platforms such as Rackspace and
+     Amazon EC2 to automatically provision and configure new machines.
+                               What is Ansible?
+•   Ansible is an IT automation engine that                               Sample Playbook
+    automates cloud provisioning, configuration      ---
+    management, application deployment, intra-
+    service orchestration, and many other IT         layer3ip:
+                                                       - { interface: vlan10, ip: 10.1.10.3, mask: 24 }
+    needs.                                             - { interface: vlan20, ip: 10.1.20.3, mask: 24 }
+
+•   It uses no agents and no additional custom       vpc:
+    security infrastructure, it uses a very simple       domain: 100
+    language (YAML, in the form of Ansible               systempri: 2000
+                                                         rolepri: 2000
+    Playbooks) that allow you to describe your           pkl:
+    automation jobs in a way that approaches               src: 10.1.20.3
+    plain English.                                         dest: 10.1.20.2
+                                                           vrf: keepalive
+
+                                                     hsrp_priority: 100
+
+                                                           https://github.com/jedelman8/nxos-ansible
+                       Declarative vs Imperative
+Puppet (declarative)                Shell script (imperative)
+
+user { ‘cgascoig’ :                 #!/bin/bash
+  ensure => present,
+  gid => ‘admin’,                   if ! getent group sysadmin >/dev/null
+}                                   then
+                                           echo "Group sysadmin does not exist, creating"
+                                           groupadd sysadmin
+group { ‘admin’ :                   fi
+  ensure => present,
+}                                   if ! getent passwd chris >/dev/null
+                                    then
+                                          echo "User chris does not exist, creating"
+                                          useradd --gid sysadmin chris
+                                    fi
+
+                                    USERGROUPID=`getent passwd chris | awk -F: '{print $4}'`
+                                    USERGROUPNAME=`getent group $USERGROUPID | awk -F: '{print
+                                    $1}'`
+
+
+                                    if [ "$USERGROUPNAME" != "sysadmin" ]
+                                    then
+                                           echo "Primary group of user chris is not sysadmin,
+                                    updating"
+                                           usermod --gid sysadmin chris
+                                    fi
+                      Why Ansible
+•   It is a free open source application
+•   Agent-less – No need for agent installation and management
+•   Python/YAML based
+•   Highly flexible and configuration management of systems.
+•   Large number of ready to use modules for system management
+•   Custom modules can be added if needed
+•   Configuration roll-back in case of error
+•   Simple and human readable
+•   Self documenting
+Components                                               Intranet/internet
+                                                         cloud
+                                            Aws,
+                                            Azure
+
+                                                                       csr1000v
+
+
+
+
+             Ad-hoc / playbook commands                                           127.0.0.1
+
+
+
+   Hosts
+ inventory                   Ansible                 Connection
+                                                       plugins
+
+                    Core
+ Playbooks                             Plugins
+                   Modules
+                                   For email,
+                                   stdout callback(s etc )
+IN-CLASS EXERCISE
+     In-Class: Programming with LLMs
+Use a language model to help your team write a program that does the following:
+1.      Takes a text string as input
+2.      Outputs a message about the sentiment of the text string, whether it’s “Positive”, “Negative” or “Neutral”. See also Sentiment
+        Analysis
+•    Include tests showing all the sentiments and submit a word document with screenshots of the program operations and tests.
+•    Include a link to your source code on github, etc..
+•    Use any programming language you prefer
+•    This is a group assignment
+•    Include the entire related LLM (ChatGPT) session history in your submission for this assignment, including all the prompts you used.
+•    Try Testing it on a sentiment dataset, e.g., https://www.kaggle.com/datasets/abhi8923shriv/sentiment-analysis-dataset
+•    Hint: TextBlob
+
+Extra Credit:
+•    II Use a language model to help your team solve HackerRank coding problems, in the
+     language of your choice:
+       •    https://www.hackerrank.com/domains/java
+       •    https://www.hackerrank.com/domains/c
+       •    https://www.hackerrank.com/domains/python
+       •    https://www.hackerrank.com/domains/cpp
+•    1.One each of: Easy, Medium, Hard
+     First, use a simplistic prompt, and show the initial score from HackerRank
+     Second, use Prompt Engineering techniques to refine your answer, and show the HackerRank score for the improved answer
+                 Homework
+• Reading:
+  – Newman (ch. 2)
+  – Understanding IP Addressing:
+    https://www.cisco.com/c/en/us/support/docs/ip/r
+    outing-information-protocol-rip/13788-3.pdf
+• HW 1 Ansible Assignment
+

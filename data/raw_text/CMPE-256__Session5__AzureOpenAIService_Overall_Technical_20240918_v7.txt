@@ -1,0 +1,1260 @@
+Azure OpenAI Service
+Chandrasekar Vuppalapati
+Principal Cloud Solution Architect
+
+chvuppal@microsoft.com
+Chandrasekar.Vuppalapati@microsoft.com
+
+September 18, 2024
+Artificial Intelligence
+                                    1956   Artificial Intelligence
+                                           the field of computer science that seeks to create
+                                           intelligent machines that can replicate or exceed
+                                           human intelligence
+
+      Machine Learning
+                                    1997   Machine Learning
+                                           subset of AI that enables machines to learn from
+                                           existing data and improve upon that data to make
+                                           decisions or predictions
+
+
+            Deep Learning           2017   Deep Learning
+                                           a machine learning technique in which layers of
+                                           neural networks are used to process data and make
+                                           decisions
+
+
+
+                    Generative AI
+                                    2021   Generative AI
+                                           Create new written, visual, and auditory content
+                                           given prompts or existing data.
+Traditional model development
+High cost and slow deployment—each service is trained disjointly
+
+
+
+                     Tagging                               Spatial Analysis                      Accessibility     Spatial        Azure Search,
+DEPLOYMENTS          Services                                 Services                             Services       Presenter       Video Indexer
+
+                                                   EAGLE
+                                           EAGLE
+
+
+
+
+                        FLOWER                                                  PLAYING SOCCER
+
+
+
+
+                   Classification   Object Detection       Object Tracking      Action             Entities         Topics        Sentiments
+TASKS                                                                         Recognition
+
+
+
+                   Classification      Detection              Tracking          Action              Entity           Topic         Sentiment
+                      Model             Model                  Model            Model            Recognition     Classification     Analysis
+INDIVIDUAL MODEL
+(DISJOINTLY)
+
+
+
+
+TRAINING DATA        Tagging           Detection              Tracking          Action              Entity          Topic          Sentiment
+(w/ ANNOTATION)        data              data                   data             data                data           data             data
+Foundation Models                                                 Tasks
+
+
+                                                                  Question and
+                                                                   Answering
+         Data
+
+
+                                                                Sentiment Analysis
+       Text
+
+      Images                                                       Information
+                                                                    Extraction
+      Speech        Training      Foundation       Adaptation
+                                    Model
+  Structured Data                                               Image Captioning
+
+
+    3d Signals                 Transformer Model
+                                                                Object Recognition
+
+
+
+                                                                Instruction Follow
+Why is the sky blue?
+
+
+
+
+OpenAI GPT-3 answer:
+The sky is blue because the Earth's atmosphere scatters
+sunlight in all directions and blue light is scattered more then
+the other colors because it travels as shorter, smaller waves
+  OpenAI Codex            GitHub                                  Private code
+     Model
+
+
+                                         Provide editor context
+
+                                          Provide suggestions
+
+                                         Improve suggestions
+
+                          GitHub
+                       Copilot Service
+
+
+Public code and text
+  on the internet
+An astronaut riding a horse in a   Teddy bear working on new AI   A bowl of soup that looks like a
+      photorealistic style         research on the moon in 1980    monster knitted out of wool
+                            Text to image   Image to video
+NUWA | Infinity
+
+
+       A cloudy morning
+       on the beach with
+       the tide coming in
+
+
+
+
+             Mountains
+             with clouds
+Large Language Foundation models
+                                            Microsoft AI at Scale
+                                          Project Turing
+
+                            Our mission is to expand the boundaries of
+                                natural language understanding., .
+                              machine reading comprehension, question answering, transfer
+               17B         learning, reinforcement learning, computer vision, and even building
+                                                   interpretable models
+ Turing-NLG | 2020
+
+                                   Turing-NLG                     Megatron NLG Turing
+
+
+
+                                                       T-ULRv5
+         340M
+BERT-Large | 2018
+
+                                   DeepSpeed                               ZeRO
+               175B
+         GPT-3 | 2020
+
+
+
+
+               17B
+ Turing-NLG | 2020
+
+
+
+
+         340M
+BERT-Large | 2018
+            175B     530B
+      GPT-3 | 2020
+                     Megatron-Turing
+                     NLG | 2021
+
+              17B
+Turing-NLG | 2020
+
+
+
+        340M
+BERT-Large | 2018
+Our partnership with OpenAI
+
+
+
+                      Ensure that artificial                                Empower every person and
+                    general intelligence (AGI)                              organization on the planet
+                       benefits humanity.                                       to achieve more
+
+
+
+
+          GPT-3                           Codex                            DALL·E                    ChatGPT (coming soon)
+
+ Generate and Understand Text    Generate and Understand Code   Generate images from text prompts   Generate conversational responses
+Learn to Describe Meaning to a Model
+(Watching the blue dots)
+
+
+
+
+ “Apple”
+A Close-up View of Learning
+
+
+                                  “Red”
+
+
+
+                              “Green”
+
+
+
+
+                              “Eating”
+
+      “Apple”
+
+
+
+
+                              “She”
+Describe the Word with Math
+(Vector Scores)
+
+
+
+
+                        (blue dots)
+
+
+                                      “Apple”
+        “Apple”
+                 • This is the foundation of most of the
+                   splashy innovation we see in the popular
+
+Self-attention     press these days.
+                 • We have seen how we can represent a
+                   character string as a numeric vector.
+                 • Now imagine augmenting this vector
+                   with:
+                   A positional marker for a sentence.
+                   A score to indicate the connection between
+                    a word and surrounding words.
+Attention: Connections Between Words
+Attention
+visualizations
+
+ “It is in this spirit that a majority
+ of American governments have
+ passed new laws since 2009
+ making the registration or voting
+ process more difficult.”
+Birds of a Feather,
+The Vectors Group Similar Words
+                                                 Generative AI
+
+            GPT-3                        Codex                         DALL·E            ChatGPT (coming soon)
+
+Prompt:                      Prompt:                       Prompt: A white Siamese cat           What is the fastest animal on land?
+
+
+Write a tagline for an ice   Table customers, columns =    Response:
+cream shop.                  [CustomerId, FirstName,                                     the cheetah (Acinonyx jubatus),
+                             LastName, Company, Address,                                 which can reach speeds of up to 60
+                                                                                         miles (97 kilometers) per hour.
+Response:                    City, State, Country,
+                             PostalCode]
+We serve up smiles with                                                                                  What makes them so fast?
+every scoop!                 Create a SQL query for all
+                             customers in Texas named
+                             Jane
+                             query =                                                     Cheetahs are built for speed and
+                                                                                         have several adaptations that make
+                                                                                         them the fastest land animal: lean
+                             Response:                                                   body, long legs, flexible spine,
+                                                                                         large nostrils and claws that don’t
+                                                                                         retract.
+                             SELECT *
+                             FROM customers
+                             WHERE State = 'TX' AND
+                             FirstName = 'Jane'
+                                    Deployed in your Azure subscription,
+                                    secured by you, and tied to your datasets
+                                    and applications
+
+Azure                               Large, pretrained AI models to unlock
+
+OpenAI Service                      new scenarios
+
+                                    Custom AI models fine-tuned with your
+                                    data and hyperparameters
+   GPT-3          Codex
+                                    Built-in responsible AI to detect and
+   DALL·E   ChatGPT (coming soon)   mitigate harmful use
+
+                                    Enterprise-grade security with role-based
+                                    access control (RBAC) and private networks
+   Azure OpenAI | Family of Models
+
+                         GPT-3 models                      Codex models
+
+                                             Davinci                  Davinci-codex
+
+
+                                     Curie             Cushman-codex
+Inferencing time
+
+
+
+
+                         Babbage
+
+
+                   Ada
+
+                            Capability                       Capability
+ Azure OpenAI | GPT-3 Family of Models
+          Max # Tokens
+Model     per Request    Description, performance, cost             Use cases
+Davinci   4,096 tokens   Most capable GPT-3 model. Can do           Complex intent, cause and
+                         any task the other models can do,          effect, summarization for
+                         often with higher quality, longer output   audience
+                         and better instruction-following.
+
+Curie     2048 tokens    Very capable, but faster and lower cost    Language translation,
+                         than Davinci.                              complex classification, text
+                                                                    sentiment, summarization
+
+Babbage   2048 tokens    Capable of straightforward tasks, very     Moderate classification,
+                         fast, and lower cost.                      semantic search classification
+
+Ada       2048 tokens    Capable of very simple tasks, usually      Parsing text, simple
+                         the fastest model in the GPT-3 series,     classification, address
+                         and lowest cost.                           correction, keywords
+ Azure OpenAI | Comparing the GPT-3.5 models
+Model                     Description
+text-davinci-002          A GPT-3.5 model that was fine-tuned on natural language
+                          instructions and can perform a variety of tasks including
+                          summarization, question answering, classification, and
+                          more.
+
+text-davinci-003          An improvement over the text-davinci-002 model. The
+                          model is similar to its predecessor but generally more
+                          capable across all tasks.
+
+ChatGPT model (gpt-3.5)   A model fine-tuned from text-davinci-002 that was
+                          optimized for working with dialogue. ChatGPT is a great
+(coming soon)             model to use for conversational tasks and also excels at
+                          creative tasks.
+
+                                      Visit the Azure OpenAI Service pricing page for pricing details
+
+
+
+
+                                                                                                        Visit the Azure OpenAI Service pricing page for pricing details
+Azure OpenAI | Overview of GPT-3
+
+
+Generative pre-trained transformer 3
+(GPT-3)
+Autoregressive language model that uses
+deep learning to produce human-like text
+
+Pre-trained on trillions of words
+
+Predicts the most likely next word based
+on input text
+
+General text-in/text-out interface
+Azure OpenAI | GPT-3 Models
+
+
+                          General purpose text-in/text-out
+                          interface—flexibility
+Powerful language
+models accessible         Simple UX—validate proof of concepts fast
+to all skill levels
+                          Built in ML science intuition for everyone,
+                          with deeper controls for ML practitioners
+Azure OpenAI | GPT-3 Prompt Design
+
+
+
+
+Prompt—Text input that         Completion—Output that
+provides some context to the   GPT-3 generates based on
+engine on what is expecting.   the prompt.
+Azure OpenAI | GPT-3 Ideate, Experiment and Fine-Tune
+Iterate on ideas with                     Refine with examples                                  Optimize accuracy and
+a general-purpose                         (‘few shot learning’) with                            latency to validate proof
+text-in/text-out interface                a simple UX                                           of concept fast
+Prompt                                    Prompt                                                Prompt and completion examples
+Summarize game commentary                 Turn game commentary into highlights:
+into highlights:
+                                          Commentary: What a pickup she has
+
+
+
+
+                                                                                     Examples
+                                                                                                                  "hyperparams": {
+Shey Peddy is applying ball pressure at
+
+
+
+
+                                                                                                    Fine-tuning
+                                                                                                                       "batch_size": 4,
+                                          Main highlights: New York has domina                                         "learning_rate_multiplier": 0.1,
+the top against Sabrina Ionescu. At                                                                                    "n_epochs": 4,
+7:48 remaining in the quarter; Peddy      ###
+                                                                                                                       "prompt_loss_weight": 0.1,
+                                                                                                                       "use_packing": true
+                                                                                                                  }
+What are the main highlights of the
+                                          Commentary:
+game so far?                              1. Turner is so important defensively to
+
+
+
+
+                                                                                     Inputs
+                                          2. Griner pulled way out, Hartley with
+                                                                                                Azure OpenAI
+                                          3. At 1:54 remaining in the quarter, Pho
+                                                                                                   Service
+Sample response                           Sample response
+The game has been close with Phoenix      Main highlights:
+leading New York 7-5. Shey Peddy has      1. New York has had a strong run in the
+
+
+
+
+                                                                                     Results
+been key for Phoenix.                     2. Phoenix leading by 1 point, 24-23
+                                          3. New York Liberty's comeback has be
+               Makes APIs more accessible
+
+
+
+
+Codex Models   Accelerates software development
+
+
+
+
+               Widens who can code
+               Derived from base models and trained on both NL and code
+               (billions of Lines of Code)
+
+               Support multiple programming languages
+               •   Python, C#, SQL, Java, JavaScript, TypeScript, Go, Perl, PHP, Ruby, Swift, Shell (bash)
+
+
+               Multiple tasks:
+               •   Comment → Code
+               •   Autocomplete function or next line (in context)
+Codex Models   •
+               •
+                   Knowledge searching (API or Library call)
+                   Documenting code (comments)
+               •   Refactoring
+
+
+               Use Cases
+               •   Natural Language to Code
+               •   Documenting code (comments)
+               •   Refactoring
+               •   Code to Natural Language
+               •   Natural Language to SQL
+Codex Models
+OpenAI Codex Model        GitHub                                  Private code
+
+
+
+
+                                         Provide editor context
+
+                                          Provide suggestions
+
+                                         Improve suggestions
+
+                          GitHub
+                       Copilot Service
+
+
+Public code and text
+  on the internet
+Power BI
+Generating DAX
+expressions with
+natural language
+Power Platform
+Power Fx formulas
+           Generate an infinite number of
+           images with simple text prompts
+
+
+
+           Accelerate designs or inspire
+DALL•E 2   creative decision
+
+
+
+           Build capability into enterprise
+           applications through APIs and SDKs
+Azure OpenAI | When to use it
+           I need a general-purpose model that can handle multiple tasks.
+           e.g., translation+entity recognition+sentiment analysis
+           I need to generate human-like content, whilst preserving data privacy and security
+           e.g., abstractive summarization, content writing, paraphrasing, code
+
+           I need rapid prototyping and quick time to market for many use cases
+
+           I could use a model with little or no additional training
+
+           I want to explore solutions / use cases that have been described previously
+
+
+
+
+                                                 Azure OpenAI Service
+  Vision                    Speech                                              Language        Decision
+
+
+                                                Azure Cognitive Services
+OpenAI                                                Azure OpenAI Service                                           Cognitive Service for Language
+Developer experience &applicability
+
+A broad set of text/code/image                        Everything stated for OpenAI, plus:                            Widely known language use-cases:
+generative use-cases:                                    Production-ready workloads requiring capacity                 Extraction, classification, chatbots, and summarization
+   Flexible generative text, code and image API         Apps with global user-base requiring geo-diversity             with formal support for multiple languages
+   Popular examples scenarios—Copywriting,              Apps requiring built-in content filtering and RAI checks      Translate text, and docs of any format—often used for
+    summarization, chatbots, code generation, image      Apps with compliance, data privacy and security needs          web page localization
+    generation in design tools
+   Experimentation with newest alpha models                                                                         Projects requiring quick turn-around; minimal tuning
+
+
+Pricing
+
+   Priced per 1K tokens. Training and inference         Priced per 1K tokens. Training, inference & hosting           Service priced per 1K text records. Predictable.
+   Optimized for prototyping                            Fine-tuned models optimized for production                    Very competitively priced
+
+
+Production- and enterprise-readiness
+
+Limited enterprise-grade capabilities                 GA—2023                                                        Currently GA
+                                                      Azure Active Dir, Data residency & compliance, data            Azure Active Dir, Data residency & compliance, data
+                                                      security, Azure SLA guarantee, global availability zones,      security, Azure SLA guarantee, global availability zones,
+                                                      Responsible AI                                                 Responsible AI
+Azure OpenAI | Benefits
+ Increased efficiency and productivity                                                           Enhanced customer experience with
+ by getting more done in lesser time                                                             a greater focus on customer-centric
+                                                       Faster time to realize value
+    through rapid prototyping and                                                               services and products, whilst utilizing
+        quicker time to market*                                                                      feedback and trends better
+
+
+
+
+            Easy to use:
+                                                   Ensure data privacy & security, and
+    Even junior data scientists or                                                                 Does not require a long tedious
+                                                 implement it in a responsible manner
+    business users can use Azure                                                                        annotation process*
+                                                    using a Trusted Cloud Provider
+     OpenAI Service Playground
+
+
+
+
+                                                                            Ability to perform text analytics
+                              Less training data is required
+                                                                           and generation tasks that up until
+                              for many relevant use cases*
+                                                                           now were reserved only to humans
+
+
+
+                                                                                                           * in most relevant use cases observed
+Unlock new use cases
+  Content         Call Center Analytics: Automatically generate responses to customer inquiries
+
+  generation      Government agency using Azure OpenAI Service to extract and summarize key information from their extensive library of rural
+                  development reports
+
+                  Financial services using Azure OpenAI Service to summarize financial reporting for peer risk analysis and customer
+                  conversation summarization
+
+
+
+
+  Code            Aircraft company using to convert natural language to SQL for aircraft telemetry data
+
+  generation      Consulting service using Azure OpenAI Service to convert natural language to query propriety data models
+
+
+
+  Semantic        Financial services firm using Azure OpenAI Service to improve search capabilities and the conversational quality of a
+                  customer’s Bot experience.
+  search
+                  Insurance companies extract information from volumes of unstructured data to automate claim handling processes
+
+
+
+
+  Summarization   International insurance company using Azure OpenAI Service to provide summaries of call center customer support
+                  conversation logs
+
+                  Global bank using Azure OpenAI Service to summarize financial reporting and analyst articles
+Examples of multiple model use cases
+End-to-end              Customer 360                    Business process
+call center analytics                                   automation
+
+ Classification         Hyper-personalisation using    Search through structured &
+                         timely Summarization of         unstructured documentation
+ Sentiment
+                         customer queries & trends
+                                                         Generate Code to query
+ Entity extraction
+                         Search                         data models
+ summarization
+                         Content generation             Content Generation
+ Email generation
+      Azure OpenAI Service
+      Use cases
+
+
+
+
+Codex                        DALL·E 2
+• Natural Language to Code   • Creative ideation
+• Natural Language to SQL    • Podcast and music playlist images
+• Code to Natural Language   • Content syndication
+• Code documentation         • Marketing campaign personalization
+• Refactoring                • Hyper-personalization
+                       Language
+
+                       Reason over structured and unstructured data:
+                       Classification, Sentiment, Entity Extraction, Search
+                       •   Refined text-based search with embeddings
+                       •   Product feedback sentiment
+                       •   Customer and employee feedback classification
+
+Azure OpenAI Service   •
+                       •
+                           Claims and risk analyses
+                           Support emails and call transcripts
+Use cases              •   Social media trends
+
+
+                       Writing assistance
+                       •   Marketing copy/email taglines
+                       •   Long format text
+                       •   Paragraphs from bullets
+                       Language
+
+                       Summarization
+                       •   Call center call transcripts
+                       •   Subject Matter Expert Documents
+                           • Competitive analysis
+                           • Peer Analysis
+
+Azure OpenAI Service   •
+                           • Technical reports
+                           Product and service feedback
+Use cases              •   Social media trends
+
+
+                       Conversational AI
+                       •   Smart assists for call centers
+                       •   Tech support chat bots
+                       •   Virtual assistants
+                       •   Artificial humans
+                       Language
+
+                       Use Cases that use multiple model capabilities
+                       •   Contact Centers
+                           • Classification—route mails to appropriate
+                             team
+                           • Sentiment—prioritize angry customers
+
+Azure OpenAI Service       • Entity extraction and search—analyze liability
+                             and risk
+Use cases                  • Mail and call transcript summarization
+                           • Customer response email generation
+                       •   Rapid response marketing campaigns:
+                           classification, sentiment, summarization,
+                           content generation, image generation
+                 This is only a REST API. It needs to be connected to
+                 applications and/or business processes to be useful.
+
+
+                 These models use input from instructions and
+                 examples in the prompt to identify the task.
+
+Additional       The model completes the task by predicting the
+                 most probable next text.
+considerations
+                 In the next section(s), we will cover three main
+                 approaches for in-context learning.
+
+
+                 There are some additional considerations when
+                 choosing a use case. Learn more
+Naming Convention
+Azure OpenAI's model names typically correspond to the following standard naming convention:
+
+
+                                      {family} - {capability} [-{input-type}] - {identifier}
+
+Element                   Description
+{family}                  The model family of the model. For example, GPT-3 models uses text, while Codex models use code.
+{capability}              The relative capability of the model. For example, GPT-3 models include ada, babbage, curie,
+                          and davinci.
+
+{input-type}              (Embeddings models only) The input type of the embedding supported by the model. For example,
+                          text search embedding models support doc and query.
+
+{identifier}              The version identifier of the model.
+
+                 text – davinci – 003
+
+               {family} - {capability}[ {identifier}    This model is a GPT-3 text model, the most powerful (davinci), and of the latest version (003)
+
+                                                                      *https://learn.microsoft.com/en-us/azure/cognitive-services/openai/concepts/models
+Tokens
+You can think of tokens as pieces of words used for
+natural language processing. For English text, 1 token
+is approximately 4 characters or 0.75 words.
+
+As a point of reference, the collected works of
+Shakespeare are about 900,000 words or 1.2M tokens.
+Understanding tokens and probabilities
+Tokens:                         Prompt Instruction
+                                Suggest three names for an animal that is a superhero.
+
+                                Animal: Cat
+                                Names: Captain Sharpclaw, Agent Fluffball, The Incredible Feline
+                                Animal: Dog
+                                Names: Ruff the Protector, Wonder Canine, Sir Barks-a-Lot
+                                Animal: Horse
+                                Names:
+
+                                Completion Temperature 0 (always the same)
+
+                                Mighty Equine, The Great Galloper, Thunderhoof
+
+
+                                Completion Temperature 1 (often different)
+
+Probabilities:                  Blaze the Miracle Mare, Pegasus the Winged Warrior,
+                                Secretariat the Superhorse
+
+                                Completion Temperature 1 (often different)
+
+                                Blaze of Glory, Sterling Silver, Thunderbolt
+Model use out of the box—prompting
+
+
+                                     Entity Recognition    Prompt Instruction
+     Decoder                                               Extract the name of this person in this text.
+                                                                                                                Conversational AI
+                                                           Text: “My name is Simon, order status?”
+                                    Topic Classification                                                            Application
+                              NLU                          Completion
+                                                                                                              Agent:                       Sentiment:
+                                    Sentiment Analysis     Entity (Name): Simon
+                                                                                                              How can I help you today?     Positive
+                                                           Prompt Instruction
+                                                           Decide whether a phrase’s sentiment is positive,   Customer:                    Sentiment:
+                                      Other NLU tasks
+                                                           neutral, or negative.                              My name is Simon,             Positive
+                        NLP                                Phrase: “How can I help you today?”                order status?
+
+                                      Summarization        Completion                                         Summary of conversation
+                                                           Sentiment: Positive
+                                                                                                                  Customer calling          Abstractive
+                                        Paraphrase         Prompt Instruction                                    regarding an order.      Summarization
+                              NLG                          Summarize the following conversation:
+                                    Sentence Generation    Agent: How can I help you today?
+   Foundation Model                                        Customer: My name is Simon, order status?
+ Large Language Model
+         GPT-3                        Other NLG tasks      Completion
+                                                           Summary: Customer calling regarding an order.
+Text classification
+Named Entity Recognition (Zero-Shot)
+
+
+ Prompt:
+ Extract the name and mailing address from this email:
+
+ Dear Kelly,
+ It was great to talk to you at the seminar. I thought Jane's talk was quite good.
+ Thank you for the book. Here's my address 2111 Ash Lane, Crestview CA 92002
+
+ Best,
+ Maya
+
+
+Completion:
+Name: Maya
+Mailing Address: 2111 Ash Lane, Crestview CA 92002
+Text classification
+Custom Named Entities (Few-Shot)
+
+ Prompt:
+ Extract job titles from the following sentences.
+
+ Sentence: John Doe has been working for Microsoft for 20 years as a Linux Engineer.
+ Job title: Linux Engineer
+ ###
+ Sentence: John Doe has been working for Microsoft for 20 years and he loved it.
+ Job title: none
+ ###
+ Sentence: Marc Simoncini | Director | Meetic
+ Job title: Director
+ ###
+ Sentence: Damien is the CTO of Platform.sh, he was previously the CTO of Commerce Guys, a leading
+ ecommerce provider.
+
+ Completion:
+ Job title: CTO
+Text classification
+Multi-Label Text Classification (Few-Shot)
+
+ Prompt:
+ The following is a list of movies and the categories they fall into:
+
+ Topgun: As students at the United States Navy's elite fighter weapons school compete to be best in the class, one daring young
+ pilot learns a few things from a civilian instructor that are not taught in the classroom.
+ Category: Drama, Action
+
+ Hustle: A basketball scout discovers a phenomenal street ball player while in Spain and sees the prospect as his opportunity to
+ get back into the NBA.
+ Category: Comedy, Drama, Sport
+
+
+ The Northman: From visionary director Robert Eggers comes The Northman, an action-filled epic that follows a young Viking
+ prince on his quest to avenge his father's murder.
+ Category:
+
+ Completion :
+ Action, Adventure, Drama
+Text classification
+Paraphrasing (Few-Shot)
+
+ Prompt:
+ Article: Searching a specific search tree for a binary key can be programmed recursively or iteratively.
+ Paraphrase: Searching a specific search tree according to a binary key can be recursively or iteratively programmed.
+
+ Article: It was first released as a knapweed biocontrol in the 1980s in Oregon , and it is currently established in the Pacific Northwest.
+ Paraphrase: It was first released as Knopweed Biocontrol in Oregon in the 1980s , and is currently established in the Pacific Northwest.
+
+ Article: 4-OHT binds to ER , the ER / tamoxifen complex recruits other proteins known as co-repressors and then binds to DNA to
+ modulate gene expression.
+ Paraphrase: The ER / Tamoxifen complex binds other proteins known as co-repressors and then binds to DNA to modulate gene
+ expression
+
+ Article: Google was founded in 1998 by Larry Page and Sergey Brin while they were Ph.D. students at Stanford University in California.
+ Together they own about 14 percent of its shares and control 56 percent of the stockholder voting power through supervoting stock.
+ They incorporated Google as a privately held company on September 4, 1998
+
+ Completion:
+ Paraphrase: Google was incorporated as a privately held company on September 4, 1998 by Larry Page and Sergey Brin, while they
+ were Ph.D. students at Stanford University in California. They own about 14 percent of its shares and control 56 percent of the
+ stockholder voting power through supervoting stock.
+Reason over unstructured text
+Question and answering
+
+ Prompt:
+ On Monday, Microsoft launched an OpenAI service as part of its Azure cloud platform, offering businesses and start-
+ ups the ability to incorporate models like ChatGPT into their own systems. The company has already been building AI
+ tools into many of its consumer products, such as a DALL-E 2 feature in its Bing search engine that can create images
+ based on a text prompt, and the Information reported recently that it’s working to bring more of them to Microsoft
+ Office as well.
+
+
+ What will Microsoft incorporate in its own systems?
+
+
+Completion:
+Microsoft plans to incorporate AI tools into its own systems, such as a DALL-E 2 feature in its Bing search
+engine that can create images based on a text prompt, and the Information reported recently that it’s working
+to bring more of them to Microsoft Office as well
+Text classification
+Keyword Extraction (Few-Shot)
+
+ Prompt:
+ Information Retrieval (IR) is the process of obtaining resources relevant to the information need. For instance, a search
+ query on a web search engine can be an information need. The search engine can return web pages that represent
+ relevant resources.
+ Keywords: searching, missing, desert
+  ###
+ I believe that using a document about a topic that the readers know quite a bit about helps you understand if the
+ resulting keyphrases are of quality.
+ Keywords: document, understand, keyphrases
+ ###
+ Since transformer models have a token limit, you might run into some errors when inputting large documents. In that
+ case, you could consider splitting up your document into paragraphs and mean pooling (taking the average of) the
+ resulting vectors.
+
+ Completion:
+ Keywords: transformer, models, token
+Summarization
+Extractive vs Abstractive
+
+Extractive                                             Extractive (Semantic)
+
+ Select parts of the original text to form a summary    Generates new text using natural language
+                                                        generation techniques
+ • Easier
+ • Restrictive (no paraphrasing)                        • More difficult
+                                                        • More flexible (more human)
+ Peter and Elizabeth took a taxi to attend the night
+ party in the city. While in the party, Elizabeth       Peter and Elizabeth took a taxi to attend the night
+ collapsed and was rushed to the hospital.              party in the city. While in the party, Elizabeth
+                                                        collapsed and was rushed to the hospital.
+ Peter and Elizabeth attend party city. Elizabeth
+ rushed hospital                                        Elizabeth was hospitalized after attending a party
+                                                        with Peter.
+Abstractive summarization
+Contact Center Summarization
+
+ Prompt:
+ Summarize this for a call center agent:
+
+ Agent: Thank you for calling ADM. Who am I am speaking to?
+ Customer: Hello, my name is Peter Smith. I own a small business and have some questions regarding payroll
+ processing.
+ Agent: Good morning, Peter, before we get started may I ask you a few questions so that I better answer your
+ questions today?
+ Customer: Thank you that is quite helpful. Are there specific regulations that I need to follow?
+ Agent: Certain aspects of payroll processing are regulated by the Internal Revenue Service (IRS) and the Department of
+ Labor (DOL)
+
+ Completion:
+ The agent is speaking to a customer named Peter Smith. Peter is asking for tips on manual payroll processing. The
+ agent also informs Peter that certain aspects of payroll processing are regulated by the Internal Revenue Service (IRS)
+ and the Department of Labor (DOL).
+Prompt Insert
+Only DaVinci-002+
+
+Before                           After
+
+ These are agenda topics for a    These are agenda topics for a customer presentation.
+ customer presentation.
+                                  1. Introduction to GPT3
+ 1. Introduction to GPT3          2. Overview of GPT3 Features
+ [insert]                         3. Benefits of GPT3
+ 10. Conclusion                   4. GPT3 Use Cases
+                                  5. GPT3 Pricing
+                                  6. GPT3 Security
+                                  7. GPT3 Support
+                                  8. GPT3 Integration
+                                  9. Q&A Session
+                                  10. Conclusion
+Intent classification (Few-Shot)
+listen to WestBam album allergic on google music: PlayMusic
+give me a list of movie times for films in the area: SearchScreeningEvent
+show me the picture creatures of light and darkness: SearchCreativeWork
+I would like to go to the popular bistro in oh: BookRestaurant
+what is the weather like in the city of Frewen in the country of Venezuela: GetWeather
+
+
+
+I want to book a flight to Delhi: bookFlight
+Chatbot with personality (Few-Shot)
+This is a discussion between a [human] and a [robot].
+The [robot] is very nice and empathetic.
+
+[human]: Hello nice to meet you.
+[robot]: Nice to meet you too.
+###
+[human]: How is it going today?
+[robot]: Not so bad, thank you! How about you?
+###
+[human]: I am ok, but I am a bit sad...
+[robot]: Oh? Why that?
+###
+[human]: I broke up with my girlfriend...
+
+
+[robot]: Oh? How did that happen?
+Analyze customer feedback (Few-Shot)
+Examples of customer reviews:
+
+"The boyshorts work much better for me for sleep."
+"I wish the boyshort came in a high waist option."
+"You definitely can still use a pad but it doesn’t improve the leak proof ness of it unless it’s a high coverage
+style like the boyshort."
+
+
+
+
+Feedback: The customer seems to like the boyshort style better than the bikini style for sleeping. They also
+wish that the high waist option was available for the boyshort style. The customer also believes that the leak
+proofness of the boyshort can be improved if it is a high coverage style.
+Topic classification for Bot routing (Few-Shot)
+Message: When the spaceship landed on Mars, the whole humanity was excited
+Topic: space
+###
+Message: I love playing tennis and golf. I'm practicing twice a week.
+Topic: sport
+###
+Message: Managing a team of sales people is a tough but rewarding job.
+Topic: business
+###
+
+
+Message: I am trying to cook chicken with tomatoes
+Topic: Cooking
+Summarize conversational transcripts (Few-Shot)
+Summarize this conversation transcript:
+
+Agent: Thank you for calling ADM. Who am I am speaking to? Customer: Hello, my name is Peter Smith. I own a small business and have some questions regarding
+payroll processing. Agent: Good morning, Peter, before we get started may I ask you a few questions so that I better answer your questions today? Customer: Yes,
+of course. Agent: In case we get disconnected, can you please share your phone number and email address so that we may contact and share additional
+information? Customer: Yes, my phone number is (514) 777-5232 and my email address is petersmith@gmail.com Agent: May I ask where is your business located
+so I can answer your questions based on your location Customer: Yes, my business is located in Miami, Florida. Agent: Thank you, what can I help you with today?
+Customer: I am fairly new to payroll processing and do everything manually today. Do you have any advice or tips on manual payroll processing? Agent: If you’re a
+small business with only a few employees and choose to process payroll manually, you will need to keep precise records of hours worked, wages paid and worker
+classifications, among other details. You must also ensure your calculations are correct and remember to file all the necessary taxes and paperwork with government
+authorities on time. Customer: Thank you that is quite helpful. Are there specific regulations that I need to follow? Agent: Certain aspects of payroll processing are
+regulated by the Internal Revenue Service (IRS) and the Department of Labor (DOL). Some of the laws you must comply with include: Fair Labor Standards Act (FLSA),
+Federal Insurance Contributions Act (FICA), Federal Unemployment Tax Act (FUTA) Customer: This sounds very complicated. I don’t really feel like managing all of
+this. Agent: If you would like I can transfer you to one of our specialized agents who can talk to you about payroll service providers that would help you manage all
+of that. Customer: That would be great, thank you very much for al your help.
+
+
+
+
+The agent is speaking to a customer named Peter Smith. Peter is asking for tips on manual payroll processing. The agent advises Peter to
+keep precise records and to file all necessary taxes and paperwork on time. The agent also informs Peter that certain aspects of payroll
+processing are regulated by the Internal Revenue Service (IRS) and the Department of Labor (DOL). Finally, the agent offers to transfer Peter
+to a specialized agent who can help him find a payroll service provider.
+Product description and ad generation (Few-Shot)
+Generate a product description out of keywords.
+
+     Keywords: shoes, women, $59
+     Sentence: Beautiful shoes for women at the price of $59.
+     ###
+     Keywords: trousers, men, $69
+     Sentence: Modern trousers for men, for $69 only.
+     ###
+     Keywords: gloves, winter, $19
+     Sentence: Amazingly hot gloves for cold winters, at $19.
+     ###
+     Keywords: t-shirt, men, $39
+     Sentence:
+
+
+Sentence: Extraordinary t-shirt for men, for $39 only.
+Product recommendation (Few-Shot)
+Generate product recommendations:
+
+Product: table, chair, plate
+Recommendation: utensils
+###
+Product: skis, skateboard, bike
+Recommendation: golf clubs
+###
+Product: shoes, shirt, hat
+
+
+
+Recommendation: Pants
+Prompt Engineering Guide
+1. Give clearer instructions
+
+
+2. Split complex tasks into simpler subtasks
+
+
+3. Structure the instruction to keep the model on task
+
+4. Prompt the model to explain before answering
+
+
+5. Ask for justifications of many possible answers, and then synthesize
+
+6. Generate many outputs, and then use the model to pick the best one
+
+
+7. Fine-tune custom models to maximize performance
+Prompt Chaining
+Entity Extraction                     Summarization                             Sentiment Analysis
+
+
+Please extract entities from the      Please summarize the information          Please provide a sentiment for the
+following news article: 'The new      about the product                         following text:
+iPhone model is set to be released
+next month. It has been highly        [{'text': 'iPhone', 'type': 'PRODUCT'},   The iPhone is a line of smartphones
+anticipated by Apple fans and is      {'text': 'Apple', 'type':                 designed and marketed by Apple
+expected to feature a larger screen   'ORGANIZATION’}]                          Inc. These devices combine a
+and improved camera                                                             computer, camera, and internet
+                                      The iPhone is a line of smartphones       connectivity in a single device,
+{'text': 'iPhone', 'type’:            designed and marketed by Apple            and are known for their sleek
+'PRODUCT'}, {'text': 'Apple’,         Inc. These devices combine a              design and user-friendly interface.
+'type': 'ORGANIZATION'}]              computer, camera, and internet
+                                      connectivity in a single device, and      Positive
+                                      are known for their sleek design and
+                                      user-friendly interface.
+                                                                     Then all summaries are passed to GPT again to
+    Prompt Chunking (token limit)                                    summarize, i.e. second round of summarization. The sum
+                                                                     of the summaries has to fit within the token limit.
+
+                                                                                Please summarize and extract topic: Global warming refers to
+                                                                                the gradual increase in the overall temperature of the Earth's
+                      Please summarize the following text:                      atmosphere, primarily caused by the burning of fossil fuels
+                      'Climate change is a pressing issue that                  such as coal, oil, and natural gas. This burning releases
+                      needs to be addressed immediately. The                    carbon dioxide and other greenhouse gases into the
+                      increasing levels of carbon dioxide in the                atmosphere, which trap heat and cause the Earth's
+                      atmosphere are causing the Earth's                        temperature to rise.
+Large Text            temperature to rise, which is leading to
+ Beyond
+                                                                                Climate change is a pressing issue that needs to be addressed
+                      more frequent and severe natural disasters.               immediately. Governments around the world need to take
+  Token
+   Limit              Governments around the world need to take                 immediate action to reduce carbon emissions and invest in
+             Chunks
+                      immediate action to reduce carbon                         renewable energy sources. Failure to do so will have dire
+                      emissions and invest in renewable energy                  consequences for future generations
+                      sources. Failure to do so will have dire
+                      consequences for future generations'"                     The text is discussing global warming, which is the gradual increase in
+                                                                                the overall temperature of the Earth's atmosphere caused by the
+                      Climate change is a pressing issue that needs to          burning of fossil fuels. This burning releases greenhouse gases, such as
+                      be addressed immediately. Governments                     carbon dioxide, into the atmosphere which trap heat and cause the
+                      around the world need to take immediate                   temperature to rise. The text also highlights the urgency of the issue of
+                                                                                climate change and the need for governments to take action to reduce
+                      action to reduce carbon emissions and invest in
+                                                                                carbon emissions and invest in renewable energy sources. Failure to
+                      renewable energy sources. Failure to do so will           address this issue will have negative consequences for future
+                      have dire consequences for future generations             generations.
+
+                                                                                Topic: Climate change and Global warming.
+                                                                                                                                                 Continue to
+                                                                                                                                                 next prompt
+Few-Shot Reasoning (Human version)
+1st prompt                                                   2nd prompt—provide reasoning
+Roger has 5 tennis balls. He buys 2 more cans of tennis      Roger has 5 tennis balls. He buys 2 more cans of tennis
+balls. Each can has 3 tennis balls. How many tennis balls    balls. Each can has 3 tennis balls. How many tennis balls
+does he have now?                                            does he have now?
+
+Answer: The answer is 11.                                    Answer: Roger started with 5 balls. 2 cans of 3 tennis balls
+                                                             each is 6 tennis balls. 5+6 = 11. The answer is 11.
+The cafeteria has 23 apples. If they used 20 to make lunch
+and bought 6 more, how many do they have?                    The cafeteria has 23 apples. If they used 20 to make lunch
+                                                             and bought 6 more, how many do they have?
+The answer is 27
+                                                             The cafeteria had 23 apples originally. They used 20 to
+                                                             make lunch. So they had 23-20 = 3. They bought 6
+                                                             more apples, so they have 3 + 6 = 9. The answer is 9.
+Model Reasoning—Chain-of-Thought
+Before                                                   After
+What is the annual water demand of a single-family       What is the annual water demand of a single-family
+household containing four people who are at home an      household containing four people who are at home an
+average of 200 days per year and use an average of 100   average of 200 days per year and use an average of 100
+liters of water per day?                                 liters of water per day?
+
+The annual water demand of a single-family household     Let’s think step by step and explain the calculation
+containing four people who are at home an average of     step by step.
+200 days per year and use an average of 100 liters of
+water per day is 8,000,000 liters per year.              Step 1: Calculate the total number of days in a year:
+                                                         There are 365 days in a year.
+
+                                                         Step 2: Calculate the total number of days the family is at home:
+                                                         The family is at home an average of 200 days per year.
+
+                                                         Step 3: Calculate the total water demand of the family:
+                                                         The family uses an average of 100 liters of water per day. Therefore, the total water
+                                                         demand of the family is 100 liters x 200 days = 20,000 liters per year.
+
+                                                         Step 4: Calculate the annual water demand of the single-family household:
+                                                         The annual water demand of the single-family household is 20,000 liters per year.
+Using Chain-of-Thought for Reasoning
+1st prompt—Reason Extraction                           2nd prompt—Answer Extraction
+On average Joe throws 25 punches per minute.           One average Joe throws 25 punches per minute.
+A fight lasts 5 rounds of 3 minutes. How many          A fight lasts 5 rounds of 3 minutes. How many
+punches did he throw?                                  punches did he throw?
+
+Let’s think step by step and explain the calculation   In one minute, Joe throws 25 punches.
+step by step.                                          In three minutes, Joe throws 3 * 25 = 75 punches.
+                                                       In five rounds, Joe throws 5*75 = 375 punches.
+In one minute, Joe throws 25 punches.
+In three minutes, Joe throws 3 * 25 = 75 punches.      Therefore, the answer (Arabic numerals) is
+In five rounds, Joe throws 5*75 = 375 punches.
+                                                       The cafeteria had 23 apples originally. They used 20
+                                                       to make lunch. So they had 23-20 = 3. They bought 6
+                                                       more apples, so they have 3 + 6 = 9. The answer is 9.
+Few-Shot—Chain-of-Thought—Examples
+
+
+Math Word Problems (free response)                              Math Word Problems (multiple choice)                             CSQA (commonsense)
+Q: Roger has 5 tennis balls. He buys 2 more cans of             Q: How many keystrokes are needed to type the                    Q: Sammy wanted to go to where the people were.
+tennis balls. Each can has 3 tennis balls. How many             numbers from 1 to 500? Answer Choices: (a) 1156 (b)              Where might he go? Options: (a) race track (b)
+tennis balls does he have now?                                  1392 (c) 1480 (d) 1562 (e) 1788                                  populated areas (c) desert (d) apartment (e) roadblock
+A: Roger started with 5 balls. 2 cans of 3 tennis balls         A: There are 9 one-digit numbers from 1 to 9. There are          A: The answer must be a place with a lot of people. Race
+each is 6 tennis balls. 5 + 6 = 11.                             90 two-digit numbers from 10 to 99. There are 401                tracks, desert, apartments, and roadblocks don't have a
+                                                                three-digit numbers from 100 to 500. 9 +90(2) + 401(3)           lot of people, but populated areas do.
+The answer is 11.
+                                                                = 1392.
+                                                                                                                                 So the answer is (b).
+                                                                The answer is (b).
+StrategyQA
+                                                                                                                                 Sports Understanding
+                                                                Date Understanding
+Q: Yes or no: Would a pear sink in water?
+                                                                                                                                 Q: Is the following sentence plausible? "Joao Moutinho
+                                                                Q: The concert was scheduled to be on 06/01/1943, but
+A: The density of a pear is about 0.6 g/cm^3, which is                                                                           caught the screen pass in the NFC championship.“
+                                                                was delayed by one day to today. What is the date 10
+less than water. Thus, a pear would float
+                                                                days ago in MM/DD/YYYY?                                          A: Joao Moutinho is a soccer player. The NFC
+So the answer is no.                                                                                                             championship is part of American football, not soccer.
+                                                                A: One day after 06/01/1943 is 06/02/1943, so today is
+                                                                06/02/1943. 10 days before today is 05/23/1943.                  So the answer is no.
+
+SayCan (Instructing a robot)                                    So the answer is 05/23/1943.
+                                                                                                                                 Coin Flip (state tracking)
+Human: How would you bring me something that isn’t
+a fruit?
+                                                                Last Letter Concatenation                                        Q: A coin is heads up. Maybelle flips the coin. Shalonda
+                                                                Q: Take the last letters of the words in "Lady Gaga" and         does not flip the coin. Is the coin still heads up?
+Explanation: the user wants something to eat that isn't a
+                                                                concatenate them.
+fruit. An energy bar is not a fruit, so I will bring the user                                                                    A: The coin was flipped by Maybelle. So the coin was
+an energy bar.                                                  A: The last letter of "Lady" is "y". The last letter of "Gaga"   flipped 1 time, which is an odd number. The coin started
+                                                                is "a". Concatenating them is "ya".                              heads up, so after an odd number of flips, it will be tails up.
+Plan: 1. find(energy bar) 2. pick(energy bar) 3.
+find(user) 4. put(energy bar) 5. done().                        So the answer is ya                                              So the answer is no.
+Selection-inference prompting
+It takes Amy 4 minutes to climb to the top of a slide. It takes              It takes Amy 4 minutes to climb to the top of a slide. It takes
+her 1 minute to slide down. The water slides close in 15                     her 1 minute to slide down. The water slides close in 15
+minutes. How many times can she slide before it closes?                      minutes. How many times can she slide before it closes?
+
+14 times
+                                                                             How much time does it take for Amy to climb and slide?
+
+
+                                                                             It takes Amy 5 minutes to climb and slide
+
+It takes Amy 4 minutes to climb to the top of a slide. It takes
+her 1 minute to slide down. The water slides close in 15                     It takes Amy 4 minutes to climb to the top of a slide. It takes
+minutes. How many times can she slide before it closes?                      her 1 minute to slide down. The water slides close in 15
+                                                                             minutes. How many times can she slide before it closes?
+
+To solve "How many times can she slide before it closes" we
+need to first solve: Chain-of-Thought                                        It takes Amy 5 minutes to climb and slide.
+
+
+How much time does it take for Amy to climb and slide?                       She can slide 3 times before the water slides close.
+                                                                  Add new
+                                                                   fact to
+                                                                   context
+Decomposes problem into a smaller task (Reasoning)
+Links
+Attention is all you need (Tranformers)—
+[1706.03762] Attention Is All You Need (arxiv.org)
+
+Proximal Policy Optimization (PPO)—
+[1707.06347] Proximal Policy Optimization Algorithms (arxiv.org)
+

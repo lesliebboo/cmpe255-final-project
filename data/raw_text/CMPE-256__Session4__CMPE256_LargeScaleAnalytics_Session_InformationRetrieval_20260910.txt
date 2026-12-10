@@ -1,0 +1,1187 @@
+  CMPE 256 – Recommender Systems
+
+
+
+
+Chandrasekar Vuppalapati
+Professor, MS Software Engineering – Data Science,
+Department of Computer Engineering, San Jose State
+University.
+                                                                                                             1
+                Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                      Computer Engineering, San Jose State University.                             09/10/2028
+                                                      Class Roadmap
+                                                                                                                                     09/24
+        08/20                     08/27                   09/03                         09/10                       09/17                                        10/08
+                                                                                                                                     10/01
+
+
+
+                             •Content based                                      • Recommendation
+                             Recommender Systems   • Scale Information                                                             • Information Retrieval
+                                                                                 Systems                      • Recommendation     • Link Analysis
+• Introduction to CMPE 256   •Sucture, Semi        Retrieval Architectures
+                                                   •RAG
+                                                                                 • Content Based              Systems              • Web Searching                   Mid-term
+                             Structure, and                                      • Collaborative              • Association Rule
+                                                   •KAG                                                                            • Rank Analysis
+                             Unstructured Data                                   • Matrix Factorization
+
+
+
+
+                             Due - Team            Due - Team
+                             formation &                                        Due - Team
+                                                   based research               Project Topic
+                             name to be            paper topic
+                             provided
+                                                                                                                                                                     Midterm
+                                                   Goal: IEEE
+                             Team size: 3          Submission
+
+
+                                                                                                           Pop-
+                                                                                                          Quizzes
+
+                                                                                                                                                                                  2
+                                                            Chandrasekar Vuppalapati, Professor, MS Software Engineering,                            CMPE 256 – Recommender Systems
+                                                                  Computer Engineering, San Jose State University.                                                      09/11/2025
+                                                     Class Roadmap
+                                                                                                                                                11/19
+       10/15                      10/22                  10/29                       11/05                           11/12                                            12/03
+                                                                                                                                                11/26
+
+
+
+• AI agent orchestration &                        • Audio and Video
+                             • Time Series Data                                • Streaming Architecture      •Big Data Processing to   •Hyper parameters Auto
+Development of               Mining & TimeGPT
+                                                  Modalities Signal Mining
+                                                                               & Universal Edge Device       Edge Devices
+                                                                                                                                                                      Project
+                                                  and Recommender                                                                      Machine Learning
+Autonomous Agent             Models                                            Recommender Systems                                                                 presentations
+                                                  Systems                                                                              Framework
+Systems
+
+
+
+
+                                                                                                                                         Thanksgiving
+                                                                                                                                                                     Due –
+                             Use Case –                Use Case –                   Use Case –                   Use Case –              Holiday                     provide
+                             Healthcare                Chatbots                     Cyber Security               Retail Sector                                       project
+                                                                                                                                                                     deployment
+                                                                                                                                                                     link
+
+
+
+                                                                                                                                                                        12/10
+                                   Pop-                                                                                                                                 Final
+                                  Quizzes                                                                                                                               Exam
+
+
+
+                                                                                                                                                                                   3
+                                                           Chandrasekar Vuppalapati, Professor, MS Software Engineering,                              CMPE 256 – Recommender Systems
+                                                                 Computer Engineering, San Jose State University.                                                        09/11/2025
+                                Agenda
+
+1. Information Retrieval
+2. Case Study
+3. Information Retrieval Models
+
+
+
+
+                                                                                                                4
+                   Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                         Computer Engineering, San Jose State University.                             09/11/2025
+                                http://acuityads.com/
+
+                                                                                                                                                                       5
+Source: http://acuityads.com/
+                 Source:http://harthur.github.io/txjs-slides/
+                                                                Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 297 - Web UI Design and Development
+                                                                      Computer Engineering, San Jose State University.                                         9/10/2026
+                              Information Retrieval
+
+
+
+                                                                                                                                                          6
+                                                             Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets”                                                             CMPE 256 – Recommender Systems
+                                                                       Computer Engineering, San Jose State University.                         09/10/2026
+ Information Retrieval (IR)
+There is a huge quantity of text, audio, video, and other documents available on the
+Internet, on about any subject. Users need to be able to find relevant information to satisfy their
+particular information needs. There are two ways of searching for information: to use a search
+engines or to browse directories organized by categories (such as Yahoo Directories). There is
+still a large part of the Internet that is not accessible (for example private databases and intranets).
+
+
+Information retrieval (IR) is the task of representing, storing, organizing, and offering
+access to information items. IR is different from data retrieval, which is about finding precise
+data in databases with a given structure. In IR systems, the information is not structured, it is
+contained in free form in text (webpages or other documents) or in multimedia content.
+
+
+
+
+         Information retrieval vs. Data retrieval ?
+
+
+          Source: Web Data Mining: Exploring Hyperlinks, Contents, and Usage Data by Bing Liu
+                                                                                                                                                   7
+                                                      Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                            Computer Engineering, San Jose State University.                             09/10/2026
+ Information Retrieval (IR)
+Information retrieval (IR) is the study of helping users to find information that matches their information
+needs. Technically, IR studies the acquisition, organization, storage, retrieval, and distribution of
+information. Historically, IR is about document retrieval, emphasizing document as the basic unit.
+
+
+
+
+ A general IR
+ system
+ architecture
+
+
+
+
+          Source: Web Data Mining: Exploring Hyperlinks, Contents, and Usage Data by Bing Liu
+                                                                                                                                                   8
+                                                      Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                            Computer Engineering, San Jose State University.                             09/10/2026
+The simplified architecture of a search engine
+
+
+
+
+   Source: http://www.site.uottawa.ca/~diana/csi4107/IR_draft.pdf
+                                                                                                                                             9
+                                                Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                      Computer Engineering, San Jose State University.                             09/10/2026
+Web Crawling
+
+
+
+
+   Source: http://www.site.uottawa.ca/~diana/csi4107/IR_draft.pdf
+                                                                                                                                            10
+                                                Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                      Computer Engineering, San Jose State University.                             09/10/2026
+ Web Crawling
+Web crawlers, also known as spiders or robots, have the task to collect webpages to build the
+text collection for the IR system. The text is extracted from the HTML code of the webpages.
+Some information related to the HTML format may be stored too. For example, text in headings
+or in bold font can be given higher weight than the rest of the text.
+
+A crawler starts with one or more http addresses (a set of root URLs), and follows all the
+links on these pages recursively, to find additional pages. It can proceed by depth-first searching
+(follow the first link in a page and all the links in the new pages that it leads to, then come back
+to follow the rest of the links in the current page) or by breadth-first searching (follow all the
+links in the page for one step, then the links in the pages they point to, for one step, etc.).
+
+
+
+
+       Source:
+       http://www.site.uotta
+       wa.ca/~diana/csi410
+       7/IR_draft.pdf
+
+
+
+
+                                                                                                                                    11
+                                        Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                              Computer Engineering, San Jose State University.                             09/10/2026
+ Depth First
+Follow the first link in a page and all the links in the new pages that it leads to, then come back
+to follow the rest of the links in the current page
+
+
+
+
+          Source: http://www.site.uottawa.ca/~diana/csi4107/IR_draft.pdf                                                                            12
+                                                        Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+          http://blog.semantics3.com/                         Computer Engineering, San Jose State University.                             09/10/2026
+ Breadth First
+Breadth-first has the advantage that it explores uniformly outward from the root page but
+requires memory to store all the links waiting to be traversed on the previous level (exponential
+in the depth of the links structure). It is the standard spidering method.
+
+
+
+
+          Source: http://www.site.uottawa.ca/~diana/csi4107/IR_draft.pdf                                                                            13
+                                                        Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+          http://blog.semantics3.com/                         Computer Engineering, San Jose State University.                             09/10/2026
+ Web Crawling
+It is the standard spidering method.
+
+
+
+
+         Source: http://www.site.uottawa.ca/~diana/csi4107/IR_draft.pdf                                                                            14
+                                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+         http://blog.semantics3.com/                         Computer Engineering, San Jose State University.                             09/10/2026
+ Web Crawling
+Depth-first requires less memory (linear in depth) but it might get “lost” pursuing a single thread. Both
+strategies can be easily implemented using a queue of links (URLs) to be visited next. How new links are
+added to the queue determines the search strategy. FIFO (first in first out, append to end of the queue)
+gives breadth-first search. LIFO (last in first out, add to front of queue) gives depth-first search.
+Heuristically ordering the queue gives a “focused crawler” that directs its search towards “interesting”
+pages. A spider needs to avoid visiting the same pages again when the links are circular; it needs to keep
+track of pages that were already visited.
+
+                                         DEPTH-FIRST VS. BREADTH-FIRST
+
+             depth-first goes off into one branch until it
+                 reaches a leaf node
+                     not good if the goal node is on another branch
+                     neither complete nor optimal
+                     uses much less space than breadth-first
+                            much fewer visited nodes to keep track of
+                            smaller fringe
+
+
+
+             breadth-first is more careful by checking
+                 all alternatives
+                      complete and optimal
+                      very memory-intensive
+          Source: http://www.site.uottawa.ca/~diana/csi4107/IR_draft.pdf
+                                                                                                                                                  15
+                                                      Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                            Computer Engineering, San Jose State University.                             09/10/2026
+ Web Crawling
+To extract links from a webpage in order to collect candidate links to follow, HTML
+hyperlink fields are parsed. Here are two examples of hyperlinks:
+
+<a href=“https://cmpe.sjsu.edu/ ”>
+<frame src=“site-index.html”>
+
+If the URL is not specified, like in the last example, the link is relative to the current base URL.
+If a file name is not specified, a default name is used (such as index.hml). The links are put into
+canonical form: the ending slash is removed, if there is one; internal references within the same
+page are removed, etc. Once the pages are collected, the text is extracted from the HTML
+documents, to be processed by the IR system.
+
+
+Robot exclusion protocols are used to prevent certain sites or webpages from being
+indexed by Web crawlers. Web sites and pages can specify that robots should not crawl or index
+certain areas, by using the Robots Exclusion Protocol or the robots meta tag. The second one is
+newer and less well-adopted than the first one. These standards are conventions to be followed
+by “good robots”. They cannot be enforced, but companies have been prosecuted for
+“disobeying” these conventions and “trespassing” on private cyberspace.
+
+
+
+          Source: http://www.site.uottawa.ca/~diana/csi4107/IR_draft.pdf
+                                                                                                                                                   16
+                                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                             Computer Engineering, San Jose State University.                             09/10/2026
+HTML
+What is HTML?
+
+
+HTML is the language for describing the structure of Web pages. HTML gives authors the
+means to:
+• Publish online documents with headings, text, tables, lists, photos, etc.
+• Retrieve online information via hypertext links, at the click of a button.
+• Design forms for conducting transactions with remote services, for use in searching for
+  information, making reservations, ordering products, etc.
+• Include spread-sheets, video clips, sound clips, and other applications directly in their
+  documents.
+
+With HTML, authors describe the structure of pages using markup. The elements of the
+language label pieces of content such as “paragraph,” “list,” “table,” and so on.
+
+
+         Source: http://www.w3.org/standards/webdesign/htmlcss#whathtml
+
+
+
+
+                                                                                                                                               17
+                                                   Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Web And Data Mining
+                                                         Computer Engineering, San Jose State University.                             10/13/2022
+History
+
+The HyperText Markup Language (HTML) is the publishing language of the World Wide Web.
+The first version of HTML was described by Tim Berners-Lee in late 1991. For its first five
+years (1990-1995), HTML went through a number of revisions and experienced a number of
+extensions, primarily hosted first at CERN, and then at the IETF.
+With the creation of the W3C, HTML's development changed venue again. A first abortive
+attempt at extending HTML in 1995 known as HTML 3.0 then made way to a more pragmatic
+approach known as HTML 3.2, which was completed in 1997. HTML4 followed, reaching
+completion in 1998.
+
+
+
+                        Version                                                  Published year
+                        HTML+                                                    1993
+                        HTML2.0                                                  1995
+                        HTML3.2                                                  1997
+                        HTML4.01                                                 1999
+        Source: http://www.w3.org/wiki/HTML/Training/What_is_HTML%3F                                                                         18
+                                                 Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Web And Data Mining
+                                                       Computer Engineering, San Jose State University.                             10/13/2022
+HTML File
+ 1
+<!doctype   html>
+<html lang="en"> 2
+<head> 3                                                                                                   The DOCTYPE must be specified, and be top in
+                                                                                                           the HTML document. That is, the DOCTYPE
+ <meta charset="utf-8">                                                                                    exists before the <html> start tag.
+                                                                                                           The DOCTYPE declaration is <!DOCTYPE html>
+ <title>Sample Web page</title> 4                                                                          and is case-insensitive in the HTML syntax.
+  <script src=“sample.js”> </script>
+</head> 5
+<body>
+ <p>Hello!</p>
+</body>
+</html>
+    3
+        The head element represents a collection of metadata for the Document.
+        •The <head> ... </head> contains the title, and information on style sheets and
+        scripts.
+        •Contents in the head tag are not displayed on a Web browser.
+          Source: http://www.w3.org/wiki/HTML/Training/Tag_syntax                                                                                                 19
+                                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,                     CMPE 256 – Web And Data Mining
+                                                          Computer Engineering, San Jose State University.                                               10/13/2022
+Pre-defined Meta Data
+    Metadata Name                                                                   Description
+    application name                                                                The name of the web application that
+                                                                                    the current page is part of
+    author                                                                          The name of the author of the current
+                                                                                    page
+    description                                                                     A description of the current page
+    generator                                                                       The name of the software that
+                                                                                    generated the HTML (this is usually
+                                                                                    used when
+                                                                                    using some kind of server framework to
+                                                                                    generate HTML pages, such as Ruby
+                                                                                    on Rails, ASP.NET, etc.)
+    keywords                                                                        A set of comma-separated strings that
+                                                                                    describe the content of the page
+
+
+
+     Source: http://www.w3.org/wiki/HTML/Training/Tag_syntax                                                                                20
+                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,    CMPE 256 – Largescale Analytics
+                                                     Computer Engineering, San Jose State University.                             10/26/2021
+  SEO
+
+                                                                                            21
+Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+      Computer Engineering, San Jose State University.                             09/10/2026
+ What is Search Engine Optimization and why
+ should I care about it?
+What is Search Engine Optimization?
+Search Engine Optimization (SEO) is the process of improving internal and external aspects of a website, or
+Web page, to increase its organic visibility for search engines. SEO involves editing the website's HTML code
+and content to make it more search engine friendly, and then promoting the site to increase its relevance on
+the Web.
+
+Once search engines are alerted to your website's presence, they scan the code and content of your site and
+index the information. Search engines analyze the website content to determine when and where your
+website displays on a search-engine result page.
+
+The page content (text displaying on a Web page) should be inviting, comprehensive, and — within
+reasonable limits — contain as many of the site's keywords as possible.
+
+Some search engines, including Google®, pay particular attention to the number of websites linking to your
+website when determining the importance and ranking of your site. These external links are called back
+links.
+
+
+
+
+          Source: https://support.godaddy.com/help/article/6622/what-is-search-engine-optimization-and-why-should-i-care-about-it
+                                                                                                                                                          22
+                                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,          CMPE 256 – Recommender Systems
+                                                             Computer Engineering, San Jose State University.                                    09/10/2026
+ What is Search Engine Optimization and why
+ should I care about it?
+Why should I care about SEO?
+You've heard the phrase "Location, location, location!" and its importance when shopping for business real
+estate. The same applies to the placement of your website on search engine result pages. According to
+research, the higher your site is listed as a search result, the more traffic you're going to get.
+
+Quality traffic means increased revenue and more publicity. Search engine traffic can lead to an
+organization’s success or failure.
+
+The goal of SEO is to land your website in the top few pages of search engine’s results page. This is not easy.
+It takes a lot of time and constant tweaking to increase your search engine rankings.
+
+To assist you with the process, Search Engine Visibility guides you through optimizing your website for
+search engine inclusion. Search Engine Visibility analyzes your site by applying various rules based on what
+search engines see when they visit your site. Search Engine Visibility reports the results of the analysis, and
+suggests measures you can take to improve the optimization of your site.
+
+
+
+
+          Source: https://support.godaddy.com/help/article/6622/what-is-search-engine-optimization-and-why-should-i-care-about-it
+                                                                                                                                                          23
+                                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,          CMPE 256 – Recommender Systems
+                                                             Computer Engineering, San Jose State University.                                    09/10/2026
+    Search Engine Visibility FAQ
+
+•   How does Search Engine Visibility help me optimize my site?
+•   Will my website be ranked high in search engines if I use Search Engine Visibility?
+•   Can I Pay to Guarantee a Search Engine Listing?
+•   What are keywords and why do I need them?
+•   How often should I submit my sitemap?
+•   What's the difference between robots.txt and Meta Tags?
+•   Does Search Engine Visibility optimize my site for me?
+
+
+
+
+          Source: https://support.godaddy.com/help/article/6622/what-is-search-engine-optimization-and-why-should-i-care-about-it
+                                                                                                                                                          24
+                                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,          CMPE 256 – Recommender Systems
+                                                             Computer Engineering, San Jose State University.                                    09/10/2026
+                                                                                            25
+Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+      Computer Engineering, San Jose State University.                             09/10/2026
+ Keeping Spidered Pages Up-to-Date
+The Web is very dynamic: there are many new pages, updated pages, deleted pages, etc. A
+search engine needs to periodically check spidered pages for updates and deletions. A spider
+could look in the HTML head information (e.g. meta tags on the last update) to determine if the
+page has changed, and only reload the entire the page if needed. It could track how often each
+page is updated and preferentially return to pages which are historically more dynamic. It could
+preferentially update pages that are accessed more often to optimize the freshness of popular
+pages.
+
+
+
+
+          Source: http://www.site.uottawa.ca/~diana/csi4107/IR_draft.pdf
+                                                                                                                                                   26
+                                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                             Computer Engineering, San Jose State University.                             09/10/2026
+Search Engines
+
+
+
+
+   Source: http://www.site.uottawa.ca/~diana/csi4107/IR_draft.pdf
+                                                                                                                                            27
+                                                Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                      Computer Engineering, San Jose State University.                             09/10/2026
+Search Engines
+
+
+
+
+   Source: http://www.site.uottawa.ca/~diana/csi4107/IR_draft.pdf
+                                                                                                                                            28
+                                                Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                      Computer Engineering, San Jose State University.                             09/10/2026
+Search Engines
+
+
+
+
+   Source: http://www.site.uottawa.ca/~diana/csi4107/IR_draft.pdf
+                                                                                                                                            29
+                                                Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                      Computer Engineering, San Jose State University.                             09/10/2026
+Google Architecture Overview
+
+
+
+
+Source:
+http://infolab.stanford.
+edu/~backrub/google.
+html by Sergey Brin
+and Lawrence Page
+
+
+
+
+                                                                                                                       30
+                           Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                 Computer Engineering, San Jose State University.                             09/10/2026
+    Google Architecture Overview
+Most of Google is implemented in C or C++ for efficiency and can run in either Solaris or Linux.
+
+•   In Google, the web crawling (downloading of web pages) is done by several distributed crawlers.
+•   There is a URLserver that sends lists of URLs to be fetched to the crawlers. The web pages that are
+    fetched are then sent to the storeserver.
+•   The storeserver then compresses and stores the web pages into a repository. Every web page has an
+    associated ID number called a docID which is assigned whenever a new URL is parsed out of a web page.
+    The indexing function is performed by the indexer and the sorter.
+
+
+
+
+                                                                                                                    docID
+
+
+
+
+          Source: http://infolab.stanford.edu/~backrub/google.html by Sergey Brin and Lawrence Page
+                                                                                                                                                        31
+                                                        Chandrasekar Vuppalapati, Professor, MS Software Engineering,       CMPE 256 – Recommender Systems
+                                                              Computer Engineering, San Jose State University.                                 09/10/2026
+    Google Architecture Overview
+•   The indexer performs a number of functions. It reads the repository, uncompresses the documents, and
+    parses them. Each document is converted into a set of word occurrences called hits. The hits record the
+    word, position in document, an approximation of font size, and capitalization.
+
+
+
+
+          Source: http://infolab.stanford.edu/~backrub/google.html by Sergey Brin and Lawrence Page
+                                                                                                                                                    32
+                                                        Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                              Computer Engineering, San Jose State University.                             09/10/2026
+    Google Architecture Overview
+•   The indexer distributes these hits into a set of "barrels", creating a partially sorted forward index. The
+    indexer performs another important function. It parses out all the links in every web page and stores
+    important information about them in an anchors file. This file contains enough information to determine
+    where each link points from and to, and the text of the link.
+
+
+
+
+                                                                                                hits
+
+
+
+
+          Source: http://infolab.stanford.edu/~backrub/google.html by Sergey Brin and Lawrence Page
+                                                                                                                                                    33
+                                                        Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                              Computer Engineering, San Jose State University.                             09/10/2026
+    Google Architecture Overview
+•   The URLresolver reads the anchors file and converts relative URLs into absolute URLs and in turn into
+    docIDs. It puts the anchor text into the forward index, associated with the docID that the anchor points
+    to. It also generates a database of links which are pairs of docIDs. The links database is used to compute
+    PageRanks for all the documents.
+
+
+
+
+          Source: http://infolab.stanford.edu/~backrub/google.html by Sergey Brin and Lawrence Page
+                                                                                                                                                    34
+                                                        Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                              Computer Engineering, San Jose State University.                             09/10/2026
+Google Architecture Repository Data Structure
+
+
+
+
+    Source: http://infolab.stanford.edu/~backrub/google.html by Sergey Brin and Lawrence Page
+                                                                                                                                              35
+                                                  Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                        Computer Engineering, San Jose State University.                             09/10/2026
+Forward and Reverse Indexes and the
+Lexicon
+
+
+
+
+   Source: http://infolab.stanford.edu/~backrub/google.html by Sergey Brin and Lawrence Page
+                                                                                                                                             36
+                                                 Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                       Computer Engineering, San Jose State University.                             09/10/2026
+       Case Study
+
+
+
+
+                                                                                            37
+Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+      Computer Engineering, San Jose State University.                             09/10/2026
+Google Architecture Overview
+
+
+
+
+   Source: http://infolab.stanford.edu/~backrub/google.html
+                                                                                                                                             38
+                                                 Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                       Computer Engineering, San Jose State University.                             09/10/2026
+ Common Crawl
+Common Crawl Foundation is a California 501(c)(3) registered non-profit founded by Gil Elbaz with the
+goal of democratizing access to web information by producing and maintaining an open repository of web
+crawl data that is universally accessible and analyzable.
+As the largest and most diverse collection of information in human history, the web grants us tremendous
+insight if we can only understand it better. For example, web crawl data can be used to spot trends and
+identify patterns in politics, economics, health, popular culture and many other aspects of life. It provides
+an immensely rich corpus for scientific research, technological advancement, and innovative new
+businesses. It is crucial for our information-based society that the web be openly accessible to anyone
+who desires to utilize it.
+We strive to be transparent in all of our operations and we support nofollow and robots.txt. For more
+information about the ccBot, please see FAQ. For more information on Common Crawl data and how to
+access it, please see Data. For access to our open source code, please see our GitHub repository.
+
+
+
+
+          Source: http://commoncrawl.org/
+                                                                                                                                        39
+                                            Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                  Computer Engineering, San Jose State University.                             09/10/2026
+Google Architecture Overview
+
+                                                                                                                 http://commoncrawl.org/
+
+
+
+
+   Source: http://infolab.stanford.edu/~backrub/google.html
+                                                                                                                                                     40
+                                                 Chandrasekar Vuppalapati, Professor, MS Software Engineering,           CMPE 256 – Recommender Systems
+                                                       Computer Engineering, San Jose State University.                                     09/10/2026
+Google Architecture Overview
+
+
+
+
+   Source: http://infolab.stanford.edu/~backrub/google.html
+                                                                                                                                             41
+                                                 Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                       Computer Engineering, San Jose State University.                             09/10/2026
+ Semantic S3
+Semantics3 aims to organize the world's e-commerce data. Having gathered billions of prices, tens of
+millions of products and thousands of merchants, we're well underway. Our goal is to curate every price
+and every product on the entire web in our database and become the default destination for all product
+and pricing information.
+
+Semantics3 was founded in 2012 with the aim of making structured data from across the web easily
+accessible to all. We specialize in crawling, curating and merging data at scale from a variety of sources.
+This data is indexed along several dimensions and made available for developers to harness and innovate
+upon by means of an API. Our primary offering is our Products Data API. With this API, developers can
+track prices across a variety of products, easily build shopping comparison engines, enrich e-commerce
+stores with rich metadata and more.
+We subscribe to the philosophy that more data beats fancy algorithms and aim to help businesses tap into
+the large amounts of structured data available on the web.
+
+
+
+
+          Source: http://infolab.stanford.edu/~backrub/google.html
+                                                                                                                                                    42
+                                                        Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                              Computer Engineering, San Jose State University.                             09/10/2026
+Semantic S3
+
+
+
+
+                                    Information Retrieval
+
+
+
+
+   Source: http://infolab.stanford.edu/~backrub/google.html
+                                                                                                                                             43
+                                                 Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                       Computer Engineering, San Jose State University.                             09/10/2026
+ Information Retrieval (IR)
+Following figure presents a more detailed view of the architecture of an IR system.
+Text Operations are used to preprocess the documents collections and to extract index words.
+• The indexing module constructs an inverted index from words to document pointers.
+• The searching module retrieves documents that contain given query words, using the inverted index.
+• The ranking module scores all the retrieved documents according to a relevance metric.
+• The user interface manages interaction with the user: the input of the query and the output of the
+    ranked documents, including the visualization of results.
+• The query operations can transform the query in order to improve retrieval (query expansion using
+    synonyms from a thesaurus, query transformation using relevance feedback).
+
+
+
+
+         Source: http://www.site.uottawa.ca/~diana/csi4107/IR_draft.pdf
+                                                                                                                                                  44
+                                                      Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                            Computer Engineering, San Jose State University.                             09/10/2026
+ Preprocessing the document collection
+There are several preprocessing steps needed to prepare the document collection for the IR task.
+• The first step is to filter out unwanted characters and markup (e.g. HTML tags, punctuation,
+numbers, etc.).
+• Then the text needs to be broken into tokens (keywords) by using as delimiters white space and
+   punctuation characters. This it not quite as straightforward as it seems, since words in texts are not
+   always clearly delimited (for example, if the text is You can’t do this, you can consider the apostrophe as
+   a word separator to get two words can and t, or ignore it as separator and consider one word can’t, or
+   expand the contacted form into two words can and not and use the white space as separator).
+• The keywords can be used as they are, or they can be transformed into a base form, for example nouns
+   in the singular form, verbs in the infinitive form, etc. (e.g., books becomes book,talked becomes talk).
+• A common approach is to stem the tokens to “stem” forms. For example, computational becomes
+   comput and computing becomes comput. Stemming the terms before building the inverted index has
+   the advantage that it reduces the size of the index, and allows for retrieval of webpages with various
+   inflected forms of a word (for example, when searching for webpages with the word computation, the
+   results will include webpages with computations and computing).
+• Stemming is easier to do than computing base forms, because stemmers remove suffixes, without
+   needing a full dictionary of words in a language. A popular and fast stemmer is Porter’s stemmer
+
+
+
+
+          Source: http://www.site.uottawa.ca/~diana/csi4107/IR_draft.pdf
+                                                                                                                                                   45
+                                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                             Computer Engineering, San Jose State University.                             09/10/2026
+ Preprocessing the document collection
+• Another useful preprocessing step is to remove very frequent words that appear in most
+of the documents and do not bear any meaningful content. They are called stopwords (e.g., a,
+the, it, of, could, etc.). An example of stopwords list can be found at:
+http://www.lextek.com/manuals/onix/stopwords1.html
+
+Important phrases composed of two or more words could also be detected to be used as
+keywords (possibly using a domain specific dictionary, or using a statistical method for
+analyzing the text collection in order to detect sequences of words that appear together very
+often).
+Now the text is ready for the next step, building the inverted index that stores for each
+keyword a list of documents that contain it, in order to allow for fast access during the retrieval
+step.
+
+
+
+
+          Source: http://www.site.uottawa.ca/~diana/csi4107/IR_draft.pdf
+                                                                                                                                                   46
+                                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                             Computer Engineering, San Jose State University.                             09/10/2026
+               http://www.eecis.udel.edu/~trnka/CISC889-
+               11S/lectures/dan-porters.pdf
+
+
+Source: http://www.site.uottawa.ca/~diana/csi4107/IR_draft.pdf
+                                                                                                                                         47
+                                             Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                   Computer Engineering, San Jose State University.                             09/10/2026
+http://www.eecis.udel.edu/~trnka/CISC889-
+11S/lectures/dan-porters.pdf
+                Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                 48
+                                                                                     CMPE 256 – Recommender Systems
+                                  Computer Engineering, San Jose State University.                      09/10/2026
+http://www.eecis.udel.edu/~trnka/CISC889-
+11S/lectures/dan-porters.pdf
+                Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                 49
+                                                                                     CMPE 256 – Recommender Systems
+                                  Computer Engineering, San Jose State University.                      09/10/2026
+http://www.eecis.udel.edu/~trnka/CISC889-
+11S/lectures/dan-porters.pdf
+                Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                 50
+                                                                                     CMPE 256 – Recommender Systems
+                                  Computer Engineering, San Jose State University.                      09/10/2026
+http://www.eecis.udel.edu/~trnka/CISC889-
+11S/lectures/dan-porters.pdf
+                Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                 51
+                                                                                     CMPE 256 – Recommender Systems
+                                  Computer Engineering, San Jose State University.                      09/10/2026
+http://www.eecis.udel.edu/~trnka/CISC889-
+11S/lectures/dan-porters.pdf
+                Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                 52
+                                                                                     CMPE 256 – Recommender Systems
+                                  Computer Engineering, San Jose State University.                      09/10/2026
+http://www.eecis.udel.edu/~trnka/CISC889-
+11S/lectures/dan-porters.pdf
+                Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                 53
+                                                                                     CMPE 256 – Recommender Systems
+                                  Computer Engineering, San Jose State University.                      09/10/2026
+http://www.eecis.udel.edu/~trnka/CISC889-
+11S/lectures/dan-porters.pdf
+                Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                 54
+                                                                                     CMPE 256 – Recommender Systems
+                                  Computer Engineering, San Jose State University.                      09/10/2026
+http://www.eecis.udel.edu/~trnka/CISC889-
+11S/lectures/dan-porters.pdf
+                Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                 55
+                                                                                     CMPE 256 – Recommender Systems
+                                  Computer Engineering, San Jose State University.                      09/10/2026
+                                         User Web Queries
+
+
+
+                                                                                                                                                         56
+                                                             Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+Source: J. Ullman and A. Rajamaran for “Mining Massive Datasets”                                                             CMPE 256 – Recommender Systems
+                                                                       Computer Engineering, San Jose State University.                         09/10/2026
+Types of Queries
+A user query represents the user’s information needs, which is in one of the following forms:
+
+
+                                            Keyword Queries
+                                              Boolean Queries
+                                                Phrase Queries
+                                           Proximity Queries
+                                  Full Document Queries
+
+                          Natural Language Questions
+        Source: Web Data Mining: Exploring Hyperlinks, Contents, and Usage Data by Bing Liu
+                                                                                                                                                57
+                                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                          Computer Engineering, San Jose State University.                             09/10/2026
+ Keyword Queries
+The user expresses his/her information needs with a list of (at least one) keywords (or terms) aiming to find
+documents that contain some (at least one) or all the query terms. The terms in the list are assumed to be
+connected with a “soft” version of the logical AND. For example, if one is interested in finding information
+about Web mining, one may issue the query ‘Web mining’ to an IR or search engine system. ‘Web mining’ is
+retreated as ‘Web AND mining’. The retrieval system then finds those likely relevant documents and ranks
+them suitably to present to the user.
+
+
+
+
+          Source: Web Data Mining: Exploring Hyperlinks, Contents, and Usage Data by Bing Liu
+                                                                                                                                                  58
+                                                      Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                            Computer Engineering, San Jose State University.                             09/10/2026
+ Boolean Queries
+The user can use Boolean operators, AND, OR, and NOT to construct complex queries. Thus, such queries
+consist of terms and Boolean operators. For example, ‘data OR Web’ is a Boolean
+query, which requests documents that contain the word ‘data’ or ‘Web. A page is returned for a Boolean
+query if the query is logically true in the page (i.e., exact match). Although one can write complex Boolean
+queries using the three operators, users seldom write such queries. Search engines usually support a
+restricted version of Boolean queries.
+
+                                 (((Data Or Analytics) and real-time streaming)) and IoT)
+
+
+
+
+                                                                                                                                             59
+          Source: Web Data Mining: Exploring Hyperlinks, Contents,Vuppalapati,
+                                                      Chandrasekar and UsageProfessor,
+                                                                               Data byMS
+                                                                                       Bing  Liu Engineering,
+                                                                                         Software                CMPE 256 – Recommender Systems
+                                                              Computer Engineering, San Jose State University.                      09/10/2026
+ Phrase Queries
+Such a query consists of a sequence of words that makes up a phrase. Each returned document must
+contain at least one instance of the phrase. In a search engine, a phrase query is normally
+enclosed with double quotes. For example, one can issue the following phrase query (including the double
+quotes), “Web mining techniques and applications” to find documents that contain the exact phrase.
+
+
+
+
+  "real-time
+  streaming
+   and IoT"
+
+
+
+
+                                                                                                                                                   60
+      Source: Web Data Mining: Exploring Hyperlinks,   Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+      Contents, and Usage Data by Bing Liu                   Computer Engineering, San Jose State University.                             09/10/2026
+ Proximity Queries
+The proximity query is a relaxed version of the phrase query and can be a combination of terms and
+phrases. Proximity queries seek the query terms within close proximity to each other. The closeness is used
+as a factor in ranking the returned documents or pages. For example, a document that contains all query
+terms close together is considered more relevant than a page in which the query terms are far apart. Some
+systems allow the user to specify the maximum allowed
+distance between the query terms. Most search engines consider both term proximity and term ordering in
+retrieval.
+                                                                          real-time streaming near IoT
+
+
+
+
+                                                                                                                                                   61
+      Source: Web Data Mining: Exploring Hyperlinks,   Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+      Contents, and Usage Data by Bing Liu                   Computer Engineering, San Jose State University.                             09/10/2026
+ Full document Queries
+When the query is a full document, the user wants to find other documents that are similar to the query
+document. Some search engines (e.g., Google) allow the user to issue such a query
+by providing the URL of a query page. Additionally, in the returned results of a search engine, each snippet
+may have a link called “more like this” or “similar pages.” When the user clicks on the link, a set of pages
+similar to the page in the snippet is returned.
+
+
+
+
+                                                                                                                                                   62
+      Source: Web Data Mining: Exploring Hyperlinks,   Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+      Contents, and Usage Data by Bing Liu                   Computer Engineering, San Jose State University.                             09/10/2026
+ Natural language Questions
+This is the most complex case, and also the ideal case. The user expresses his/her information need as a
+natural language question. The system then finds the answer. However, such
+queries are still hard to handle due to the difficulty of natural language understanding. Nevertheless, this is
+an active research area, called question answering. Some search systems are starting to provide question
+answering services on some specific types of questions, e.g., definition questions, which ask for definitions
+of technical terms.
+
+
+
+
+                                                                                                                                                   63
+      Source: Web Data Mining: Exploring Hyperlinks,   Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+      Contents, and Usage Data by Bing Liu                   Computer Engineering, San Jose State University.                             09/10/2026
+Information Retrieval Models
+
+
+
+
+                                                                                                   64
+       Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+             Computer Engineering, San Jose State University.                             09/10/2026
+ Information Retrieval Models
+An IR model governs how a document and a query are represented and how the relevance of a document
+to a user query is defined. There are four main IR models:
+• Boolean model,
+• vector space model,
+• language model and
+• probabilistic model.
+
+The most commonly used models in IR systems and on the Web are the first three models.
+
+Given a collection of documents D, let V = {t1, t2, ...,t|V|} be the set of distinctive terms in the collection,
+where ti is a term. The set V is usually called the vocabulary of the collection, and |V| is its size, i.e., the
+number of terms in V. A weight wij > 0 is associated with each term ti of a document                     . For a
+term that does not appear in document dj, wij = 0.
+
+Each document dj is thus represented with a term vector,
+
+where each weight wij corresponds to the term and           quantifies the level of importance of ti in
+document dj. The sequence of the components (or terms) in the vector is not significant.
+
+
+
+
+          Source: http://www.site.uottawa.ca/~diana/csi4107/IR_draft.pdf
+                                                                                                                                                   65
+                                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                             Computer Engineering, San Jose State University.                             09/10/2026
+ Boolean Model
+The Boolean model is the simplest to implement. A document is represented as a set of keywords.
+Queries are Boolean expressions of keywords, connected by AND, OR, and NOT, including the
+use of brackets to indicate the scope of these operators.
+
+For example, the query “all the hotels in Rio Brazil or Hilo Hawaii, but not Hilton” is typed by the user as:
+[[Rio & Brazil] | [Hilo & Hawaii]] & hotel & !Hilton]
+
+
+Document Representation: In the Boolean model, documents and queries are represented as sets of terms.
+That is, each term is only considered present or absent in a document. Using the vector representation of
+the document above, the weight                   of term ti in document dj is 1 if ti appears in document dj,
+and 0 otherwise, i.e.,
+
+
+
+
+          Source: http://www.site.uottawa.ca/~diana/csi4107/IR_draft.pdf
+                                                                                                                                                   66
+                                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                             Computer Engineering, San Jose State University.                             09/10/2026
+ Boolean Model
+Boolean Queries: query terms are combined logically using the Boolean operators AND, OR, and NOT,
+which have their usual semantics in logic. Thus, a Boolean query has a precise
+semantics. For instance, the query, ((x AND y) AND (NOT z)) says that a retrieved document must contain
+both the terms x and y but not z. As another example, the query expression (x OR y) means that at least one
+of these terms must be in each retrieved document. Here, we assume that x, y and z are terms. In general,
+they can be Boolean expressions themselves.
+
+
+Document Retrieval: Given a Boolean query, the system retrieves every document that makes the query
+logically true. Thus, the retrieval is based on the binary decision criterion, i.e., a document is either relevant
+or irrelevant. Intuitively, this is called exact match. There is no notion of partial match or ranking of the
+retrieved documents. This is one of the major disadvantages of the Boolean model, which often leads to
+poor retrieval results. It is quite clear that the frequency of terms and their proximity contribute significantly
+to the relevance of a document.
+
+
+
+                                                                                                                       Important
+
+
+
+
+          Source: http://www.site.uottawa.ca/~diana/csi4107/IR_draft.pdf
+                                                                                                                                                               67
+                                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,               CMPE 256 – Recommender Systems
+                                                             Computer Engineering, San Jose State University.                                         09/10/2026
+ Vector Space Model
+The vector space model of information retrieval is a very successful statistical method proposed
+by Salton (1989). It generates weighted term vectors for each document in the collection, and for
+the user query. Then the retrieval is based on the similarity between the query vector and
+document vectors. The output documents are ranked according to this similarity. The similarity
+is based on the occurrence frequencies of the keywords in the query and in the documents.
+
+Documentation Representation:
+A document in the vector space model is represented as a weight vector, in which each component weight
+is computed based on some variation of TF or TF-IDF scheme. The weight wij of term ti in document dj is no
+longer in {0, 1} as in the Boolean model, but can be any number.
+
+Term Frequency (TF) Scheme: In this method, the weight of a term ti in document dj is the number of times
+that ti appears in document dj, denoted by fij. Normalization may also be applied.
+The shortcoming of the TF scheme is that it does not consider the situation where a term appears in many
+documents of the collection. Such a term may not be discriminative.
+
+TF-IDF Scheme: This is the most well known weighting scheme, where TF still stands for the term frequency
+and IDF the inverse document frequency. There are several variations of this scheme. Here we only give the
+most basic one.
+                                                                                                                                  Important
+
+
+
+
+         Source: http://www.site.uottawa.ca/~diana/csi4107/IR_draft.pdf
+                                                                                                                                                  68
+                                                      Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                            Computer Engineering, San Jose State University.                             09/10/2026
+Vector Space Model
+
+
+
+
+   Source: http://www.site.uottawa.ca/~diana/csi4107/IR_draft.pdf
+                                                                                                                                            69
+                                                Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                      Computer Engineering, San Jose State University.                             09/10/2026
+Vector Space Model
+
+
+
+
+   Source: Web Data Mining: Exploring Hyperlinks, Contents, and Usage Data by Bing Liu
+                                                                                                                                           70
+                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                     Computer Engineering, San Jose State University.                             09/10/2026
+Vector Space Model
+
+
+
+
+   Source: Web Data Mining: Exploring Hyperlinks, Contents, and Usage Data by Bing Liu
+                                                                                                                                           71
+                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                     Computer Engineering, San Jose State University.                             09/10/2026
+              Graphic Representation
+Example:
+D1 = 2T1 + 3T2 + 5T3              T3
+D2 = 3T1 + 7T2 + T3
+Q = 0T1 + 0T2 + 2T3           5
+
+
+        D1 = 2T1+ 3T2 + 5T3
+
+                              Q = 0T1 + 0T2 + 2T3
+                                       2   3
+                                                                  T1
+  D2 = 3T1 + 7T2 + T3
+                                       • Is D1 or D2 more similar to Q?
+                                       • How to measure the degree of
+               7
+         T2                              similarity? Distance? Angle?
+                                         Projection?
+
+                                                                          72
+           Cosine Similarity Measure
+• Cosine similarity measures the cosine of                                t3
+   the angle between two vectors.
+• Inner product normalized by the vector                             
+   lengths.                             t                     D1
+                 dj q =  ( wij  wiq )
+                         •
+                                                                          Q
+ CosSim(dj, q) =                    i =1
+                                      t            t
+                                                                                   t1
+                 dj  q    wij   wiq
+                                              2           2
+
+
+                                     i =1         i =1
+
+
+                                                           t2        D2
+D1 = 2T1 + 3T2 + 5T3 CosSim(D1 , Q) = 10 / (4+9+25)(0+0+4) = 0.81
+D2 = 3T1 + 7T2 + 1T3 CosSim(D2 , Q) = 2 / (9+49+1)(0+0+4) = 0.13
+Q = 0T1 + 0T2 + 2T3
+
+D1 is 6 times better than D2 using cosine similarity but only 5 times better using
+inner product.
+
+                                                                                          73
+Example
+
+
+
+
+                                                                                                               (1,1,0)
+
+
+
+   Source: Web Data Mining: Exploring Hyperlinks, Contents, and Usage Data by Bing Liu
+                                                                                                                                                 74
+                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,         CMPE 256 – Recommender Systems
+                                                     Computer Engineering, San Jose State University.                                   09/10/2026
+Example
+
+
+
+
+   Source: Web Data Mining: Exploring Hyperlinks, Contents, and Usage Data by Bing Liu
+                                                                                                                                           75
+                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                     Computer Engineering, San Jose State University.                             09/10/2026
+                      Example (Deerwester)
+Query Vector (Human computer interface)   http://ttic.uchicago.edu/~dmcallester/course/lec8.ppt
+In Class Exercise (Graded)
+
+
+
+
+   • Is D1,D2 ,D3, or D4 more similar                         • Is D1,D2 ,D3, or D4 more similar
+     to Q1?                                                     to Q2?
+   • How to measure the degree of                             • How to measure the degree of
+     similarity? Distance? Angle?                               similarity? Distance? Angle?
+     Projection?                                                Projection?
+                                                                                                                        77
+                            Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                  Computer Engineering, San Jose State University.                             09/10/2026
+    Next Class
+•   Invested Index
+•   LSI
+•   IR Evaluation Method
+•   Web Search
+•   Meta Search
+
+
+
+
+          Source: Web Data Mining: Exploring Hyperlinks, Contents, and Usage Data by Bing Liu
+                                                                                                                                                  78
+                                                      Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                                            Computer Engineering, San Jose State University.                             09/10/2026
+References
+•    http://www.slideshare.net/mounialalmas/introduction-to-information-retrieval-models
+•   Language Models for Information Retrieval, http://nlp.stanford.edu/IR-book/pdf/12lmodel.pdf
+•   Information Retrieval Models,
+    http://www.ccs.neu.edu/home/ekanou/ISU535.09X2/Handouts/Review_Material/irmodels.pdf
+•   Introduction to Information Retrieval,
+    http://www.deri.ie/fileadmin/documents/teaching/tutorials/tutorial-ColmOriordan.pdf
+•   Information Retrieval on the Internet, http://www.site.uottawa.ca/~diana/csi4107/IR_draft.pdf
+•   IR, http://www.ccs.neu.edu/course/cs6200f13/cs6200-f13-2.pdf
+•   The Anatomy of a Large-Scale Hypertextual Web Search Engine,
+    http://infolab.stanford.edu/~backrub/google.html
+
+
+
+
+                                                                                                                                79
+                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                                          Computer Engineering, San Jose State University.                             09/10/2026
+

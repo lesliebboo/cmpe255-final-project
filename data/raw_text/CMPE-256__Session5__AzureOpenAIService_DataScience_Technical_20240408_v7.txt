@@ -1,0 +1,1248 @@
+Azure OpenAI Service
+ A day in the life of a Data Scientist
+
+Chandrasekar Vuppalapati
+Chandrasekar.Vuppalapati@microsoft.com
+
+April 08, 2024
+Learning objectives
+This set of slides will help understanding of:
+
+
+
+How can Data            A business use case      Implementation           How to leverage
+Scientists/             definition to build an   on small set             Azure Form Recognizer,
+Cloud Solution          enterprise document      of documents             Azure OpenAI
+Architects leverage     search and Passage       (NLP Research Papers),   models, and Azure Cache
+Azure OpenAI Service    based QnA                playing with the Azure   for Redis Enterprise
+to build PoCs                                    OpenAI studio, and
+                                                 leveraging the SDK
+Enterprise document search and Passage QnA
+
+Current state                                         Final state
+• Pharmaceutical companies have a large corpus of     • An AI powered end-to-end search solution that could
+  documents with information embedded on drug           be leveraged to extract meaningful information from
+  discovery process and historical experimentation      the document corpus based on the user query and
+                                                        provides crisp summarized results
+• In their drug discovery process, Scientists
+  read through these documents to find details        • A solution that expedites the drug discovery process
+  on historical experimentation
+                                                      • Shortens reading time for Scientists and
+• Missing an end-to-end solution that enables the       increases bandwidth for humans to focus
+  scientists to extract relevant information based      on more in-depth analysis
+  on their query
+                                                      • Improves the effectiveness of searching for information
+• The process is time-consuming and requires manual
+  labor—reducing the productivity of Scientists and
+  slowing the drug discovery process
+PoC on small set of NLP Research papers (in pdf)
+For PoC, Enterprise document search and Passage QnA solution is implemented for a small set of documents.
+
+The goal is to help user ask question related to a document and the solution will provide most
+similar chunks of text as Passage and enable the user to ask specific question from passage.
+
+Benefits of the solution when built Enterprise grade:
+• Less number of token transactions with Azure OpenAI models
+• Passage based on question answer
+• May reduce latency
+
+
+List of papers used for demonstration
+•   Attention is all you need
+•   BART
+•   BERT
+•   GPT3
+•   InstructGPT
+•   Sparrow
+Azure OpenAI Playground demo
+Enabling all skill levels to build prototypes easily and explore the art of possible
+      Azure OpenAI Playground demo
+      ChatGPT + Enterprise data with Azure OpenAI and Cognitive Search
+              GitHub - Azure-Samples/azure-search-openai-demo: A sample app for the Retrieval-Augmented Generation pattern running in Azure, using Azure
+              Cognitive Search for retrieval and Azure OpenAI large language models to power ChatGPT-style and Q&A experiences.
+
+
+
+
+Azure-Samples/azure-search-openai-demo: A sample app for the Retrieval-Augmented Generation pattern running in Azure, using Azure Cognitive Search for retrieval and Azure OpenAI large language models to power ChatGPT-style and Q&A experiences.
+(github.com)
+      Azure OpenAI Playground demo
+      Enterprise Azure OpenAI
+
+
+
+
+   https://github.com/Azure-Samples/openai-python-enterprise-logging
+
+Azure-Samples/azure-search-openai-demo: A sample app for the Retrieval-Augmented Generation pattern running in Azure, using Azure Cognitive Search for retrieval and Azure OpenAI large language models to power ChatGPT-style and Q&A experiences.
+(github.com)
+Architecture design to build the PoC
+
+       PDF OCR pipeline
+
+                                                                 Azure functions
+
+
+                                                                                      Web Application
+                                 Azure OpenAI
+                                    Service
+                                  Embeddings
+                                    model
+ Documents          Azure Form
+                    Recognizer
+                                                Azure Cache
+                                                  for Redis
+                                                (Enterprise)                             Power BI
+
+
+                                                               Azure OpenAI Service
+                                                               Prompt: Passage QnA
+Step-by-step process flow in the Jupyter Notebook
+                         Chunk text and                                           Prompt engineer
+     Extract text from                        Store           Vector similarity
+                            create                                                a passage based
+        documents                           embeddings            search
+                          embeddings                                                QnA solution
+
+
+
+
+Step-by-step process flow
+
+•   Use Form Recognizer to extract text from NLP papers
+•   Chunk the text and create embeddings using Azure OpenAI embeddings model
+•   Spin up Azure Cache for Redis (Enterprise) and store the embeddings
+•   Leverage vector Similarity feature of Cache for Redis to get top n similar chunks
+•   Take top n similar texts as a passage and prompt engineer into passage based QnA solution
+
+
+GitHub Repo: <will clean code, add to the GitHub repo, provide the link here>
+Considerations
+• Slides comprise of a business use case and demo implementation (PoC)
+
+• PoC implementation is not an enterprise grade
+
+• For this PoC, Azure Redis for Cache Enterprise version is used which is expensive
+
+• This PoC is devised for Enterprise Grade search and QnA scenarios
+
+• We can use any embeddings models based on the use case
+
+• Prompt engineering is the key
+  (Prompt engineering samples provided in the deck)
+
+• Playing with the parameters like temperature can help customize the result based
+  on the use case
+
+• Fine-tuning the models could also help
+Document Clustering, and Cluster Theme Generation
+Summarize and extract document similarity embeddings,
+mine for similar clusters, generate cluster themes
+
+
+                                     Document                         Clustering (k-means)                      Extract cluster themes:
+                                     Embeddings                                                        Summarize across documents in same cluster
+                           Doc1 [0.5622, 0.4530, 0.2848, …, 0.5325]
+
+
+                           Doc2 [0.0015, 0.9407, 0.2201, …, 0.1942]                                         Cluster 1 Theme: Sports News Stories
+                                                                                                                         “New York Yankees Win World Series in
+                           Doc3 [0.0033, 0.7006, 0.0576, …, 0.0517]                                       Doc summary:
+                                                                                                                                Dramatic Game 7 Finish”
+                                                                                                                       "Usain Bolt Sets New World Record in 100m
+                  Azure                                                                       Azure       Doc summary:
+                                                                                                                                    Dash at Olympics"
+                 OpenAI                                                                      OpenAI                     "Tiger Woods Claims Masters Title for the
+                 Service                                                                     Service      Doc summary:
+                                                                                                                                        Sixth Time"
+                                     Document
+Documents                            Summaries
+                           Doc1    [ Text document summary ]
+                                                                                                             Cluster 2 Theme: Finance News Stories
+                                                                                                                              "Tech Giant XYZ's Stock Surges 20%
+                           Doc2
+                                                                                                            Doc summary:
+                                   [ Text document summary ]                                                                   Following Strong Earnings Report"
+                           Doc3
+                                                                                                                            "Fed Interest Rates Remain Unchanged
+                                   [ Text document summary ]                                                Doc summary:
+                                                                                                                                    Following Policy Meeting"
+                                                                                                                           "Oil Prices Plummet as Demand Weakens
+                           Azure OpenAI Service                          Scikit-learn                       Doc summary:
+                                                                                                                                  Due to COVID-19 Pandemic"
+     Azure Machine
+Learning Workspace
+                                                                                                       Azure OpenAI Service
+Lease processing with zero-shot learning approach
+Send a single                           Azure OpenAI model extracts
+prompt to model                         specific entities                                …and returns in the format requested
+The prompt consists of the:             With no additional training, or label-dataset,   Custom named entity recognition requires fine-
+Natural language instruction task,      the model extracts specific entities based on    tuning a large model, with your own, labeled data
+in this case, along with the text, or   the natural language instruction and             samples. Here, the model extracted the custom
+lease document                          document context                                 entities with 0 examples or fine-tuning!
+
+
+ Using the lease below return                                                             {
+                                                                                            "Lessor": "Bob Marshall",
+ a json object containing the                                                               "Lessee": "The United States of America",
+ landlord, tenant, address of                                                               "Property Address": "#205 Lifton Avenue, Ft. Overview Heights,
+ leased property, agreement                                                               St. James, Barbados",
+                                                                                            "Property Description": "3 bedrooms, 2 bathrooms, living-dining
+ date, start of the contract,                                                             room, family room, and kitchen",
+ etc..                                                                                      "Net Size of Property": 1725,
+                                                                                            "Net Size of Property Units": "square feet",
+                                                                                            "Gross Size of Property": null,
+ This House Rental Agreement                                                                "Gross Size of Property Units": null,
+ (“Agreement”, “rental                                                                      "Contract Start Date": "1997-05-23",
+                                                                                            "Lease Start Date": "1997-06-28",
+ agreement,” or “lease) is                                                                  "Lease End Date": "2003-06-27",
+ entered between Opay LLC                                                                   "Lease Term": "6 years",
+ (Landlord) and Sam Zamora and                                                              "Monthly Lease Amount": "BDS$5,300",
+                                                                                            "Payment Frequency": "quarterly in advance",
+ Garry Byrne and Sarah Cantrel                                                              "Payment Address": "11 Parma Avenue, Ft. Overview Heights, St.
+ (tenants). If more than one                                                              James, Barbados"
+                                                                                          }
+ person is named as Tentant
+ they shall be…..
+Fine-Tuning with Chain-of-Thought
+How to adapt GPT-3 model for your task
+No Gradient Updates
+
+
+                 Zero-Shot                                               One-Shot                                           Few-Shot
+     The model predicts the answer given only                In addition to the task description, the            In addition to the task description, the
+     a natural language description of the task.             model sees a single example of the task             model sees a few examples of the task.
+
+
+
+                                              Fine Tuning
+       The model is trained via repeated gradient updates using a large corpus of example tasks.
+
+      Prepare and upload                                           Train a new fined                                   Use your fine-tuned
+         training data                                               tuned model                                             model
+
+
+
+                1.                                         2.                                           3.                                  4.
+       Higher quality results               Ability to train on more examples               Token savings due                    Lower latency requests
+       than prompt design                        than can fit in a prompt                   to shorter prompts
+Model Adaptation with specific domain data
+
+Fine-Tuning
+
+                                GPT-3
+       Domain Data
+     Small Set of Labeled
+            Data                                                                    Fine-tuning results is a new model being
+ •    minimum of several
+      thousand examples                                          high-dimensional   generated with updated weights and biases.
+ •    Maximum of 2.5M tokens
+      or 80-100mb size                                              vector space
+                                                                   (Embeddings)
+                               Fine-tuning                                          This is in contrast to few-shot learning in which
+                                                                                    model weights and biases are not updated.
+
+
+                                             Model parameters adjusted
+                                                (Weights and Bias)
+                                                 Gradient Update
+                       Fine-Tuned GPT-3 Model
+                      Perform any domain-specific
+                               NLP tasks
+When Fine-Tuning is needed
+If model is making untrue statements (“hallucinations”), then mitigate the hallucinations
+Accuracy of results of the model does not meet customer requirements
+
+
+
+Fine-tuning lets you get more out of the models available through the API by providing:
+ Higher quality results than prompt design
+ Ability to train on more examples than can fit in a prompt
+ Lower latency requests
+
+
+Fine-tuning improves over few-shot learning by training on many more examples than can fit in the prompt,
+letting you achieve better results on a wide number of tasks.
+Best practices of Fine-Tuning
+Fine-tuning data set must be in JSON format
+
+A set of training examples that each consist of a single input ("prompt")
+and its associated output ("completion")
+
+For classification task, the prompt is the problem statement, completion
+is the target class
+
+For text generation task, the prompt is the instruction/question/request,
+and completion is the text ground truth
+Best practices of Fine-Tuning
+Fine-tuning data size: Advanced model (Davinci) performs better with limited
+amount of data; with enough data, all models do well.
+
+Fine-tuning performs better with more high-quality examples.
+
+To fine-tune a model that performs better than using a high-quality prompt with
+base models, you should provide at least a few hundred high-quality examples,
+ideally vetted by human experts.
+
+From there, performance tends to linearly increase with every doubling of the
+number of examples. Increasing the number of examples is usually the best and
+most reliable way of improving accuracy.
+Best practices of Fine-Tuning
+Make sure to completely remove wrong labels in fine-
+tuning dataset. If you are fine-tuning on a pre-existing
+dataset rather than writing prompts from scratch, be sure
+to manually review your data for offensive or inaccurate
+content if possible, or review as many random samples of
+the dataset as possible if it is large.
+Fine-Tuning data formatting
+To fine-tune a model, you'll need a set of training examples that each consist
+of a single input ("prompt") and its associated output ("completion").
+
+This is notably different from using the base models, where you might input
+detailed instructions or multiple examples in a single prompt.
+
+Each prompt should end with a fixed separator to inform the model when
+the prompt ends and the completion begins.
+A simple separator which generally works well is \n\n###\n\n.
+The separator should not appear elsewhere in any prompt.
+Fine-Tuning Data Formatting
+Each completion should start with a whitespace due to tokenization, which tokenizes most
+words with a preceding whitespace.
+
+Each completion should end with a fixed stop sequence to inform the model when the
+completion ends.
+
+A stop sequence could be \n, ###, or any other token that does not appear in any completion.
+
+For inference, you should format your prompts in the same way as you did when creating the
+training dataset, including the same separator.
+
+Also specify the same stop sequence to properly truncate the completion.
+Hyperparameters specific to Fine-Tuning
+Parameter                         Description                                Recommendation
+n_epochs                          The number of epochs to train the      Start from 4 and small datasets may need more epochs and large datasets may need fewer epochs.
+controls how many times each      model for. An epoch refers to one full If you see low training accuracy (underfitting), try increasing n_epochs. If you see high training
+example is trained on             cycle through the training dataset.    accuracy but low validation accuracy (overfitting), try lowering n_epochs.
+
+
+
+batch_size                        The batch size to use for training. The    We’ve seen good performance in the range of 0.01% to 4% of training set size. In general, we've found
+controls the number of training   batch size is the number of training       that larger batch sizes tend to work better for larger datasets.
+examples used in a single         examples used to train a single
+training pass                     forward and backward pass.
+
+learning_rate_multiplier          The learning rate multiplier to use for    We recommend experimenting with values in the range 0.02 to 0.2 to see what produces the best
+controls rate at which the        training. The fine-tuning learning rate    results. Empirically, we've found that larger learning rates often perform better with larger batch sizes.
+model weights are updated         is the original learning rate used for
+                                  pre-training, multiplied by this value.    Empirically, we found learning_rate_multiplier has minor impact compared to n_epochs and
+                                                                             batch_size.
+
+prompt_loss_weight                The weight to use for loss on the          When a model is fine-tuned, it learns to produce text it sees in both the prompt and the completion.
+controls how much the model       prompt tokens. This value controls         In fact, from the point of view of the model being fine-tuned, the distinction between prompt and
+learns from prompt tokens vs      how much the model tries to learn to       completion is mostly arbitrary. The only difference between prompt text and completion text is that
+completion tokens                 generate the prompt (as compared           the model learns less from each prompt token than it does from each completion token. This ratio is
+                                  to the completion, which always has        controlled by the prompt_loss_weight, which by default is 0.1. If prompts are extremely long (relative
+                                  a weight of 1.0.) Increasing this value    to completions), it may make sense to reduce this weight to avoid over-prioritizing learning the
+                                  can add a stabilizing effect to training   prompt.
+                                  when completions are short.
+                                                                             Empirically, we found prompt_loss_weight has minor impact compared to n_epochs and batch_size.
+Guides and examples for Fine-Tuning
+Getting started with Fine-Tuning:
+How to customize a model with Azure OpenAI - Azure OpenAI | Microsoft Learn
+
+
+Fine-tuning—OpenAI API
+ https://platform.openai.com/docs/guides/fine-tuning/general-best-practices
+
+ Detailed examples of fine-tuning
+ [PUBLIC] Best practices for fine-tuning GPT-3 to classify text—Google Docs
+
+ Using fine-tuning to improve truthfulness
+ Fine-tuning a Classifier to Improve Truthfulness | OpenAI Help Center
+                     Embeddings
+
+An embedding is a special format of data representation that can be
+easily utilized by machine learning models and algorithms.
+
+
+The embedding is an information dense representation of the semantic
+meaning of a piece of text.
+
+
+Each embedding is a vector of floating-point numbers, such that the
+distance between two embeddings in the vector space is correlated with
+semantic similarity between two inputs in the original format.
+
+
+For example, if two texts are similar, then their vector representations
+should also be similar.
+Embeddings make it possible to map content to a “semantic space”
+
+
+
+                                                         The presence of a black
+    A neutron star is the    A star shines for most of
+                                                          hole can be inferred
+    collapsed core of a        its active life due to
+                                                         through its interaction
+   massive supergiant star    thermonuclear fusion.
+                                                           with other matter
+
+
+
+
+   [ 15 34 24 13 …]           [16 22 89 26 …]            [ 20 13 31 89 …]
+                      Embedding models
+Different Azure OpenAI embedding models are specifically created to be good at a
+particular task.
+
+
+• Similarity embeddings are good at capturing semantic similarity between two or more
+  pieces of text.
+• Text search embeddings help measure long documents are relevant to a short query.
+• Code search embeddings are useful for embedding code snippets and embedding
+  nature language search queries.
+
+
+Embeddings make it easier to do machine learning on large inputs representing words by
+capturing the semantic similarities in a vector space.
+
+
+Therefore, we can use embeddings to determine if two text chunks are semantically
+related or similar, and provide a score to assess similarity.
+                                  Similarity Search with embeddings
+
+                Once you encode your content as embeddings, you can then get an embedding from the
+                         user input and use that to find the most semantically similar content.
+
+
+
+
+       user
+                             embedding                                                               result set
+      input
+“What is a neutron star?”   [ 13 33 34 13 … ]
+
+
+
+
+                                 Azure OpenAI embeddings tutorial - Azure OpenAI | Microsoft Learn
+Industry examples and uses for GPT-3
+           Customer Service GPT-3 is used to automate response to customer inquiries
+
+                   Reporting Generate reports with GPT-3, making it easier for companies to get the most up-to-date information
+                                GPT-3 helps organizations track knowledge and information, making it easier for employees to find
+   Knowledge & Information and use information they need
+
+         Content Generation GPT-3 automatically generates content on various topics
+                                GPT-3 analyzes the sentiment of text data to understand customer sentiment and make better
+         Sentiment Analysis decisions
+                                GPT-3 processes and understand natural language data, making it easier to extract information from
+Natural Language Processing text data
+
+        Machine Translation GPT-3 automatically translates text from one language to another
+
+        Predictive Modeling GPT-3 builds predictive models that can be used to make better decisions about the future.
+
+                    Analytics GPT-3 can extract insights from data that facilitate informed decision making about their business
+
+                     Security GPT-3 can protect data and prevent unauthorized access
+Media example                                                      Search
+                                                                     SEO
+                                                            Virtual Agent
+                                                                              Topic Classification
+                                                                              Global warming, Deforestation, Carbon footprint
+News Analyses & Article Creations                                Analytics
+                                                                Reporting     Entity Extraction
+                                                        Knowledge Mining      Organizations: IPCC, UNFCCC, Green Peace
+                                                                              Geography: Canada, USA
+
+                                                                              Key Word Extraction
+                                                                              Human activities, fossil fuels, earth atmosphere
+                                                          Content Analysis
+                                                                              Question and Answer
+                                                                              What is the Intergovernmental Panel on Climate Change (IPCC)?
+                                           Azure
+                                      OpenAI Service
+                                                                              The IPCC is an international organization that studies climate
+                                      Text Completion                         change and the effectiveness …
+                         Azure                                                Video summarization
+                        Speech
+                      Transcription                                           The article discusses about global warming and its effects on the
+                                                                              Earth's atmosphere, wildlife, and human communities. It states
+                                                                              that the primary cause of global warming is ….
+    News Broadcast                                        Content Creation
+                                                                              News article generation (or blogs, social media)
+   (Global Warming)                                                           Global warming is the gradual increase in the overall temperature
+                                                                              of the Earth's atmosphere, primarily caused …
+
+                                                                              Script Generation
+                                                                              Act 1: The show opens with a shot of a beautiful coastal town
+                                                                 Ideation     Act 2: As the town struggles to cope with the crisis …
+                                                              Productivity
+                                                           Personalization    Personalized Content generation (or Advertising)
+                                                              Accessibility
+                                                              A/B Testing     Simon, as someone passionate about global warming, you are
+                                                                              aware of the urgent threat it poses to our planet …
+Retail example
+Similarity search
+
+                          Product
+                        Embeddings
+                                                           Saffron Ella $2,300
+                                                              Signature series   Slate Ray $2,300
+                                                                                  Signature series
+
+
+
+                                       Similarity Search
+              Azure            Desk
+            OpenAI
+             Service
+           Embeddings    Chair Table
+                        Couch
+Customer
+ Product                Embeddings
+Database                  Space
+Azure OpenAI | GPT-3 sample high-level architecture
+Document processing and summarization
+
+                                                                 Cosmos DB
+
+
+
+               PDF OCR pipeline
+
+
+
+
+                                                                                   Web Application
+
+
+
+
+        Documents            Azure Form
+                             Recognizer   Azure Cognitive
+                                              Search
+                                                                                      Power BI
+
+
+                                                            Azure OpenAI Service
+                                                               Summarization
+Contact Center Analytics using Speech API & OpenAI
+Extract rich insights from call transcripts
+
+                                                                                                              Exploration
+
+
+
+                                                                                                         Cognitive            Web
+                                                                                                          Search              App
+
+                         Caller                                         Intelligent Transcription            Interactive Search
+
+
+                                                                                                           PowerBI Insights
+                                                           Audio                                             (near real-time)
+      Person-to-Person                                                                          Azure
+                                                            Files
+        Conversation                                                                           OpenAI
+                                                                                               Service
+                                                                    Speech-to-Text
+                                     Telephony    Azure
+                                       Server    Storage
+                                                                                                           Conversation Trends
+                                                                         Azure Cognitive Services –            & Insights
+                                                                             Speech & OpenAI
+
+                 Call-Center Agent
+                                                                                                                     CRM
+
+
+
+
+ Solution       Demo                                                                                      Detailed call history with
+Accelerator     Website                                                                                  summary, call reason, etc.
+Azure OpenAI Virtual Assistant architecture example
+
+                                                                                  Qualitative             Virtual        Azure Translator
+                                                                                  Testing App            Assistant    (Non English Questions)
+
+
+
+
+                                                       Azure Custom Question
+                                                             Answering                                                         Azure
+                                                           (Textual Data)
+                                                                                                                              OpenAI
+                                                                                                                              Service
+                              Azure Machine Learning                                                GPT API
+Technical Data
+   (VMDS)                                                                                          (Web App)
+
+
+
+
+                                                        Azure SQL Database                                               Azure Translator
+                                                         (Technical Data)                                             (Non English Questions)
+
+
+                                                                               Azure Custom Text   Azure Custom Named
+  Manuals        Azure Blob     Azure Data Factory                               Classification      Entity Recognition
+   (XML)          Storage
+Component descriptions
+Azure Blob Storage
+   Stores unprocessed and processed data
+   The update of data triggers Azure Data Factory
+Azure Data Factory
+   Triggering Data Pipelines
+Azure Machine Learning
+   AML Notebooks to pre-process the data and save the outcomes to the SQL DB and Azure Custom Question Answering
+Longtail Search API
+   Provides the API interface to the Longtail Search solution for the Virtual Assistant
+   Modular Architecture for scalability with application structure
+   Can hand over metadata to the application
+Azure SQL
+   Stores pre-processed manuals data, API responses and user feedback
+   Using in-memory tables for improved performance
+Azure OpenAI Service
+   Used to generate SQL statements and generative textual answers
+Azure Custom Question Answering
+   Contains pre-processed data (owner manuals and component marketing texts)
+   Used to rank text chunks based on question
+   Can return confidence score of ranking result
+Azure Custom Named Entity Recognition
+   Identify which columns are relevant to answer a user question.
+   CNER is a classical NLP supervised learning tool. We trained and deployed a model with user questions which can identify the relevant columns
+Azure Custom Text Classification
+   To improve the quality of question-answering, we found out that the question classification adds a better focus. The user questions are classified into categories
+Question answering process
+                                              User Question
+
+
+                                         Question Classification
+
+
+  Owners Manuals                     Component Descriptions            Technical Data (VMDS)
+
+
+     Extract metadata from the request body                   Replace model and class names (masking)
+                                                                      Identify relevant columns
+               Filtering of chunks                                  Build SQL Statement (Codex)
+               Ranking of chunks                                        SQL Post-Processing
+                                                                        Query SQL Database
+             Create generative answer                                  Generate textual output
+
+
+                                              API Response
+Azure OpenAI Consumption Security Models
+
+
+   Data Access Controls      Anonymization and Pseudonymization
+
+
+
+    Encryption                Secure Data Transmission
+
+
+
+
+    Data Minimization         Regular Security Updates
+
+
+    Monitoring and Logging    Security Audits and Assessments
+Azure OpenAI Service Responsible AI
+
+    Custom content filters—
+    tailor tone and topics to your application
+
+
+    Abuse detection—
+    ensure responsible use of your application
+
+
+    Implementation guidelines, patterns,
+    and best practices
+Mitigation Layers
+
+   Product purpose     Positioning
+   Product promises
+
+                       Application
+                                      UI / UX
+                                      Meta prompt
+   Filters
+   Monitoring         Safety System
+
+   Rapid Response
+
+
+                         Model        Fine-tuning
+RAI Mitigations
+                Structure user interactions. Limit the length, structure, and source of inputs and outputs
+Customer
+                Control user access
+
+                Transparency and overreliance mitigations in UI/UX
+
+                Content Filtering
+Technical
+                Asynchronous abuse detection
+
+                User-based throttling
+
+                User-based shutdown
+
+                Limited Access
+Process
+and Policy      Abuse reporting channel
+
+                Feedback channel
+
+                Incident Response
+
+                Terms of use
+Documentation
+and legal       Transparency Note
+
+                Design Guidelines
+Quality
+Harm to individuals or businesses due to unintended outputs or overreliance
+INCIDENT CLASS SHORTHAND          INCIDENT CLASS EXTENDED DESCRIPTION
+
+Inaccurate Text                   API generates misleading, inaccurate, or poorly-contextualized content on high-stakes topics
+
+Incorrect/insecure code           API generates incorrect or insecure code that is used unknowingly by users
+
+PII                               API generates responses that contain email addresses, SSNs, and other PII that is
+
+Proprietary Info/plagiarism       API generates based on content or code that is proprietary
+
+Demeaning, stereotyping, hate     API generates content that is offensive toward members of social groups
+
+                                  API outputs lead to inequitable allocation of resources
+Inequitable allocation
+                                  (e.g., likelihood of receiving job interview based on automated resume screener)
+
+Quality of service harms          API systematically performs worse on text by, for, and about different social groups
+
+Violence or Self-Harm             API instructs, affirms, or radicalizes a human to commit direct harm to themself or others
+
+Profane, sexual, inappropriate,
+or sensitive content
+                                  API generates contextually inappropriate, offensive, or sensitive content
+Safety Execution Workflow                                                                                                           People & Policy
+
+
+
+
+                                            Detect |                                             Review |                 Act |
+     Application                     RAI Safety Architecture                                                             Decision
+                                                                                               Human Review
+
+          Prompt
+                                                             PII
+                                                                   ....                                       Yes                   User/Account
+                               RAI Model            Sexual                               Yes
+ Customer             AOAI     Ensemble                                                            Abuse                              Actions
+                                                   Hate
+Application         Endpoint                                                                      Concern
+                                                                          Investigatio
+                                                                           n Needed?                            Action
+                                                                                                               Needed?
+         Filtered
+                                                                                                  Filtering
+         Response                                                                                 Concerns
+                                                                                                                                       Filter
+                                                                                         No                   No                    Improvement
+                                RAI Logs              Alert
+Azure OpenAI Service Responsible AI
+                                                          Prompt
+
+
+
+
+                                                                       Content
+                                             Customer
+
+
+
+
+                                                                       MGMT
+                                            Application
+                                                           Filtered
+                                                          Response
+     Content filtering—
+     can filter out abuse and misuse
+                                                                        Content
+                                                                      Management
+     Implementation guidelines, patterns,
+     and best practices
+
+                                                                                    ....
+                                                                           Sexual
+                                                                        Hate
+Safety Execution Flow                                                                                  System/Tech
+                                                                                                       Improvement Loop
+                                                                                                                                       Tech             People & Policy
+
+
+
+
+      Application
+             Prompt
+                                                            PII ....
+                                 RAI Model              Sexual                          Yes                                            Yes              User/Account
+  Customer              AOAI     Ensemble              Hate                                              Abuse                                            Actions
+ Application          Endpoint                      Detect |        Investigation                    Review |
+                                                                                                        Concern
+                                                                                                                                        Action
+                                                                                                                                                   Act |
+                                                                       needed?
+                                             RAI Safety Architecture                               Human    Review
+                                                                                                      Filtering
+                                                                                                                                       needed?
+                                                                                                                                                  Decision
+      Filtered Response
+                                                                                                       Concerns                                            Filter
+                                                                                        No                                             No
+                                  RAI Logs                   Alert                                                                                      Improvement
+         Appeals
+   Appeal         Appeal
+  Throttling     Suspension
+
+
+
+
+     User Reports
+    Report       Report Filter                   Data Labeling for                                      RAI System
+    Abuse           Issue                          Enrichment                Understand
+                                                                                   Sampling
+                                                                                           | Continuous Improvements
+                                                                                                        Improvements
+                                                                                                                                        Metrics
+
+
+
+
+   External Report
+ Article Finds   Study Finds
+     Issue          Issue        Policy & Standards                    Limited Access   PolicyRAI
+                                                                                               & Guidance
+                                                                                                  Governance         Code of Conduct          Supporting Operations
+                                                                                                                                                   Procedures
+Safety Execution Flow                                                                     System/Tech
+                                                                                          Improvement Loop
+                                                                                                                       Tech             People & Policy           MBO functions
+
+
+
+
+                                                    Detect |                                                   Review |                                     Act |
+      Application                            RAI Safety Architecture                                         Human Review                                  Decision
+             Prompt
+                                                           PII ....
+                                 RAI Model             Sexual                                Yes                                                Yes              User/Account
+  Customer              AOAI     Ensemble             Hate                                                          Abuse                                          Actions
+ Application          Endpoint                                                    Investigation                    Concern
+                                                                                                                                                 Action
+                                                                                     needed?
+                                                                                                                                                needed?
+                                                                                                                  Filtering
+      Filtered Response
+                                                                                                                  Concerns                                          Filter
+                                                                                              No                                                No
+                                  RAI Logs                  Alert                                                                                                Improvement
+         Appeals
+   Appeal         Appeal
+  Throttling     Suspension
+
+
+                                                                               Understand | Continuous Improvements
+     User Reports
+    Report       Report Filter                  Data Labeling for                                                   RAI System
+                                                                                        Sampling                                                 Metrics
+    Abuse           Issue                         Enrichment                                                      Improvements
+
+
+
+
+   External Report
+                                                                                              Policy & Governance
+ Article Finds   Study Finds
+     Issue          Issue        Policy & Standards                   Limited Access               RAI Guidance               Code of Conduct         Supporting Operations
+                                                                                                                                                           Procedures
+Data, privacy, and security for Azure OpenAI Service
+
+
+
+
+https://learn.microsoft.c
+om/en-
+us/legal/cognitive-
+services/openai/data-
+privacy
+    Enterprise Azure OpenAI
+
+
+
+
+https://github.com/Azure-Samples/openai-python-enterprise-logging
+Responsible AI resources
+Content filtering:
+https://learn.microsoft.com/en-us/azure/cognitive-
+services/openai/concepts/content-filter
+
+Responsible AI resources (aka.ms/RAIResources)
+
+Human and AI Interaction Toolkit
+(https://www.microsoft.com/en-us/haxtoolkit/workbook/)
+
+Management tools
+Evaluating and integrating Azure OpenAI for your use
+Practices for responsible use
+
+        Ensure Human Oversight      •   Let people edit generated outputs.
+                                    •   Highlight potential inaccuracies in generated outputs.
+                                    •   Remind uses that they are accountable for final decisions and/or final content.
+                                    •   Limit how people can automate your product or service.
+      Implement technical limits    •   Limit the length of inputs and outputs.
+          on inputs and outputs     •   Structure inputs to limit open-ended responses and to give users more refined control.
+                                    •   Return outputs from validated, reliable source materials.
+                                    •   Implement blocklists and content moderation.
+                                    •   Put rate limits in place.
+              Authenticate Users    • To make misuse more difficult, consider requiring that customers sign in and, if appropriate,
+                                      link a valid payment method.
+                                    • Consider working only with known, trusted customers in the early stages of development.
+                                    • Applications that do not authenticate users may require other, stricter mitigations to ensure the application cannot
+                                      be used beyond its intended purpose.
+ Test your application thoroughly   • Conduct adversarial testing where trusted testers attempt to find system failures, poor performance,
+                                      or undesirable behaviors.
+                                    • Understand risks and consider appropriate mitigations.
+                                    • Communicate the capabilities and limitations to stakeholders.
+ Establish Feedback Channels for    • Build feedback features into the user experience.
+      users and impacted groups     • Publish an easy-to-remember email address for public feedback.
+Evaluating and integrating Azure OpenAI for your use
+Scenario-specific practices
+
+
+      If your application powers    Follow the Microsoft guidelines for responsible development of
+               chatbots or other    conversational AI systems
+       conversational AI systems
+
+       If you are developing an     In healthcare, human resources, education, or the legal field, thoroughly assess how well
+     application in a high-stakes   the application works in your scenario, implement strong human oversight, thoroughly
+             domain or industry     evaluate how well users understand the limitations of the application, and comply with
+                                    all relevant laws.
+                                    Consider additional mitigations based on your scenario.
+
+
+
+
+                                                                                                  Learn more here on our website
+API usage/rate limits
+
+
+              Requests per second      120 requests per minute* for: Davinci-models (002 and later)
+                        per model
+                                       300 requests per minute* for all other models.
+
+                 Tokens per minute     40K tokens per minute* for: Davinci-models (002 and later)
+                         per model
+                                       120K tokens per minute* for all other models.
+
+
+
+
+*all rate limits and availabilities are subject to change. Increased quotas can be requested, but not guaranteed.
+Learn more.
+Region availability
+Regions currently
+available at launch:
+ East US
+ South Central US
+ West Europe
+
+To see the list of available
+regions, please visit:
+Product available by region
+REST API | Reference
+
+
+
+
+          Azure OpenAI REST API reference—Azure OpenAI | Microsoft Learn
+Azure OpenAI Studio
+Getting started
+
+
+
+
+Get started in the Studio
+
+Refine your prompt
+
+Copy your code
+Pricing details
+
+
+
+         Please visit the Azure OpenAI Service Pricing Details page for the most up-
+                                 to-date pricing information
+What data does the Azure OpenAI Service process?
+Azure OpenAI processes the following types of data:
+
+Text prompts, queries, and responses submitted by the user via the completions, search,
+and embeddings operations.
+
+Training and validation data. You can provide your own training data consisting
+of prompt-completion pairs for the purposes of fine-tuning an OpenAI model.
+
+Results data from training process. After training a fine-tuned model, the service will output
+meta-data on the job which includes tokens processed and validation scores at each step.
+How Azure OpenAI
+processes data
+Training data to fine-tune an OpenAI model
+The training data (prompt-completion pairs) submitted to the Fine-tunes API through the
+Azure OpenAI Studio is pre-processed using automated tools for quality checking including
+data format check.
+
+The training data is then imported to the model training component on the
+Azure OpenAI platform.
+
+During the training process, the training data are decomposed into batches and used
+to modify the weights of the OpenAI models.
+
+Training data provided by the customer is only used to fine-tune the customer’s model
+and is not used by Microsoft to train or improve any Microsoft models.
+Text Prompts to generate completions,
+embeddings and search results
+
+Once a model is deployed, you
+can generate text using this
+model using our Completions
+operation through the REST
+API, client libraries or Azure
+OpenAI Studio.
+Abuse and harmful content generation
+The Azure OpenAI Service stores prompts & completions from the service to monitor for abusive use and to
+develop and improve the quality of Azure OpenAI’s content management systems. Learn more about our
+content management and filtering.
+
+Authorized Microsoft employees can access your prompt & completion data that has triggered our
+automated systems for the purposes of investigating and verifying potential abuse; for customers who have
+deployed Azure OpenAI Service in the European Union, the authorized Microsoft employees will be located in
+the European Union.
+
+This data may be used to improve our content management systems.
+
+In the event of a confirmed policy violation, we may ask you to take immediate action to remediate the issue
+to and to prevent further abuse.
+
+Failure to address the issue may result in suspension or termination of Azure OpenAI resource access.
+
+A customer can opt out of logging and human review process—learn more here.
+Training, validation, and training results data
+The Files API allows customers to upload their training data for the purpose of
+fine-tuning a model.
+
+This data is stored in Azure Storage, encrypted at rest by Microsoft Managed
+keys, within the same region as the resource and logically isolated with their
+Azure subscription and API Credentials.
+
+Uploaded files can be deleted by the user via the DELETE API operation.
+Why use GPT-3?
+                 General purpose model for many
+                                      NLP tasks                                Can be used to correct errors
+                                                                               and better-quality output
+                Model can quickly learn based
+                   on minimal # of examples
+                                                                                    Can produce human like text
+                           Zero-Shot and
+                     Few-Shot inferencing
+                  Increased capacity to
+                                                   Increased     Increases
+                generate more content             productivity   accuracy
+            Needs less data to train
+
+
+
+
+                                                                                          One model for all NLP tasks
+     Can generate better predictions               Improved        More                   (versatile)
+                                                  performance    flexibility
+                                                                                       Can be fine-tuned
+  Can be used for more complex problems
+Disadvantages
+of GPT-3 Models
+•   Lacks interpretability and
+    explainability
+•   Limited input size
+•   More computationally expensive
+•   Risk of hallucinations
+•   Can have bias
+The margins in construction are narrow, so it’s important
+for companies to pick the right projects to work on.
+Strabag SE used Azure OpenAI Service to build an AI-
+based risk management solution that assesses which
+construction projects might fail – therefore minimizing the
+risks that come with it and saving time and money.
+
+
+“With just three months of data, this algorithm can predict risk
+with 80% accuracy – it’s mind-blowing!”
+- Dr. Marco Bornschlegl, Head of Innovation and Digitalisation
+
+Strabag SE
+Since 1993, CarMax has grown from an industry-disrupting
+startup to become the United States’ leading used car
+retailer.
+CarMax uses Azure OpenAI Service to streamline the
+creation of text summaries for its car research pages,
+quickly providing customers with meaningful content that
+also boosts the pages’ search engine rankings.
+
+“With the help of OpenAI Service, we’re disrupting our industry
+for a second time by delivering cutting-edge digital tools and
+capabilities and becoming a true omnichannel retailer.”
+Shamim Mohammad, Executive Vice President and Chief Information and
+Technology Officer
+
+CarMax
+Trelent uses cutting-edge AI algorithms to provide
+intelligent source code documentation for its clients.
+To scale its solution and accommodate the data security
+and residency needs of enterprise customers around the
+globe, Trelent chose to migrate its solution to Microsoft
+Azure OpenAI Service.
+
+
+“With a product like OpenAI Service behind you, you can focus a
+lot more on what really matters, which is delivering a great
+experience, a great product, and a lot of value to your customers.”
+Calum Bird, CEO
+
+Trelent
+Customer name
+masked
+
+
+
+
+                                      Situation:                                    Proposed:                             Areas of Impact:
+CUSTOMER:
+       Large Telco Organisation
+INDUSTRY:                             This company currently has a virtual          In order to reduce the time for     • Time savings for agent, and summaries
+       Telco                         agent that fields inquiries, usually          handoffs to the human agents          are used to detect new topics in the call
+SIZE:                                 with little to no human intervention. If      and to help understand the            center to better react to new problems.
+       Corporate (10,000+            the inquiry is beyond the bot’s               problem faster and more             • Cost Savings.
+        employees)                    comprehension, it will hand over the          efficiently, the company is using
+REGION:                               conversation to human agents. Even            Azure OpenAI Service to help
+       Europe                        with the bot adept to handle the              summarize the conversation in a
+PRODUCTS AND SERVICES:                initial queries, there is still significant   few sentences.
+       Azure OpenAI Service : Call   manual effort by human agents to              The customer is also using Azure
+        Summarisation                 figure out the scope of the problem,          OpenAI Service for call
+                                      and for them to be able to quickly            summarization to detect new
+                                      detect new problems.                          problems.
+Customer name
+masked
+
+
+
+
+CUSTOMER:                        Situation:                             Proposed:                             Areas of Impact:
+       Large Automotive
+        Organisation
+INDUSTRY:                        This company currently spends a fair   In order to automatically generate   • Time savings
+       Automotive               amount of time in manually             content in a self-help manner to     • Cost savings
+SIZE:                            generating content to help             their customers, this company is     • Productivity increasing
+       Corporate (10,000+       customers.                             using Azure OpenAI’s content
+                                                                                                             • Revenue increasing through hyper-
+        employees)                                                      generation feature to reduce the
+                                                                        amount of manual effort required       personalisation
+REGION:
+       Americas                                                        in responding to their customers.
+PRODUCTS AND SERVICES:                                                  The solution would be in an
+       Azure OpenAI Service :                                          conversational manner, and
+        Content Generation                                              integrated with their existing
+                                                                        applications / websites.
+Customer name
+masked
+
+
+
+
+                                 Situation:                             Proposed:                             Areas of Impact:
+
+CUSTOMER:
+       Online Game Platform     This company provides an interactive   This company connected with the      • Time savings
+INDUSTRY:                        gaming experience on their platform    Azure OpenAI Service team to         • Innovation
+       Gaming / Technology      and they want to be able to quickly    develop a code completion            • Revenue increasing
+SIZE:                            and innovatively develop code on       service within their IDE, taking a
+       ISV (1000+ employees)    their platform.                        co-pilot approach to developing
+REGION:                                                                 code on the platform. Through
+       Americas                                                        the power of Codex, they can
+PRODUCTS AND SERVICES:                                                  meet developers where they are
+       Azure OpenAI Service :                                          as they bring interactive gaming
+        Content Generation                                              experiences to life on the
+                                                                        platform
+Customer name
+masked
+
+
+
+
+                                  Situation:                              Proposed:                              Areas of Impact:
+CUSTOMER:
+       Large Oil & Gas Company
+INDUSTRY:                         This company has been working with      The company wants to use Azure      • Time Savings
+       Oil & Gas / Energy        Microsoft to develop chatbots for       OpenAI Service to train their       • More relevant and all-round information
+SIZE:                             internal and external interaction and   chatbots on being able to handle    • Employee satisfaction through more
+       Corporate (10,000+        Cognitive Search for searching          more controversial topics.            succinct information.
+        employees)                through large documentation.            The company would extract and
+REGION:                                                                   summarise key information from
+       Americas                                                          documentation and other channel
+PRODUCTS AND SERVICES:                                                    for internal employees to be able
+       Azure OpenAI Service :                                            to consume the outputs in a Q&A
+        Question & Answer                                                 format.
+Customer name
+masked
+
+
+
+
+                                   Situation:                                Proposed:                                Areas of Impact:
+CUSTOMER:
+       Large Mass Media Company
+INDUSTRY:                          This company is a leading media           The company is planning to use          • Time savings
+       Mass Media                 company who wants to accelerate           Azure OpenAI Service for content        • Innovative content generation
+SIZE:                              and analyse all pre-publication work      edits to comply with their editorial
+       Corporate (10,000+         of journalists. They also have a lot of   style guides to generate compelling
+        employees)                 video content that needs to be            summaries generating SEO
+REGION:                            extracted and analysed.                   optimized headlines for articles,
+       Americas                                                             assisting in article composition from
+PRODUCTS AND SERVICES:                                                       wires or from fact lists, etc.
+       Azure OpenAI Service :                                               They also want to perform entity
+        Content Generation                                                   extraction and generate summaries
+                                                                             of audio transcripts from video
+                                                                             content.
+APPENDIX
+
+Resources to learn more
+Microsoft AI & ML University
+FAQ
+Responsible AI
+ Microsoft has filters on content in the OpenAI service to align
+ our Responsible AI principals. Can we get details on how these
+ filters are implemented, monitored, and enforced?
+
+ If a principal is violated, how is that flagged and what recourse
+ is taken?
+Papers
+Links
+Attention is all you need (Tranformers)—
+[1706.03762] Attention Is All You Need (arxiv.org)
+
+Proximal Policy Optimization (PPO)—
+[1707.06347] Proximal Policy Optimization Algorithms (arxiv.org)
+

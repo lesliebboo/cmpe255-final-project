@@ -1,0 +1,2178 @@
+          CMPE 272
+Enterprise Software Platforms
+Enterprise Software Platforms
+
+    Instructor: Andrew Bond
+                                      IT News
+•   Microsoft's Charles Lamanna predicts traditional
+    business apps will become obsolete by 2030,
+    replaced by AI agents that dynamically adapt to
+    user needs.
+     – “business agents”: AI-powered entities featuring
+       generative AI (GenAI) user interfaces that dynamically
+       adapt to user needs, goal-oriented agents that find
+       optimal paths rather than following predetermined
+       workflows and vector databases designed for AI-native
+       operations.
+•   Linux Turns 34 – This week, 34 years ago, an
+    unknown computer science student from Finland
+    announced that a new free operating system
+    project was "starting to get ready." Linus Benedict
+    Torvalds elaborated by explaining that the OS was
+    "just a hobby, [it] won't be big and professional like
+    GNU." Of course, this was the first public outing for
+    the colossal collaborative project that is now
+    known as Linux.
+•   Operating System History
+•   Compute Platforms
+•   Modern Enterprise Operating Systems
+•   Identity Management
+•   Filesystems & Storage Networking
+•   Enterprise Management (Puppet/Chef/Ansible/Nagios)
+
+
+
+UNIT 1 · ENTERPRISE INFRASTRUCTURE
+              Operating System
+• An operating system (OS)
+  is system software that
+  manages computer
+  hardware and software
+  resources and provides
+  common services for
+  computer programs. The
+  operating system is an
+  essential component of
+  the system software in a
+  computer system
+  (Wikipedia)
+                OS STRUCTURE
+• Many early operating systems were
+  amazingly small: Sixth-Edition Unix, for
+  instance, had to fit into 64 KB of memory
+• Monolithic approach
+• two modes of execution, user mode (with the
+  fewest privileges) and privileged mode (with
+  the most)
+• Traps are the general means for invoking the
+  kernel from user code
+• Interrupts are requests from an external
+  device for a response from the processor
+  PROCESSES, ADDRESS SPACES, AND
+             THREADS
+• Process - Both an abstraction of memory — as an
+  address space — and as the abstraction of one or more
+  processors — as threads (or threads of control)
+• Executable code, known as Text, occupies the lower-
+  addressed regions.
+• Initialized data, known simply as Data, follows the Text
+• Uninitialized data is known, cryptically, as BSS (block
+  started by symbol," a mnemonic from an ancient IBM
+  704 assembler)
+• Dynamic region (malloc)
+• Then comes a large hole in the address space and finally
+  a region, starting at the top and growing downwards,
+  containing the Stack
+              Managing CPUs
+• Multi-tasking
+  – Most OS’s do this these days
+  – On Windows press Alt-Tab or look at Task
+    Manager to see what’s happening “at the same
+    time”
+  – If only one CPU, multi-tasking is a simulation,
+    slicing up CPU time and giving one slice to each
+    task that wants to run
+              Multiprocessing
+• If the machine in question has more than one
+  physical CPU, then multitasking is done by
+  literally giving each processor a task
+• The OS needs to know this is happening so that it
+  can
+  – Divide tasks into pieces for different CPUs
+  – Balance the load between CPUs
+  – Help the CPUs communicate with each other
+  – Manage each processor’s RAM
+               Multithreading
+• A more specialized form of multitasking
+• Suppose ONE application had several things it needed
+  to do, which could be done independent of each other
+• Arranging those to happen “at the same time” for the
+  SAME application is multithreading
+• A game might be rendering a graphics scene at the
+  same time it’s figuring out the aliens’ next move
+• Can be done with one CPU (simulation) or more CPUs
+  (multiprocessing)
+Single core vs. Multi core
+ Memory-storage Hierarchy
+
+
+
+
+                -9
+1 nanosecond = 10 second
+
+                      Ding Yuan, ECE344 Operating System   12
+             User Interface
+• OS has to make it easy for the user to
+  communicate their requests to the computer
+• First interface was CLI = command line
+  interface
+• Still visible in Windows as “command
+  window” or in MacOS as “Terminal” window
+• Not very friendly – depended on user to
+  remember commands and filenames
+CLI
+                           User Interfaces
+• Basic control elements of a GUI (graphical user
+  interface)
+     –   Desktop
+     –   Taskbar or dock
+     –   Dropdown menus
+     –   Start screen
+     –   Icon
+     –   Pointing device
+•   Xerox PARC (Palo Alto Research Center) – first GUI
+•   Steve Jobs ‘borrowed’ it from them for the Macintosh
+•   Bill Gates ‘borrowed’ it from Apple for Windows
+              Types of OS’s
+
+• Single- and multi-tasking
+• Single- and multi-user
+• Distributed (clustered/networked/infiniband)
+• Templated (VM/container template/image)
+• Lightweight (minimal e.g. CoreOS)
+• Embedded (IoT) / Real-time (event driven)
+         Compute Platforms
+• Mainframe (room)
+• Micro (rack)
+• Mini/PC (box)
+• Virtualized / Containerized
+• Hyperconverged (Cisco, Nutanix, etc..)
+• White-box (Google/Facebook, OpenCompute,
+  etc..)
+    Three Classes of Integrated Systems
+Three classes of integrated systems defined in Gartner’s “Magic
+Quadrant”
+• Integrated stack system (ISS) —Hardware integrated with
+  application software to provide appliance or appliance-like
+  functionality. IBM Watson Platform, Oracle's Exadata Database
+  Machine
+• Integrated infrastructure system (IIS) —Hardware integrated to
+  provide shared compute infrastructure. VCE Vblock, HP
+  ConvergedSystem and Lenovo Converged System (formerly
+  PureFlex).
+• Hyperconverged integrated system (HCIS) — Tightly coupled
+  hardware that dispenses with the need for a regular storage area
+  network (SAN). Nutanix, Pivot3, Cisco Hyperflex
+                     Remote Management
+ •   Cisco CIMC
+ •   Dell Remote Access Card (DRAC)
+ •   Sun (now Oracle): iLOM
+ •   Intel RMM (remote management module)
+ •   HP Integrated Lights-Out (iLO)
+ •   IBM (now Lenovo) Integrated Management Module (IMM and IMM2)
+ •   Common Functions:
+       – Reset the server (in case the server doesn't respond anymore via the normal network card)
+       – Power-up the server (possible to do this from a remote location, even if the server is shut down)
+       – Remote console (in some cases however an 'Advanced license' may be required for some of the
+         utilities to work)
+       – Mount remote physical CD/DVD drive or image
+       – Access the server's IML (Integrated Management Log)
+ •   KVM/IP KVM (Raritan, Tripp Lite, Avocent, etc.)
+ •   CAT4 LTE USB dongle
+
+
+https://blogs.cisco.com/networking/how-
+5g-is-transforming-the-wireless-wan
+Linux
+MacOS (OS X)
+Windows
+
+MODERN ENTERPRISE OPERATING
+SYSTEMS
+                                      Unix
+•   Unix (/ˈjuːnɪks/; trademarked as UNIX) is a family of
+    multitasking, multiuser computer operating systems
+    that derive from the original AT&T Unix,
+    development starting in the 1970s at the Bell Labs
+    research center by Ken Thompson, Dennis Ritchie,
+    and others
+•   Initially intended for use inside the Bell System,
+    AT&T licensed Unix to outside parties in the late
+    1970s, leading to a variety of both academic and
+    commercial Unix variants from vendors including
+    University of California, Berkeley (BSD), Microsoft
+    (Xenix), Sun Microsystems (SunOS/Solaris), HP/HPE
+    (HP-UX), and IBM (AIX). In the early 1990s, AT&T sold
+    its rights in Unix to Novell, which then sold its Unix
+    business to the Santa Cruz Operation (SCO) in
+    1995.[4]
+                                                             SCO–Linux disputes
+
+                         https://en.wikipedia.org/wiki/Unix
+                         Linux
+• Linux began in 1991 as a
+  personal project by Finnish               "LINUX is obsolete"
+  student Linus Torvalds: to
+  create a new free operating    …writing a monolithic kernel in 1991 is
+  system kernel. The resulting   "a giant step back into the 1970s".
+  Linux kernel has been
+  marked by constant growth
+  throughout its history.
+• How Linux was born, as told
+  by Linus Torvalds himself
+• Slackware, Redhat/CentOS,
+  Debian/Ubuntu, SUSE
+• Tanenbaum–Torvalds debate
+    Redhat, RHN and
+        CentOS
+•   Red Hat, Inc. is an American multinational software company providing open-source software
+    products to the enterprise community. Founded in 1993, Red Hat has its corporate headquarters in
+    Raleigh, North Carolina, with satellite offices worldwide. It became a subsidiary of IBM on July 9,
+    2019
+•   Red Hat Network (RHN) is a systems-management services operated by Red Hat. RHN makes
+    updates, patches, and bug fixes of packages included within Red Hat Linux and Red Hat Enterprise
+    Linux available to subscribers. Other available features include the deployment of custom content
+    to, and the provisioning, configuration, reporting, monitoring of client systems.
+•   Red Hat Enterprise Linux (RHEL) is a Linux distribution developed by Red Hat and targeted toward
+    the commercial market. All of the Red Hat's official support and training, together with the Red Hat
+    Certification Program, focuses on the Red Hat Enterprise Linux platform. Red Hat Enterprise Linux
+    is often abbreviated to RHEL, although this is not an official designation
+•   Red Hat offers a proxy server (Red Hat Network Proxy) that once installed at a site allows machines
+    to securely download updates (yum) locally. Advanced lifecycle management; provisioning features,
+    like bare metal PXE boot provisioning; and monitoring features (e.g. centralized CPU and disk usage)
+    cannot be done over the Internet to the hosted RHN servers. These features require a RHN Satellite
+    Server running locally.
+•   CentOS (abbreviated from Community Enterprise Operating System) is a Linux distribution that
+    attempts to provide a free, enterprise-class, community-supported computing platform which aims
+    to be functionally compatible with its upstream source, Red Hat Enterprise Linux (RHEL).[5][6] In
+    January 2014, CentOS announced the official joining with Red Hat while staying independent from
+    RHEL,[7] under a new CentOS governing board
+             The end of CentOS 
+• CentOS Linux 8 will end in 2021 and shifts focus to CentOS
+  Stream
+• While RHEL costs money, CentOS offered as a free community-
+  supported enterprise Linux distro
+• Developers and companies who are good at Linux and don’t
+  want to pay RHEL support fees always selected CentOS to save
+  money and get enterprise-class software
+• The free ride is over
+• Red Hat announced that CentOS Linux 8, as a rebuild of RHEL 8,
+  will end at 2021
+• CentOS Stream continues after that date, serving as the
+  upstream (development) branch of Red Hat Enterprise Linux
+  Redhat Clones
+Other Notable Red Hat Enterprise Linux derivatives
+•   ROSA Enterprise Linux Server
+•   ClearOS
+•   Oracle Linux - Free to download, distribute and use with
+    public access to the latest errata and patches from the
+    Oracle Linux yum server. Optional paid support
+    subscriptions are available from Oracle.[4]
+•   Rocks Cluster Distribution - derived from RHEL (earlier
+    versions) and CentOS (recent releases)
+•   Fermi Linux, a.k.a. Fermi Scientific Linux, derived from
+    Scientific Linux with additional software specific for the
+    Fermilab research facilities
+•   Bull's XBAS or bullx (for high-performance computing)[5][6]
+•   Inspur K-UX, certified to The Open Group's UNIX 03
+    standard.[7]
+•   EulerOS, certified to The Open Group's UNIX 03 standard.[8]
+•   Appliance-oriented derivatives based on RHEL:
+•   Google Search Appliance - derived from CentOS
+•   VMware ESX's Service Console software
+•   Amazon.com Amazon Linux AMI RHEL7 userland with a
+    linux-xen-kernel
+•   Rocky Linux co-founder of CentOS, Gregory Kurtzer’s Linux
+    fork based on RHEL
+Berkeley Software Distribution
+        & BSD Flavors
+ • BSD is a Unix operating system derivative developed and distributed by the
+   Computer Systems Research Group (CSRG) of the University of California,
+   Berkeley, from 1977 to 1995
+ • Historically, a branch of Unix, Berkeley Unix, because it shared the initial
+   codebase and design with the original AT&T Unix operating system
+ • Proprietary BSD derivatives were largely superseded by the UNIX System V
+   Release 4 and OSF/1
+ • later BSD releases provided a basis for several open source development
+   projects, e.g. FreeBSD, OpenBSD, NetBSD, Darwin or PC-BSD, that are
+   ongoing.
+ • BSD, in turn, has been incorporated in whole or in part in modern
+   proprietary operating systems, such as Apple's OS X and iOS
+ • BSD licenses are a family of permissive free software licenses, imposing
+   minimal restrictions on the use and distribution of covered software. This is
+   in contrast to copyleft (GPL) licenses, which have share-alike requirements.
+                           Debian
+• Debian, also known as Debian GNU/Linux, is a Linux
+  distribution composed of free and open-source
+  software, developed by the community-supported
+  Debian Project, which was established by Ian Murdock
+  on August 16, 1993
+• Debian is well-known for its stability
+• Uses Advanced Package Tool, or APT, a free-software
+  user interface that works with core libraries to handle
+  the installation and removal of software
+• Largest Community-Run Distro
+• Its derivatives Linux Mint and Ubuntu are the most
+  popular distributions today, and new security and server
+  distributions are likely to be based on Debian itself
+                          Ubuntu
+• Ubuntu is a Debian-based Linux operating system and distribution, with
+  Unity as its default desktop environment for personal computers including
+  smartphones in later versions. Ubuntu also runs network servers. It is based
+  on free software and named after the Southern African philosophy of
+  ubuntu (literally, "human-ness"), which often is translated as "humanity
+  towards others" or "the belief in a universal bond of sharing that connects
+  all humanity"
+• Development of Ubuntu is led by UK-based Canonical Ltd., a company
+  owned by South African entrepreneur Mark Shuttleworth. Canonical
+  generates revenue through the sale of technical support and other services
+  related to Ubuntu
+• Every fourth release, issued on a two-year basis, long-term support (LTS)
+  releases include updates for new hardware, security patches and updates
+  to the 'Ubuntu stack' (cloud computing infrastructure), and are intended for
+  environments where long-term OS stability and minimal changes are
+  required
+                                SUSE
+• SUSE Linux Enterprise Server is a Linux-based operating
+  system developed by SUSE. It is designed for servers,
+  mainframes, and workstations
+• SUSE Linux is of German origin, its name being an
+  acronym of “Software und System-Entwicklung” (software
+  and systems development), and it was mainly developed
+  in Europe
+• The first version appeared in early 1994, making SUSE one
+  of the oldest existing commercial distributions
+• It is known for its YaST configuration tool.
+• IBM's Watson was built on IBM's Power7 systems using
+  SLES
+• Mostly popular in Europe
+               daemons
+• In multitasking computer operating systems, a daemon (/ˈdiːmən/ or
+  /ˈdeɪmən/)[1] is a computer program that runs as a background process,
+  rather than being under the direct control of an interactive user.
+  Traditionally, the process names of a daemon end with the letter d
+• In a Unix environment, the parent process of a daemon is often, but not
+  always, the init process
+• A daemon is usually either created by a process forking a child process
+  and then immediately exiting, thus causing init to adopt the child
+  process
+• In Unix, the names of daemons conventionally end in "d“
+    – Some examples include inetd, httpd, nfsd, sshd, named, and lpd.
+• Daemons such as cron may also perform defined tasks at scheduled times
+Linux System Administration
+                   Scheduling Jobs: Cron
+Make an entry in /etc/crontab file to schedule a job (crontab -e)
+
+the format is:
+
+      * * * * *        command_to_execute
+
+each star denotes: Minute, Hour, Day_of_Month, Month, Day_of_Week
+
+            Minute = Minute of the hour, 00 to 59. * Will indicate every minute
+            Hour = Hour of the day in 24-hour format, 00 to 23. * Will indicate every hour
+            Day = Day of the month, 1 to 31. * Will indicate every day
+            Month = Month of the year, 1 to 12. * Will indicate every month
+            Day = Day of the week, 3 chars - sun, mon, tue, or numeric (0=sun, 1=mon etc).... * Will indicate every day
+            Task = The command you want to execute
+
+•   To display the user’s file: crontab –l
+•   If any environment variables are needed, they need to be set in the crontab file
+•   To have cron execute on boot instead, format like:
+
+@reboot /path/to/command_to_execute
+
+                                                       http://home.iitk.ac.in/~navi/sidbilinuxcourse/linux-lecture7.ppt
+                       Booting Linux
+• When an x86 computer is booted, the processor looks at the end of the
+  system memory for the BIOS (Basic Input/Output System) and runs it
+• The BIOS program is written into permanent read-only memory and is
+  always available for use
+• The BIOS provides the lowest level interface to peripheral devices and
+  controls the first step of the boot process
+• The BIOS tests the system, looks for and checks peripherals, and then
+  looks for a device with a Master Boot Record (MBR), starting at the first
+  sector on the first hard drive, loads its contents into memory, then passes
+  control to it
+• MBR contains instructions on how to load the GRUB (or LILO) boot-loader,
+  using a pre-selected operating system. The MBR then loads the boot-
+  loader, which takes over the process
+• The kernel, once it is loaded, finds init in /sbin and executes it
+       Init Boot Process
+
+                                                            /etc/rc.d/
+BIOS             /etc/inittab
+                                                              rc3.d
+
+                                    /etc/rc.d/
+        Linux                       rc.sysinit             RL Specific
+GRUB                 init
+        Kernel                                             /etc/inittab
+                                   /etc/rc.d/rc
+
+                    Login                                   /etc/rc.d/
+                    Shell                                     rc5.d
+
+
+
+
+                      Source: http://nmc.nchu.edu.tw/linux/Linux_boot.htm
+Example: Redhat Startup Run Levels
+
+       RedHat              Mode
+        1 (S)   Single user
+          2     Multiuser (no networking)
+          3     Full Multiuser
+          4     Unused
+          5     X11
+          6     Reboot
+          0     Halt
+systemd is a software suite that provides an array of system components for Linux operating
+systems, unifying service configuration and behavior across Linux distributions
+systemd's primary component is a "system and service manager"—an init system used to
+bootstrap user space and manage user processes
+systemd also provides replacements for various daemons and utilities, including device
+management, login management, network connection management, and event logging
+ ⚫  Replace init.d scripts with declarative config files
+ ⚫  Expose newer kernel APIs to userspace via a simple interface
+ ⚫  Control behavior of applications via unit files rather than with code changes
+ Benefits
+ ⚫  Modulararity
+ ⚫  Asynchronous and concurrent;
+ ⚫  Described by declarative sets of properties;
+ ⚫  Bundled with analysis tools and tests;
+ ⚫  Features a fully language-agnostic API.
+ Systemd
+   Boot
+ Process
+
+
+https://www.freedeskto
+p.org/software/systemd/
+man/bootup.html
+                                Runlevels
+Run Level   Generic              Redhat/CentOS         Slackware            Debian/Ubuntu
+
+0           Halt                 Halt                  Halt                 Halt
+
+1           Single-user mode     Single-user mode      Single-user mode     Single-user mode
+            Basic multi-user                           User definable –
+                                 User definable
+2           mode (without                              configured the       Multi-user mode
+                                 (Unused)
+            networking)                                same as runlevel 3
+                                                       Multi-user mode –
+            Full (text based)
+3                                Multi-user mode       default Slackware
+            multi-user mode
+                                                       runlevel
+                                                       X11 with
+4           Not used             Not used              KDM/GDM/XDM          Multi-user mode
+                                                       (session managers)
+                                 Full multi-user
+                                                       User definable –
+            Full (GUI based)     mode (with an X-
+5                                                      configured the       Multi-user mode
+            multi-user mode      based login screen)
+                                                       same as runlevel 3
+                                 – default runlevel
+6           Reboot               Reboot                Reboot               Reboot
+                   Unix INIT vs. systemd
+
+
+
+
+•   http://www.pcworld.com/article/2841873/meet-systemd-the-controversial-project-taking-over-a-
+    linux-distro-near-you.html
+              GNU
+•   The GNU Project is a free-software, mass-collaboration project,
+    first announced on September 27, 1983 by Richard Stallman at
+    MIT. Its aim is to give computer users freedom and control in
+    their use of their computers and computing devices, by
+    collaboratively developing and providing software that is based
+    on the following freedom rights: users are free to run the
+    software, share it (copy and distribute), study it, and modify it
+•   GNU software guarantees these freedom-rights legally (via its
+    license), and is therefore free software; the use of the word
+    "free" always being taken to refer to freedom.GNU is a recursive
+    acronym for "GNU's Not Unix!“
+•   Who is Richard Stallman (rms), and why should I care? (gcc gdb,
+    emacs, FSF)
+•   The Cathedral and the Bazaar, Eric Raymond’s essay on the Linux
+    kernel development process and his experiences managing an
+    open source project. It examines the struggle between top-down
+    and bottom-up design.
+      GPL
+• The GNU General Public License (GNU GPL or GPL) is a
+  widely-used free software license, which guarantees
+  end users the freedom to run, study, share and modify
+  the software
+• The GPL is a copyleft license, which means that
+  derivative work can only be distributed under the same
+  license terms. This is in distinction to permissive free
+  software licenses, of which the BSD licenses and the
+  MIT License are widely-used examples. GPL was the
+  first copyleft license for general use.
+OTHER OPERATING SYSTEMS &
+SERVICES
+        Market share held by the leading computer
+(desktop/tablet/console) operating systems worldwide from
+                January 2012 to June 2021
+
+
+
+
+         https://www.statista.com/statistics/268237/global-market-
+         share-held-by-operating-systems-since-2009/
+Microsoft Windows is a group of
+several graphical operating system
+families, all of which are
+developed, marketed, and sold by
+Microsoft
+Active Windows families include:
+• Windows NT
+• Windows Embedded
+     • Windows Embedded
+        Compact
+     • Windows Server
+Defunct Windows families include:                   As of October 2018, the most recent version of Windows for
+• Windows 9x                                        PCs, tablets, smartphones and embedded devices is Windows
+• Windows Mobile                                    10. The most recent version for server computers is Windows
+                                                    Server, version 1903.[5] A specialized version of Windows also
+• Windows Phone.
+                                                    runs on the Xbox One video game console
+  https://en.wikipedia.org/wiki/Microsoft_Windows
+               MacOS (OS X)
+
+• OS X is built on technologies developed at NeXT
+  between the second half of the 1980s and
+  Apple's purchase of the company in late 1996
+• OS X is the second-most-active general-purpose
+  client operating system in use on the World Wide
+  Web, (after Microsoft Windows), with an 8.45%
+  usage share
+• Some essential Mac tools for IT admins
+                     Container OS’s
+• CoreOS – Most popular, includes tools as etcd,
+  fleet, and flannel, also teamed up with Google
+  (Google Ventures is also an investor in CoreOS)
+  and has created Tectonic, a really interesting
+  way of getting CoreOS running with Kubernetes
+• RancherOS – lightweight. The installation ISO is
+  just 22MB
+• Snappy Ubuntu Core
+• RedHat Project Atomic – built-in functions for
+  Docker, flannel (from the CoreOS team),
+  Kubernetes, a transactional operating system
+  update tool called rpm-ostree that always
+  keeps an older version of the OS available
+  (similar to CoreOS), and of course systemd
+• Mesosphere DCOS
+      OS Services (Low Level)
+Kernel operations provide low-level services        Command interpreter and utility services
+necessary to:                                       include mechanisms for services at the
+                                                    operator level, such as:
+•     Create and manage processes and threads of
+    execution                                       •     Comparing, printing, and displaying file
+                                                        contents
+•     Execute programs                              •     Editing files
+•     Define and communicate asynchronous           •     Searching patterns
+    events                                          •     Evaluating expressions
+•     Define and process system clock operations    •     Logging messages
+•     Implement security features                   •     Moving files between directories
+•     Manage files and directories, and             •     Sorting data
+•     Control input/output processing to and from   •     Executing command scripts
+    peripheral devices.                             •     Local print spooling
+                                                    •     Scheduling signal execution processes,
+                                                        and
+                                                    •     Accessing environment information.
+
+  http://www.opengroup.org/public/arch/p3/trm/tx/tx_opsys.htm
+Example OS Services (High Level)
+•   Directory Services (LDAP, AD, DNS)
+•   OS Firewall
+•   VPN/Encryption
+•   Antivirus / AntiSpam / anti-
+    malware/spyware/ransomeware
+•   Print Clients
+•   Patching / Updating / Upgrading
+•   Remote management (SNMP/Telegraf)
+•   Web Services (Web Server / REST API)
+•   License Server
+      Load Averages and Performance
+               Monitoring
+• System load/CPU Load – is a measurement of CPU over or under-
+  utilization in a Linux system; the number of processes which are being
+  executed by the CPU or in waiting state
+• Load average – is the average system load calculated over a given period
+  of time of 1, 5 and 15 minutes
+• In Linux, the load-average is technically believed to be a running average
+  of processes in it’s (kernel) execution queue tagged as running or
+  uninterruptible
+• Shown by utilities such as uptime, top and ‘cat /proc/loadavg’
+
+       $ uptime
+
+       07:13:53 up 8 days, 19 min,     1 user,   load average: 1.98, 2.15,
+       2.21
+Other system performance commands
+• vmstat vmstat reports information about runable or blocked processes,
+  memory, paging, block I/O, traps, and CPU.
+• htop interactive process viewer (color, etc..)
+• dstat [1] helps correlate all existing resource data for processes,
+  memory, paging, block I/O, traps, and CPU activity.
+• iftop interactive network traffic viewer per interface
+• nethogs interactive network traffic viewer per process
+• iotop interactive I/O viewer - iotop homepage
+• iostat for storage I/O statistics
+• netstat for network statistics
+• mpstat for CPU statistics
+• tload load average graph for terminal
+• xload load average graph for X
+• /proc/loadavg text file containing load average
+• DTrace is a performance analysis    DTrace
+  and troubleshooting tool
+• DTrace instruments all software,
+  not just user-level software,
+  including applications, databases
+  and webservers, but also the
+  operating system kernel and
+  device drivers
+• The name is short for Dynamic
+  Tracing: an instrumentation
+  technique which dynamically
+  patches live running instructions
+  with instrumentation code.
+• DTrace facility also supports
+  Static Tracing: where user-
+  friendly trace points are added
+  to code and compiled-in before
+  deployment
+IDENTITY MANAGEMENT
+     Identity Management
+
+
+
+What is an Identity?            The IDM’s Role               IDM vs. Directory
+Many titles: User profile,   Collect data from source     • Directories (AD/LDAP)
+persona, user record, user   systems and aggregate on       excel at storing and
+account, etc.                the digital identity. Then     releasing data.
+                             provision to target          • IDM’s manage and
+                             systems.                       provision the data to the
+                                                            directories.
+                                                          • IDM’s excel at making
+                                                            decisions based on data.
+SAML
+               What is SAML?
+• What is SAML?
+  – Security Assertion and Markup Language is an XML-
+    based standard for exchanging authentication and
+    authorization between security domains.
+
+
+• Why is it Important?
+  – SAML abstracts the security away from platform
+    architectures and vendor implementations.
+             SAML 2.0 Anatomy
+• Protocols
+  –   Assertion Query and Request Protocols
+  –   Authentication Request Protocol
+  –   Artifact Resolution Protocol
+  –   Name Identifier Management Protocol
+  –   Single Logout Protocol
+
+• Bindings
+  –   SAML SOAP Binding
+  –   Reverse SOAP Binding
+  –   HTTP Artifact Binding
+  –   SAML URI Binding
+
+• Profiles
+  –   SSO Profile – Most important
+•   OpenID is an open standard and decentralized authentication protocol.
+    Promoted by the non-profit OpenID Foundation, it allows users to be
+    authenticated by co-operating sites (known as relying parties, or RP) using a
+    third-party service, eliminating the need for webmasters to provide their own
+    ad hoc login systems, and allowing users to log into multiple unrelated
+    websites without having to have a separate identity and password for each
+•   OpenID Connect is a simple identity layer on top of the OAuth 2.0 protocol. It
+    allows Clients to verify the identity of the End-User based on the
+    authentication performed by an Authorization Server, as well as to obtain basic
+    profile information about the End-User in an interoperable and REST-like
+    manner.
+•   OpenID Connect allows clients of all types, including Web-based, mobile, and
+    JavaScript clients, to request and receive information about authenticated
+    sessions and end-users. The specification suite is extensible, allowing
+    participants to use optional features such as encryption of identity data,
+    discovery of OpenID Providers, and session management
+                                               OAuth
+•   OAuth is an open standard for access
+    delegation, commonly used as a way for
+    Internet users to grant websites or applications
+    access to their information on other websites
+    but without giving them the passwords
+•   This mechanism is used by companies such as
+    Amazon,[2] Google, Facebook, Microsoft and
+    Twitter to permit the users to share
+    information about their accounts with third
+    party applications or websites
+•   OAuth is a service that is complementary to
+    and distinct from OpenID. OAuth is unrelated
+    to OATH, which is a reference architecture for
+    authentication, not a standard for
+    authorization. However, OAuth is directly
+    related to OpenID Connect (OIDC), since OIDC
+    is an authentication layer built on top of OAuth
+    2.0
+•   https://tools.ietf.org/html/rfc6749 The OAuth
+    2.0 Authorization Framework
+                   Identity Provider
+• An Identity Provider is a trusted
+  system that authenticates users for
+  the benefit of other, unaffiliated
+  websites or digital resources
+• By properly utilizing multi-factor and
+  context-based authentication, as well
+  as strong encryption, even security-
+  naive enterprises can build secure
+  software platforms
+
+    •   OneLogin
+    •   Okta
+    •   Auth0
+    •   Duo
+DIRECTORY SERVICES
+• a Directory service or Name service maps the
+  names of network resources to their
+  respective network addresses
+• Directories typically have a set of rules
+  determining how network resources are
+  named and identified
+                                                X.500
+•   X.500 is a series of computer networking standards covering electronic directory services. The
+    X.500 series was developed by the Telecommunication Standardization Sector of the International
+    Telecommunications Union (ITU-T)
+•   A directory information tree (DIT) is data represented in a hierarchical tree-like structure consisting
+    of the Distinguished Names (DNs) of directory service entries
+•   Both the X.500 protocols and the Lightweight Directory Access Protocol (LDAP) use directory
+    information trees as their fundamental data structure
+•   Typically, an X.500 or LDAP deployment for a single organization will have a directory information
+    tree that consists of two parts:
+     •   a top level name structure for the name of the organization itself
+     •   a representation of the data model structure within the organization
+•   a Distinguished Name (often referred to as a DN or FDN) is a string that uniquely identifies an entry
+    in the DIT
+•   Distinguished Names are composed of Naming Attributes (Relative Distinguished Names or RDNs)
+•   Relative Distinguished Name is comprised of one or more name-value pairs, in which the name and
+    the value are separated by an equal sign (e.g., for an RDN of "uid=ann", the name is "uid" and the
+    value is "ann")
+•   The RDN components for a Distinguished Names are separated by commas and are ordered from
+    right to left. The rightmost components of a DN are closest to the server's Naming Context, and the
+    leftmost components are closest to the leaf entries. That is, if you think of a directory hierarchy as a
+    kind of pyramid with the Naming Context at the top and the branches descending downward, then
+    the order of RDN components in a DN are listed from bottom to top
+           Consider the following Example DIT:
+A directory information
+tree (DIT) is data
+represented in a
+hierarchical tree-like
+structure consisting of the
+Distinguished Names
+(DNs) of directory service
+entries.
+
+
+
+
+     • In this case, the top entry is the naming context and its DN is "dc=example,dc=com".
+     • To conserve space, only the RDNs of the subordinate entries are displayed, but the
+       full DNs can be obtained by appending the RDN components from bottom to top.
+     • For example, the DN of the leftmost entry on the bottom row would be
+       "uid=ann,ou=People,dc=example,dc=com".
+                    What is Active Directory
+•   Active Directory (AD) is Microsoft's
+    proprietary directory service.                                               Domain
+                                                                                 Services
+•   AD runs on Windows Server and allows
+                                                                             •     Internal
+    administrators to manage permissions                  Federation               Accounts          Certificate
+    and access to network resources.                      Services           •     Authorization     Services
+                                                      •     Network          •     Authentication   • Identity
+•   It consists of a collection of services                                                         • Non-
+                                                            Access for
+    (Server Roles and Features) used to                     External                                    Repudiation
+    manage identity and access for and to                   Resources
+    resources on a network
+                                                                         Active Directory
+•   A server running Active Directory Domain
+                                                                         •       Identity
+    Service (AD DS) role is called a domain                              •       Access
+    controller. It authenticates and authorizes       Rights             •       Centralized               Lightweight
+    all users and computers in a Windows              Management                 Management                Directory
+    domain type network—assigning and                 Services                                             Services
+    enforcing security policies for all           •       Content                                      •     Application
+    computers and installing or updating                  Security and                                       Templates
+    software                                              Control
+Directory data store
+•   Uses a structured data store as the basis for a logical, hierarchical organization of directory information
+•   Objects typically include shared resources such as servers, volumes, printers, and the network user and
+    computer accounts
+Security
+•   Security is integrated with Active Directory through logon authentication and access control to objects in
+    the directory. With a single network logon, administrators can manage directory data and organization
+    throughout their network, and authorized network users can access resources anywhere on the network.
+    Policy-based administration eases the management of even the most complex network.
+Active Directory also includes:
+•   A set of rules, the schema, that defines the classes of objects and attributes contained in the directory,
+    the constraints and limits on instances of these objects, and the format of their names. For more
+    information about the schema, see Schema.
+•   A global catalog that contains information about every object in the directory. This allows users and
+    administrators to find directory information regardless of which domain in the directory actually contains
+    the data. For more information about the global catalog, see The role of the global catalog.
+•   A query and index mechanism, so that objects and their properties can be published and found by
+    network users or applications. For more information about querying the directory, see Finding directory
+    information.
+•   A replication service that distributes directory data across a network. All domain controllers in a domain
+    participate in replication and contain a complete copy of all directory information for their domain. Any
+    change to directory data is replicated to all domain controllers in the domain. For more information
+    about Active Directory replication, see Replication overview.
+           Active Directory Roles
+• AD Domain Services (AD DS)
+  – Users, Computers, Policies
+• AD Certificate Services (AD CS)
+  – Service, Client, Server and User identification
+• AD Federation Services (AD FS)
+  – Resource access across traditional boundaries
+• AD Rights Management Services (AD RMS)
+  – Maintain security of data
+• AD Lightweight Directory Services (AD LDS)
+                 What is AD DS?
+                                                             Windows
+                                                             Server
+• What is Active                     Windows
+                                                         •
+                                                         •
+                                                               Mgmt Profile
+                                                               Network Info      Windows
+  Directory Domain                   User                •
+                                                         •
+                                                               Printers
+                                                               Shares
+                                                                                 Client
+                                                                                • Mgmt Profile
+                                 •     Account
+  Services?                      •
+                                       Information
+                                       Privileges
+                                                                                • Network Info
+                                                                                • Policies
+
+  – A directory service is       •
+                                 •
+                                       Profiles
+                                       Policies      Active Directory
+                                                     Domain Services
+    both the directory                               •       Manageability
+    information source                               •
+                                                     •
+                                                             Security
+                                                             Interoperability
+                                 Email                                                 Network
+    and the service that         Servers                                               Devices
+
+    makes the                •       Mailbox                  Applications         •    Config
+                                     Information                                   •    QoS Policy
+    information available    •       Address
+                                                             • Server
+                                                                Config             •    Security
+                                     Book                                               Policy
+    and usable                                               • SSO
+                                                             • App-
+                                                                Specific
+  – A phone book…                                               Directory
+                                                                Info
+          What does AD DS do?
+• Scalable, secure, and manageable infrastructure
+  for user and resource management
+  – stores and manages information about network
+    resources
+  – provides support for directory-enabled applications
+    such as Microsoft® Exchange Server
+  – allows for centralized management
+                What is AD CS?
+• Certificate Services: is the                                      Certificate
+
+  Microsoft implementation              2                            Signing
+                                                                     Request                 Enrollment
+
+
+  of Public Key Infrastructure     Certificate
+                                                                                  3
+
+                                                              x.509 Certificate Chain
+
+  (PKI)                            Repository
+
+                                                                                            End-Entities
+                                                                                             (users or
+
+• PKI is a set of hardware,        Certificatio
+                                        n
+                                                  Certificate
+                                                  Retrieval        4                    1
+                                                                                            computers)
+
+
+
+  software, people, policies,      Revocation
+                                   Repository
+                                                  CRL
+
+  and procedures needed to                        Retrieval        Certificate
+                                                                   Revocation
+                                                                      List
+  create, manage, distribute,                                      5
+
+
+  use, store, and revoke digital                     Revocation Request
+
+
+  certificates
+          What does AD CS do?
+• AD CS provides customizable services for issuing
+  and managing digital certificates
+  – Certification Authorities
+  – CA Web Enrollment
+  – Online Responders
+  – Network Device Enrollment Service (NDES)
+  – Certificate Enrollment Web Service
+  – Certificate Enrollment Policy Web Service
+                 What is AD FS?
+• Federation            AD DS
+  Services: A
+  software                                                      Web
+                                                                Server
+  component                          Federation Trust
+  that
+  facilitates           Account                           Resource
+  the cross-            Federation
+                        Server
+                                                          Federation
+                                                          Server
+  organization
+  al access of   Account Partner                        Resource Partner
+  systems and    Organization                           Organization
+
+  applications
+          What does AD FS do?
+• The AD FS server role provides simplified,
+  secured identity federation and Web single sign-
+  on (SSO) capabilities.
+  – enables the creation of trust relationships between
+    two organizations
+  – provides access to applications between
+    organizations
+  – provides Single Sign-on (SSO) between two different
+    directories for Web-based applications
+• AD FS is Microsoft's implementation of the WS-
+  Federation Passive Requestor Profile protocol
+  (passive indicates that the client requirements
+  are just a cookie- and JavaScript-enabled Web
+  browser)
+• AD FS implements the standards based WS-
+  Federation protocol and Security Assertion
+  Markup Language (SAML).
+            What is AD RMS?
+• Active Directory
+  Rights Management
+  Services: is an             RMS
+                              Server
+  information
+  protection
+  technology that
+  works with
+  applications to
+  safeguard digital
+                Information
+                Author
+                                       Recipient
+
+  information
+         What does AD RMS do?
+• Allows individuals and administrators to specify
+  access permissions to documents, workbooks,
+  and presentations
+  – prevent sensitive information from being printed,
+    forwarded, or copied by unauthorized people
+  – access and usage restrictions are enforced no matter
+    where the information is located
+                    What is AD LDS?
+• AD LDS is a Lightweight              Windows                                    Network
+                                                                                  Devices
+                                       User
+  Directory Access Protocol        •     Account
+                                                                              •    Config
+  (LDAP) directory service that          Information
+                                                                              •    QoS Policy
+                                   •     Privileges
+  provides flexible support for    •     Profiles
+                                                                              •    Security
+                                                                                   Policy
+                                         Policies
+  directory-enabled                •
+
+  applications, without the                            Active Directory
+  dependencies that are                                LDS
+  required for Active Directory                        •   Manageability
+                                                       •   Security
+  Domain Services (AD DS)                              •   Interoperability
+                                       Email                                   Applications
+• AD LDS is a hierarchical file-       Servers                                • Server
+                                                                                 Config
+  based directory store            •     Mailbox                              • SSO
+                                         Information                          • App-
+• AD LDS is both the directory     •     Address
+                                         Book
+                                                                                 Specific
+                                                                                 Directory
+  information source and the                                                     Info
+  service that makes the
+  information available and
+  usable
+BREAK
+VFS
+Optimizations
+Examples
+
+FILESYSTEMS
+     Different types of file systems
+• Local file systems
+   – Stored data on local hard drives, SSDs, floppy drives, optical
+     disks or etc.
+   – Examples: NTFS, EXT4, HFS+, ZFS
+• Network/distributed file systems
+   – Stored data on remote file server(s)
+   – Example: NFS, CIFS/Samba, AFP, Hadoop DFS, Ceph
+• Pseudo file systems
+   – Example: procfs, devfs, tmpfs
+• “List of file systems”
+   – http://en.wikipedia.org/wiki/List_of_file_systems
+Overall Architecture of Linux file
+     system components
+
+
+
+
+  Acknowledgement: “Anatomy of the Linux file system”, IBM
+  developerWorks.
+           Virtual File System (VFS)
+• VFS is the essential concept in UNIX-like FS
+   – Specify an interface between the kernel and a concrete file
+     system
+       • Introduced by SUN in 1985
+   – Pass system calls to the underlying file systems
+       • E.g. pass sys_write() to Ext4 (i.e. ext4_write())
+• Three major metadata in VFS
+   – Metadata: the data about data (wikipedia)
+   – Super block, dentry and inode
+   – OO design
+       • Each component defines a set of data members and the functions to
+         access them
+                      Super block
+• A segment of metadata that describes a file
+  system
+  – Is constructed when mount a file system
+  – Usually, a persistent copy of super block is stored in
+    the beginning of a storage device
+  – Describes:
+     • File system type, size, status (e.g. dirty bit, read only bit)
+     • Block size, max file bytes, device size..
+     • How to find other metadata and data.
+     • How to manipulates these data (i.e. sb_ops)
+                            Inode
+• “Index-node” in Unix-style file system
+  – All information about one file (or directory)
+     • Except its name
+        – In UNIX-like system, file names are stored in the directory file:
+          the content of it is an “array” of file names
+     • E.g. owner, access rights, mode, size, time and etc.
+     • Pointers to data
+        Directory Entry (dentry)
+• Dentry conceptually points a file name to its
+  corresponding Inode
+  – Each file/directory has a dentry presenting it
+  – File systems use dentry to lookup a file in the
+    hierarchical namespace
+     • Each dentry has a pointer to the dentry of its parent
+       directory
+     • Each dentry of a directory has a list of dentries of its
+       sub-directories and sub-files
+                  Optimizations
+• Most of file system optimizations are designed
+  based on the characteristics of the memory
+  hierarchy and storage devices.
+  – Recall:
+     • RAM 50-100 ns
+     • Disks: 5-10 ms
+     • 2-3 orders of magnitude difference
+     • Almost all widely used local file systems are designed for
+       hard disk drives, which have their unique characteristics
+          General Optimizations
+• Based on two principles:
+  – RAM access is much faster than the access on disk
+  – Sequential IOs is much faster than random IOs on disk
+• So we design file systems that
+  – Largely utilizes CPU/RAM to reduce IO to disks
+    (various caches/write buffers)
+  – Prefers sequential IOs
+     • Computes disk layout to arrange related data sequentially
+       located on disks
+                              Dcache
+• Dentry cache (dcache)
+   – Directories are stored as files on disks.
+   – For each file lookup, we want obtain the inode from the
+     given full file path
+      • OS looks the dentries from the root to all parent directories in the
+        path.
+          – E.g. for looking up file “/Users/john/Documents/course.pdf”, OS needs
+            traverse the dentries that presents “/”, “Users”, “john”, “Documents”,
+            and “course.pdf”
+   – To accelerate this:
+      • We use a global hash table (dcache) to map “file path” -> dentry
+      • A two-list solution: one for active dentries, and one for “recent
+        unused dentries” (LRU).
+                     Inode cache
+• Similar to the dcache,
+  OS maintains a cache                P1                P2                  P10         Processes
+
+
+
+
+  for inode objects.             f0        f1    f0      f2       f3         f0
+                                                                                          File
+                                                                                         Objects
+
+
+
+
+   – Each inode object has 1-         Dentry 0        Dentry 10
+                                                                        Dentry Cache (hash table)
+
+                                                                       Dentry 20
+
+
+     to-1 relation to a dentry                                                              VFS
+
+                                      Inode 0         Inode 10         Inode 20
+
+
+   – If the dentry object is                                                  Inode Cache
+
+
+     evicted, this inode is            Page
+                                      Cache 0
+                                                       Page
+                                                      Cache 10
+                                                                        Page
+                                                                       Cache 20
+                                                                                     Page Cache
+                                                                                     (Radix Tree)
+
+
+     evicted
+                          Page Cache
+• …a “transparent” buffer for disk-backed pages kept in RAM
+  for fast access… [wikipedia]
+   – A write-back cache
+   – Main purpose: reducing the # of IOs to disks
+   – Access based on page (usually 4KB).
+       • Page cache is per-file based.
+       • A Redix-tree in inode object.
+       • Prefetch pages to serve future read
+       • Absorb writes to reduce # of IOs
+   – The dirty pages (modified) are flushed to disks for : 1) each 30s
+     or 5s, or 2) OS wants to reclaim RAMs
+       • Also can be forced to flush by calling “fsync()” system call
+                    Examples
+• Several concrete file system designs
+  – Ext4, classic UNIX-like file system concepts
+  – NTFS, advanced Windows file system
+  – ZFS, “the last word of file system”
+  – NFS, a standard network file system
+  – Google File System, a special distributed file
+    system for special requirements
+                                 Ext4
+• The latest version of the
+  “extended file system”
+  (Ext2/3/4)
+   – The standard Linux file
+     system for a long time
+   – Inspired from UFS from
+     BSD/Solaris
+   – Group files to block groups
+      • Keep file data near to
+        inodes
+
+                                        Ack: http://bit.ly/tjipWY
+                                  NTFS
+• “New Technology File
+  System” (NTFS)
+  – The standard file system
+    in Windows world.
+  – A Master File Table
+    (MFT) contains all
+    metadata.
+     • Directory is also a file
+                                 ZFS
+• ZFS: “the last word of file system”
+   – The most advanced local file system in production
+   – 128 bits space (2128 bytes in theory)
+      • larger the # of sand in the earth…
+   – A lot of advanced features:
+      • E.g. transactional commits, end-to-end integration,
+        snapshot, volume management and much more…
+          – Will never lose data and always be consistent.
+      • Every OS community wants to clone or copy its features…
+          – Btrfs on Linux, ReFS on Windows, ZFS on FreeBSD
+                                NFS
+• “Network File System
+  (NFS)”
+  – A protocol developed by
+    SUN in 1984
+     • A set of RPC calls
+  – IETF standard
+     • Supported by all major
+       OSs
+  – Simple and efficient
+          Google File System (GFS)
+• A large distributed file
+  system specially designed
+  for MapReduce framework
+   – High throughput
+   – High availability
+   – Special designed. Not
+     compatible to VFS/POSIX API.
+       • Requires clients linked to the
+         GFS library.
+• Hadoop DFS clones the
+  concepts of GFS
+               More File Systems
+• Interesting file systems that are worth to explore
+   – Btrfs (B-tree FS) from oracle, expected to be the next
+     standard Linux file system. Many concepts are shared with
+     ZFS.
+   – ReFS: The file system for Windows 8 (from Microsoft).
+     Many concepts are shared with ZFS (too!).
+   – WAFL (Write Anywhere File Layout) file system from
+     NetApp.
+   – FUSE (Filesystem in Userspace): a cross-platform library
+     that allows developers to write file system running in user
+     mode
+STORAGE & STORAGE NETWORKING
+          Hard Disk Drive (HDD)
+• Stores data on one or
+  more rotating disks,
+  coated with magnetic
+  material
+   – Introduce by IBM in
+     1956
+   – Use magnetic head to
+     read data
+The very early HDD….. vs.
+SSD
+               Advantages of SSDs
+• Faster read/write speeds. SSDs can access large files quickly.
+• Quicker boot times and better performance. Because the drive
+  does not need to spin up as an HDD would, it is more responsive
+  and provides better load performance.
+• Durability. SSDs are more shock-resistant and can handle heat
+  better than HDDs because they do not have moving parts.
+• Power consumption. SSDs need less power to operate than HDDs
+  due to their lack of moving parts.
+• Quieter. SSDs produce less audible noise because there are no
+  moving or spinning parts.
+• Size. SSDs come in a variety of form factors whereas HDD sizes are
+  limited.
+           Disadvantages of SSDs
+• Cost. SSDs are more expensive than traditional HDDs.
+• Life expectancy. Some SSDs, for example, those using NAND
+  memory-flash chips, can only be written a specified
+  number of times that is typically less than HDDs.
+• Performance. Limitations on the number of write cycles
+  cause SSDs to decrease in performance over time.
+• Storage options. Because of cost, SSDs are typically sold in
+  smaller sizes.
+• Data recovery. This time-consuming process can be
+  expensive, as the data on damaged chips may not be
+  recoverable.
+types of SSD non-volatile memory
+                                 types of SSDs
+Solid-state drives. Basic SSDs   PCIe-based flash. Peripheral       Flash DIMMs. Flash dual in-
+deliver the least performance.   Component Interconnect             line memory modules reduce
+SSDs are flash devices that      Express-based flash is the next    latency, going further than
+connect via Serial Advanced      step up in performance. While      PCIe flash cards by
+Technology Attachment            these devices typically offer      eliminating the potential PCIe
+(SATA) or serial-attached SCSI   greater throughput and more        bus contention. They require
+(SAS)                            input/output operations per        custom drivers unique to flash
+                                 second, the biggest advantage is   DIMMS, with specific changes
+                                 significantly lower latency        to the read-only I/O system
+                                                                    on the motherboard
+
+NVMe SSDs. These SSDs
+use the non-volatile             NVMe-oF. The NVMe over             Hybrid DRAM-flash storage. This
+memory express (NVMe)            Fabrics protocol enables           dynamic random access memory
+interface specification.         data transfers between a           (DRAM) channel configuration
+This accelerates data            host computer and a                combines flash and server DRAM.
+transfer speeds between          target solid-state storage         These hybrid flash storage devices
+client systems and solid-        device. NVMe-oF transfers          address the theoretical scaling
+state drives over a PCIe         data through methods               limit of DRAM and are used to
+bus                              such as Ethernet, Fibre            increase throughput between
+                                 Channel or InfiniBand.             application software and storage.
+RAID, Redundant Array of Inexpensive Disks, or Redundant Array of Independent Disks, is a
+data storage virtualization technology that combines multiple physical disk drive components
+into one or more logical units for the purposes of data redundancy, performance improvement,
+or both
+STORAGE NETWORKING
+                          Glossary of Terms
+•   SAN – Storage Area Network. A network of switches, typically fibre channel used for carrying SCSI or
+    FICON traffic
+•   FC – Fibre Channel. A protocol used to carry SCSI or FICON packets containing IO commands from a
+    server to a storage array
+•   SCSI – Small Computer System Interface. A bus based system or protocol used to carry block based
+    storage commands
+•   iSCSI – An IP based protocol capable of carrying SCSI commands to and from storage devices
+•   FICON – The protocol used to carry mainframe based IO
+•   MDS – The Cisco family of datacenter switches capable of carrying fiber channel traffic
+•   VSAN – Virtual SANs. A feature capable of creating logical SANs on a physical SAN infrastructure
+•   FCIP – Fibre Channel over IP. The protocol used to tunnel fiber channel packets over an IP
+    infrastructure. Used for extending a Fibre Channel SAN over long distances
+                      Block Storage
+•Structure & Access:
+  •Stores data in fixed-size blocks.
+  •Presents raw storage volumes that must be formatted with a file system.
+  •Accessed via protocols like iSCSI or Fibre Channel (common in SANs).
+•Characteristics:
+  •Provides high performance and low latency.
+  •Offers fine-grained control over data placement and caching.
+•Common Use Cases:
+  •Databases, virtual machine storage, transactional applications where speed
+  and efficiency are critical.
+                         File Storage
+•Structure & Access:
+  •Organizes data into files and directories using hierarchical file systems.
+  •Accessed over network protocols such as NFS, SMB, or CIFS (typical of
+  NAS systems).
+•Characteristics:
+  •Familiar to users with traditional folder/file organization.
+  •Ideal for collaborative environments with shared access and file-level
+  permissions.
+•Common Use Cases:
+  •Document management, user home directories, content repositories,
+  and collaborative file sharing.
+                     Object Storage
+•Structure & Access:
+  •Stores data as discrete objects that include the data itself, metadata, and
+  a unique identifier.
+  •Uses RESTful APIs (HTTP/HTTPS) for access, rather than traditional file
+  system protocols.
+•Characteristics:
+  •Highly scalable and distributed, making it well-suited for large volumes of
+  unstructured data.
+  •The embedded metadata enables sophisticated data management,
+  search, and retrieval.
+•Common Use Cases:
+  •Cloud storage services, backup and archival systems, media storage,
+  and big data analytics where scalability and cost-effectiveness are key.
+               Comparative Summary
+•Performance:
+   •Block Storage: Excels in performance and low latency, ideal for high-demand
+   applications.
+   •File Storage: Provides ease of use and collaborative sharing, with moderate
+   performance.
+   •Object Storage: Offers scalability and metadata-rich storage, often with higher latency
+   than block storage.
+•Scalability & Management:
+   •Object Storage: Designed to scale out massively with a flat namespace and efficient
+   metadata handling.
+   •Block & File Storage: May require more planning to scale and often need additional
+   management tools for large environments.
+•Choosing the Right Storage:
+   •Block Storage: Best for applications requiring high I/O performance and direct disk
+   access.
+   •File Storage: Suitable for environments where ease of file sharing and hierarchical
+   data organization are essential.
+   •Object Storage: Ideal for unstructured data at scale, especially when cost and long-
+   term data management are priorities.
+Enterprise Storage
+              What Is Fiber Channel?
+•   SCSI is a standard that defines an
+    interface between an initiator
+                                                     Applications
+    (usually a computer) and a target                                                Half-Duplex
+    (usually a storage device such as a                           File System        I/O Channel
+    hard disk)
+                                                             Block Device
+
+•   Logical Unit Number (LUN): A 64-
+                                                             SCSI Generic
+    bit field within SCSI that identifies
+    the logically addressable unit
+    within a target SCSI device             TCP/IP Stack
+
+
+•
+
+
+
+
+                                                                                                   SCSI
+                                             NIC Driver         Adapter Driver
+    SCSI I/O channel provides half-
+    duplex pipe for SCSI command,           NIC Adapter          SCSI Adapter
+    data, and status
+•   SCSI I/O channel can be internal or
+    external to host                                        SCSI
+                                                          Initiator
+•   Multiple SCSI I/O channels can                                                SCSI
+    exist within host                                                            Target
+                        What Is a SAN?
+                     The SCSI I/O Channel - Starting Point
+•   SCSI is a standard that defines an
+    interface between an initiator
+                                                     Applications
+    (usually a computer) and a target                                                Half-Duplex
+    (usually a storage device such as a                           File System        I/O Channel
+    hard disk)
+                                                             Block Device
+
+•   Logical Unit Number (LUN): A 64-
+                                                             SCSI Generic
+    bit field within SCSI that identifies
+    the logically addressable unit
+    within a target SCSI device             TCP/IP Stack
+
+
+•
+
+
+
+
+                                                                                                   SCSI
+                                             NIC Driver         Adapter Driver
+    SCSI I/O channel provides half-
+    duplex pipe for SCSI command,           NIC Adapter          SCSI Adapter
+    data, and status
+•   SCSI I/O channel can be internal or
+    external to host                                        SCSI
+                                                          Initiator
+•   Multiple SCSI I/O channels can                                                SCSI
+    exist within host                                                            Target
+      Storage Area Network (SAN)
+• Same SCSI protocol carried over a                                             Clients
+  network transport via serial
+  implementation
+• Transport must not jeopardize SCSI                            LAN
+  payload (security, integrity, latency)
+• Two primary transports to choose
+  from today, namely IP and Fibre                                          Servers
+  Channel
+• Fibre Channel provides high-speed                 Fibre
+  transport for SCSI payload via Host              Channel
+  Bus Adapter (HBA)                                 SAN
+
+• Fibre Channel overcomes many                                             Block
+  shortcomings of parallel I/O and                                        Storage
+  combines best attributes of a channel                                   Devices
+  and a network together
+    Characteristics and requirements of the SCSI protocol and emulating raw
+     block disk to the OS define the necessary fabric capabilities and design
+                  Enterprise vSAN
+• Enterprise
+  vSAN?VMware-
+  integrated, hyper-
+  converged storage
+  solution
+• Policy-driven, built
+  into the ESXi
+  hypervisor
+• Optimized for
+  vSphere
+  environments and
+  tightly coupled with
+  VMware tools
+                        Ceph
+• Open-source,
+  distributed storage
+  system
+• Provides object,
+  block, and file
+  storage interfaces
+• Designed for
+  scalability using
+  commodity hardware
+• vSAN for environments already leveraging
+  VMware
+• Ceph for heterogeneous, cloud-native, or
+  OpenStack deployments
+Enterprise Management
+
+PUPPET/CHEF/ANSIBLE
+                                                                                                           Configuration Management Tools
+
+                                                                                                                                                                                                                                                                                                                                                    https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTvOCErcOaPwNHbqfIcgs68ebnyvgbOCDkrsTC07rvF0_CdKEMV
+
+https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRssSa99bCN1EfG83tHmk6NJ-evN7LgGOO9dt3zkLnC5R334XkK
+                                                                                                               https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbXs3r6cq6MHOy4grO8MwNIT5bxvrpsMdSZokr9lfwvBOxBwoum3aSI3A
+
+
+
+
+                                                                                                                                                                                                                                 https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQIHz1IKiKIahh0YFnOlcyezq1eVGXj2MVhPWpyjw8KJTcKlyDRVHX_UeQG
+    What are Puppet and Chef?
+
+•    Puppet is a next-generation server automation tool. It is composed of a declarative
+     language for expressing system configuration, a client and server for distributing it,
+     and a library for realizing the configuration.
+•    Chef is a configuration management tool written in Ruby and Erlang. It uses a pure-
+     Ruby, domain-specific language (DSL) for writing system configuration "recipes".
+     Chef is used to streamline the task of configuring & maintaining a company's
+     servers, and can integrate with cloud-based platforms such as Rackspace and
+     Amazon EC2 to automatically provision and configure new machines.
+                               What is Ansible?
+•   Ansible is an IT automation engine that                               Sample Playbook
+    automates cloud provisioning, configuration      ---
+    management, application deployment, intra-
+    service orchestration, and many other IT         layer3ip:
+                                                       - { interface: vlan10, ip: 10.1.10.3, mask: 24 }
+    needs.                                             - { interface: vlan20, ip: 10.1.20.3, mask: 24 }
+
+•   It uses no agents and no additional custom       vpc:
+    security infrastructure, it uses a very simple       domain: 100
+    language (YAML, in the form of Ansible               systempri: 2000
+                                                         rolepri: 2000
+    Playbooks) that allow you to describe your           pkl:
+    automation jobs in a way that approaches               src: 10.1.20.3
+    plain English.                                         dest: 10.1.20.2
+                                                           vrf: keepalive
+
+                                                     hsrp_priority: 100
+
+                                                           https://github.com/jedelman8/nxos-ansible
+                       Declarative vs Imperative
+Puppet (declarative)                Shell script (imperative)
+
+user { ‘cgascoig’ :                 #!/bin/bash
+  ensure => present,
+  gid => ‘admin’,                   if ! getent group sysadmin >/dev/null
+}                                   then
+                                           echo "Group sysadmin does not exist, creating"
+                                           groupadd sysadmin
+group { ‘admin’ :                   fi
+  ensure => present,
+}                                   if ! getent passwd chris >/dev/null
+                                    then
+                                          echo "User chris does not exist, creating"
+                                          useradd --gid sysadmin chris
+                                    fi
+
+                                    USERGROUPID=`getent passwd chris | awk -F: '{print $4}'`
+                                    USERGROUPNAME=`getent group $USERGROUPID | awk -F: '{print
+                                    $1}'`
+
+
+                                    if [ "$USERGROUPNAME" != "sysadmin" ]
+                                    then
+                                           echo "Primary group of user chris is not sysadmin,
+                                    updating"
+                                           usermod --gid sysadmin chris
+                                    fi
+           Why Automation?
+• Tasks in code
+• Collaboration
+• Eliminate errors
+• Write once
+• Laziness
+• Etc….
+                      Why Ansible
+•   It is a free open source application
+•   Agent-less – No need for agent installation and management
+•   Python/YAML based
+•   Highly flexible and configuration management of systems.
+•   Large number of ready to use modules for system management
+•   Custom modules can be added if needed
+•   Configuration roll-back in case of error
+•   Simple and human readable
+•   Self documenting
+Components                                               Intranet/internet
+                                                         cloud
+                                            Aws,
+                                            Azure
+
+                                                                       csr1000v
+
+
+
+
+             Ad-hoc / playbook commands                                           127.0.0.1
+
+
+
+   Hosts
+ inventory                   Ansible                 Connection
+                                                       plugins
+
+                    Core
+ Playbooks                             Plugins
+                   Modules
+                                   For email,
+                                   stdout callback(s etc )
+IN-CLASS EXERCISE
+     In-Class: Programming with LLMs
+Use a language model to help your team write a program that does the following:
+1.      Takes a text string as input
+2.      Outputs a message about the sentiment of the text string, whether it’s “Positive”, “Negative” or “Neutral”. See also Sentiment
+        Analysis
+•    Include tests showing all the sentiments and submit a word document with screenshots of the program operations and tests.
+•    Include a link to your source code on github, etc..
+•    Use any programming language you prefer
+•    This is a group assignment
+•    Include the entire related LLM (ChatGPT) session history in your submission for this assignment, including all the prompts you used.
+•    Try Testing it on a sentiment dataset, e.g., https://www.kaggle.com/datasets/abhi8923shriv/sentiment-analysis-dataset
+•    Hint: TextBlob
+
+Extra Credit:
+•    II Use a language model to help your team solve HackerRank coding problems, in the
+     language of your choice:
+       •    https://www.hackerrank.com/domains/java
+       •    https://www.hackerrank.com/domains/c
+       •    https://www.hackerrank.com/domains/python
+       •    https://www.hackerrank.com/domains/cpp
+•    1.One each of: Easy, Medium, Hard
+     First, use a simplistic prompt, and show the initial score from HackerRank
+     Second, use Prompt Engineering techniques to refine your answer, and show the HackerRank score for the improved answer
+                                     References
+•   Operating Systems, Sibsankar Haldar; Alex Aravind, Pearson, 2009
+•   The Open Group’s “Unix Past”: http://www.unix.org/what_is_unix/history_timeline.html
+•   The Technical and Social History of Software Engineering, Capers Jones, Addison-Wesley, 2013
+•   http://afnog.github.io/sse/ansible/Ansible_Presentation.pptx
+•   https://searchstorage.techtarget.com/definition/SSD-solid-state-drive
+•   http://download.microsoft.com/download/5/9/8/5987FA9D-06DF-4B71-97DB-EA8E5649C126/01-
+    Introduction%20to%20Active%20Directory.pptx
+•   http://download.microsoft.com/download/2/1/B/21BF1D7C-F865-4CC2-B390-FCA461498DA9/06-
+    Active%20Directory%20Lightweight%20Directory%20Services.pptx
+•   https://www2.cs.uh.edu/~paris/6360/PowerPoint/Ceph.pptx
+•   https://www.eecg.toronto.edu/~yuan/teaching/ece344/slides/lec2_arch.pptx
+
+NIST (National Institute for Standards and Technology), Guide to Secure Web Services
+http://csrc.nist.gov/publications/nistpubs/800-95/SP800-95.pdf
+
+OASIS (Organization for the Advancement of Structured Information Standards):
+Authorization Context for the OASIS Security Service Markup Language (SAML) V2.0
+http://docs.oasis-open.org/security/saml/v2.0/saml-authn-context-2.0-os.pdf
+                 Homework
+• Reading:
+  – Newman (ch. 2)
+  – Understanding IP Addressing:
+    https://www.cisco.com/c/en/us/support/docs/ip/r
+    outing-information-protocol-rip/13788-3.pdf
+• HW 1 Ansible Assignment
+APPENDIX
+         Installation of Ansible
+
+Install packages below on the Server Machine
+  $ sudo apt-get install python-yaml
+  python-jinja2 python-paramiko python-
+  crypto python-keyczar ansible
+
+
+Install packages below on the Client Machines
+  $ sudo apt-get install python-crypto
+  python-keyczar
+            Create the RSA Key Pair
+• The first step is to create the key pair on the Server machine
+       $ ssh-keygen –t rsa
+
+
+• Once you have entered the Gen Key command, you will get a few
+  more questions:
+• Enter file in which to save the key (/home/test/.ssh/id_rsa):
+• Enter no password for the next prompt
+• Copy the Public Key
+       ssh-copy-id test@192.168.85.135
+• Repeat the same process for other machines you wish to login
+  automatically with.
+• Ensure the test username has sudo access to the remote clients
+     Howto: check connection with ping
+Inventory file: hosts
+
+          [nso]
+          nso1 ansible_host=127.0.0.1 ansible_user=vagrant ansible_port=2222
+
+ Command:
+
+          $ ansible -m ping nso1
+          nso1 | SUCCESS => {
+              "ansible_facts": {
+                  "discovered_interpreter_python":
+          "/usr/bin/python"                                                    nso1
+              },
+              "changed": false,
+              "ping": "pong"
+          }
+
+
+
+Command verbose mode:
+          ansible -m ping nso1 -vvv
+          Create the RSA Key Pair
+•   The first step is to create the key pair on the Server machine
+             $ ssh-keygen –t rsa
+
+
+
+•   Once you have entered the Gen Key command, you will get a few more questions:
+
+     – Enter file in which to save the key (~/.ssh/id_rsa):
+
+     – Enter no password for the next prompt
+•   Copy the Public Key
+             ssh-copy-id <user@target-machine>
+
+
+
+•   Repeat the same process for other machines you wish to login automatically with.
+
+•   Ensure the username has sudo access on the remote clients
+Ansible does not expose a channel to allow communication between the user and the
+ ssh process to accept a password manually to decrypt an ssh key when using the ssh
+connection plugin (which is the default). The use of ssh-agent is highly recommended.
+
+                                       function start_agent {
+                                           echo "Initialising new SSH agent..."
+                                           /usr/bin/ssh-agent | sed 's/^echo/#echo/' >
+                                       "${SSH_ENV}"
+                                           echo succeeded
+ •   ssh-agent is a program to             chmod 600 "${SSH_ENV}"
+                                           . "${SSH_ENV}" > /dev/null
+     hold private keys used for            /usr/bin/ssh-add;
+                                       }
+     public key authentication
+     (RSA, DSA). The idea is that      # Source SSH settings, if applicable
+
+     ssh-agent is started in the       if [ -f "${SSH_ENV}" ]; then
+                                            . "${SSH_ENV}" > /dev/null
+     beginning of an X-session or a         #ps ${SSH_AGENT_PID} doesn't work under cywgin
+     login session, and all other           ps -ef | grep ${SSH_AGENT_PID} | grep ssh-agent$ >
+                                       /dev/null || {
+     windows or programs are                    start_agent;
+     started as clients to the ssh-    else
+                                            }
+
+     agent program.                         start_agent;
+                                       fi
+
+
+
+ See also: https://developer.github.com/v3/guides/using-ssh-agent-forwarding/
+Validating Ansible install
+
+ $ ansible localhost -m ping
+ localhost | SUCCESS => {
+     "changed": false,
+     "ping": "pong"
+ }
+                     Ad-hoc commands:
+syntax :
+    ansible <pattern> -m <module_name> -a "<module options>"
+    ansible-doc -t module setup
+
+
+
+Example:
+    $ ansible nso1 --become -m service -a "name=firewalld state=stopped" --ask-become-pass
+    BECOME password: xxxxxx
+             nso1 | SUCCESS => { "ansible_facts": { "discovered_interpreter_python":
+    "/usr/bin/python" }
+
+
+Inventory file: hosts
+
+     [nso]
+     nso1 ansible_host=127.0.0.1 ansible_user=vagrant ansible_port=2222
+     Raw module – a renegade !!
+    • Doesn't go through the module subsystem
+    • Executes a low-down and dirty SSH command
+    • Arguments are run directly through the configured remote shell.
+    • Standard output, error output and return code are returned when available.
+    • No change handler support for this module.
+
+When to use?
+   speaking to any devices such as routers that do not have any Python installed.
+                        Ad-hoc commands : raw
+Inventory file: hosts
+                         module on device(s)
+     [nso]
+     nso1 ansible_host=127.0.0.1 ansible_user=vagrant ansible_port=2222
+     [routers]
+     R2 ansible_host=10.122.32.74 ansible_user=zsnso04 private_key_file=/Users/tperiasa/.ssh/id_rsa
+
+
+
+
+Command:
+
+     $ ansible R1 -m raw -a "show running-config | include user" -u zsnso01 -k
+     SSH password:
+     R1 | CHANGED | rc=0 >>
+     username zsnso01 privilege 15 password 0 xxxxxxx
+     username tperiasa privilege 15 password 0 xxxxxxx
+     Shared connection to 172.16.5.159 closed.
+       Playbook example
+--- # file: webservers.yml
+- hosts: webservers
+  handlers:
+    - name: reload apache2
+      service: name=apache2 state=reloaded
+  tasks:
+    - name: Install Apache HTTP server
+      apt: name=apache2 update_cache=yes
+    - name: Install Apache Modules
+      apache2_module: name={{ item }} state=present
+      with_items:
+        - proxy
+        - proxy_httpd
+      notify: reload apache2
+  remote_user: deploy
+  sudo: yes
+                        Playbooks
+What is a Playbook?
+• Describes policies your managed machines shall enforce
+• Consist of vars, tasks, handlers, files, templates and roles
+• Expressed in the YAML format (dictionaries, lists and scalars)
+
+BASIC
+• Manage configurations of and deployments to remote machines
+ADVANCED
+• Sequence multi-tier rollouts involving rolling updates, and can delegate actions
+   to other hosts, interacting with monitoring servers and load balancers along the
+   way
+                  Playbook Concepts
+•   Hosts and Users – The specific machines in your infrastructure to target and details of the
+    remote user for access
+•   Task – a specific, modular item of work that needs to be done
+•   Play – the set of hosts and tasks to be executed on those hosts
+•   Modules – a package of scripts for specific functionality (unix paradigm)
+•   Variables – Reference values that can be used in tasks or in template files. Any valid YAML
+    value can be used, String, Boolean, List, Dictionary. Reference with {{ braces }}
+    notation
+             Playbooks – Sections
+• Playbook contains Plays
+• Plays contain Tasks
+• Tasks call Modules
+• Tasks run Sequentially
+  (asynchronous)
+• Handlers are triggered by
+  Tasks (run once at the end
+  of Play)
+    Playbooks – Variables
+                       vars:
+                          key_file: /etc/nginx/ssl/nginx.key
+•   Varibles              cert_file: /etc/nginx/ssl/nginx.crt
+                          conf_file: /etc/nginx/sites-
+                       available/default
+                          server_name: localhost
+
+•   Ansible also allows you to put variables into one or more files, using a section
+    called vars_files     vars_files:
+                             -
+                          nginx.yml
+
+
+•   To set the value of a variable based on the result of a task, create a registered
+    variable using the register clause when invoking a module
+
+tasks:
+- name: getting ip address of eth0
+  shell: ip r l | grep -e eth0 | grep default | grep -oE "[0-9]{1,3}\.[0-9]{1,3}\.[0-
+9]{1,3}\.[0-9]{1,3}"
+  register: eth0
+                Playbooks – Facts
+•   Facts are information discovered from a Host
+
+       $ ansible -m setup localhost
+       localhost | SUCCESS => {
+           "ansible_facts": {
+               "ansible_all_ipv4_addresses": [
+                   "172.23.122.41"
+               ],
+               "ansible_all_ipv6_addresses": [
+                   "fe80::250:56ff:feab:ab41"
+               ],
+               "ansible_apparmor": {
+                   "status": "disabled"
+               },
+               "ansible_architecture": "x86_64",
+               "ansible_bios_date": "10/22/2013",
+               "ansible_bios_version": "6.00",
+               "ansible_cmdline": {
+                   "KEYBOARDTYPE": "pc",
+                   "KEYTABLE": "us",
+                   "LANG": "en_US.UTF-8",
+                     Privilege Escalation
+•   Ansible allows you to ‘become’ another user
+     – Uses tools like: sudo, su, pfexec, doas, pbrun, dzdo, ksu,
+        runas, machinectl and others
+•   Directives                                         - name: Run a command as nobody
+                                                          command: somecommand
+     – become                                             become: yes
+                                                          become_method: su
+      set to yes to activate privilege escalation.        become_user: nobody
+                                                          become_flags: '-s /bin/sh'
+     – become_user
+      set to user with desired privileges — the user you become, NOT the user you login as.
+       Does NOT imply become: yes, to allow it to be set at host level.
+     – become_method
+      (at play or task level) overrides the default method set in ansible.cfg, set to
+        sudo/su/pbrun/pfexec/doas/dzdo/ksu/runas/machinectl
+     – become_flags
+      (at play or task level) permit the use of specific flags for the tasks or role.
+      Example: change the user to nobody when the shell is set to no login.
+                          Tasks and Handlers
+                                    - name: template
+                                    configuration file
+                                      template:
+                                        src: template.j2
+                                        dest: /etc/foo.conf
+                                      notify:
+                                         - restart memcached
+                                         - restart apache
+
+
+•   Ansible modules should be idempotent and should relay when they have made a change on the remote
+    system
+•   Ansible Playbooks recognize this and have a basic event system that can be used to respond to change
+•   Actions called notify are triggered at the end of each block of tasks in a play, and will only be triggered
+    once even if notified by multiple different tasks – e.g. multiple resources may indicate that apache
+    needs to be restarted because they have changed a config file, but apache will only be bounced once to
+    avoid unnecessary restarts.
+•   The things listed in the notify section of a task are called handlers.
+•   Handlers are lists of tasks, not really any different from regular tasks, that are referenced by a globally
+    unique name, and are notified by notifiers. If nothing notifies a handler, it will not run. Regardless of
+    how many tasks notify a handler, it will run only once, after all of the tasks complete in a particular play.
+                    Asynchronous Tasks
+    ---
+    - hosts: all
+      remote_user: root
+
+     tasks:
+     - name: simulate long running op (15 sec), wait for up to 45 sec, poll every 5 sec
+       command: /bin/sleep 15
+       async: 45
+       poll: 5
+
+
+•   By default tasks in playbooks block, meaning the connections stay open until the
+    task is done on each node. This may not always be desirable, or you may be running
+    operations that take longer than the SSH timeout
+•   To avoid blocking or timeout issues, you can use asynchronous mode to run all of
+    your tasks at once and then poll until they are done
+•   To launch a task asynchronously, specify its maximum runtime and how frequently
+    you would like to poll for status. The default poll value is 10 seconds if you do not
+    specify a value for poll:
+                                 Magic Variables
+                                                                If your database server wants to use the value of a
+•   There are a few variables that define the meta              ‘fact’ from another node, or an inventory variable
+    information about the nodes, inventory, and plays, for      assigned to another node, it’s easy to do so within
+    example, which groups a node belongs to, what groups        a template or even an action line:
+    are part of the inventory, which nodes belong to which
+    group, and so on. These variables, which are implicitly
+    set, are called magic variables, and are very useful for
+                                                                {{ hostvars['test.cisco.com']['ansible_distribution'] }}
+    discovering nodes and topology information
+•   The most important of these are hostvars,
+    group_names, and groups. Users should not use these
+    names themselves as they are reserved. environment is
+    also reserved
+•   hostvars lets you ask about the variables of another
+    host, including facts that have been gathered about
+    that host. If, at this point, you haven’t talked to that
+    host yet in any play in the playbook or set of playbooks,
+    you can still get the variables, but you will not be able
+    to see the facts.
+                                        Blocks
+                                                            tasks:
+•   Blocks allow for logical grouping of tasks and in         - name: Install Apache
+                                                                block:
+    play error handling                                            - yum:
+•   Most of what you can apply to a single task can be                 name: "{{ item }}"
+                                                                       state: installed
+    applied at the block level                                       with_items:
+                                                                       - httpd
+•   In the example to the right, each of the 3 tasks will              - memcached
+                                                                   - template:
+    be executed after appending the when condition                     src: templates/src.j2
+                                                                       dest: /etc/foo.conf
+    from the block and evaluating it in the task’s                 - service:
+                                                                       name: bar
+    context. Also they inherit the privilege escalation                state: started
+                                                                       enabled: True
+    directives enabling “become to root” for all the            when: ansible_distribution == 'CentOS'
+                                                                become: true
+    enclosed tasks                                              become_user: root
+    Includes and Imports                                      # common_tasks.yml
+                                                              - name: placeholder foo
+                                                                command: /bin/foo
+                                                              - name: placeholder bar
+import statements are pre-processed at the time                 command: /bin/bar
+playbooks are parsed.
+                                                              tasks:
+include statements are processed as they encountered          - import_tasks: common_tasks.yml
+during the execution of the playbook.                         # or
+                                                              - include_tasks: common_tasks.yml
+
+
+•   Breaking tasks up into different files is an excellent
+                                                              tasks:
+    way to organize complex sets of tasks or reuse            - import_tasks: wordpress.yml
+    them. A task file simply contains a flat list of tasks:     vars:
+                                                                  wp_user: timmy
+•   You can then use import_tasks or include_tasks to         - import_tasks: wordpress.yml
+                                                                vars:
+    execute the tasks in a file in the main task list:            wp_user: alice
+                                                              - import_tasks: wordpress.yml
+•   You can also pass variables into imports and                vars:
+    includes:                                                     wp_user: bob
+               Tags                                        tasks:
+                                                               - yum:
+                                                                    name: "{{ item }}"
+•   If you have a large playbook it may                             state: installed
+                                                                  loop:
+    become useful to be able to run a                                - httpd
+    specific part of the configuration                               - memcached
+                                                                  tags:
+    without running the whole playbook.                              - packages
+                                                               - template:
+•   Both plays and tasks support a “tags:”                          src: templates/src.j2
+    attribute                                                       dest: /etc/foo.conf
+                                                                  tags:
+                                                                     - configuration
+
+     If you wanted to just run the “configuration” and “packages” part of a very long playbook,
+     you could do this:
+
+     ansible-playbook example.yml --tags "configuration,packages"
+
+     On the other hand, if you want to run a playbook without certain tasks, you could do this:
+
+     ansible-playbook example.yml --skip-tags "notification"
+     Tag:
+  “always”
+tasks:                                                - name: "verify device {{ nso.os_upgrade.device }}"
+- name: Load variables                                  nso_verify:
+  include_vars:                                           url: "{{ nso.os_upgrade.url }}"
+    file: nso.yaml                                        username: "{{ nso.os_upgrade.username }}"
+    name: nso                                             password: "{{ nso.os_upgrade.password }}"
+  tags:                                                   data:
+    - always                                                tailf-ncs:devices:
+                                                              device:
+- name: create device                                         - name: "{{ nso.os_upgrade.device }}"
+  nso_config:                                                   state:
+    url: "{{ nso.os_upgrade.url }}"                                "admin-state": unlocked
+    username: "{{ nso.os_upgrade.username }}"                   address: "{{ nso.os_upgrade.address }}"
+    password: "{{ nso.os_upgrade.password }}"           tags:
+    data:                                                 - post_create
+      "tailf-ncs:devices":                                - verify
+        device:
+          -
+            name: "{{ nso.os_upgrade.device }}"
+            address: "{{ nso.os_upgrade.address }}"
+                                                        Task ‘Load Variables’ have to be run for other tasks.
+            authgroup: osauth_group                    ansible-playbook onboard-device.yml --tags ”create,
+            "device-type":                             verify"
+                cli:
+                  "ned-id": "cisco-iosxr-cli-7.12"
+  tags: create                                                  Why do you think ”verify device” task will fail?
+                                                                Answer:
+                                                                   missing “admin-state: unlocked” in “create device”
+       commands: points to ponder
+•   Passing Varibles via CLI
+          ansible-playbook playbook.yml -e "USERNAME=user001"
+
+
+•   Check mode (Simulation – it will not make any changes on remote systems)
+          ansible-playbook playbooks/PLAYBOOK_NAME.yml --check
+
+
+
+•   Diff mode (reports changes made or, if used with --check, the changes that
+    would have been made.
+          ansible-playbook playbooks/PLAYBOOK_NAME.yml –-check --diff
+
+
+•   --syntax-check option, checks only syntax
+           ansible-playbook playbooks/PLAYBOOK_NAME.yml –-syntax-check
+
+
+•   Copy file from Ansible server to target machines using the copy module
+      ansible -m copy -a "src=/tmp/file dest=/tmp/filetarget;" all
+More: facts and                         ansible nso1 -m setup -a 'filter=ansible_eth*’
+
+
+    setup                               ansible nso1 -m setup -a 'filter=ansible_local'
+
+
+
+
+                                                $ ansible nso1 -m setup -a 'filter=ansible_eth*’
+                                                nso1 | SUCCESS => {
+                                                    "ansible_facts": {
+                                                        "ansible_eth0": {
+                        nso1                                "active": true,
+                                                            "device": "eth0",
+                                                ….
+                                                 "ipv4": {
+                                                                "address": "10.0.2.15"
+
+
+
+
+/etc/ansible/facts.d
+                                                $ ansible nso1 -m setup -a 'filter=ansible_local'
+[testing_fact]                                  nso1 | SUCCESS => {
+tutorial=session1: checking facts                   "ansible_facts": {
+author=tk.periasamy                                     "ansible_local": {
+                                                            "test": {
+tobecontinued=session2                                          "ethernet_info": {
+                                                                    "notes": "network bridged with
+[ethernet_info]                                 virtualbox 10.0.2.15
+                                                ...
+notes=network bridged with virtualbox                   }
+10.0.2.15                                           },
+       roles: modularization / reuse
+• Primary mechanism to break playbook into set of files
+• Simplifies writing complex LONG playbooks
+• Set of behavior we apply to a host or set of hosts
+  Examples: database role, webserver role, firewall role
+
+Typical Firewall role:
+   –   roles/firewall/tasks/main.yml
+
+Tasks
+   –  roles/firewall/templates
+     Holds jinja2 template files (example: POLICIES, RULES etc)
+   – roles/firewall/handlers/main.yml
+     Handlers
+   – roles/firewall/vars
+     Variables that should not be overridden
+   – roles/firewall/files
+     Holds files to be uploaded to hosts (example: script files)
+        Ansible Documentation
+• You can find more explanation in the Ansible
+  Docs.
+  – Ad-hoc commands
+  – Inventories
+  – Variables
+  – Modules
+  – Playbook Roles
+

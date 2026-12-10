@@ -1,0 +1,2201 @@
+WEBVTT
+
+00:27:50.000 --> 00:27:54.000
+Andrew Bond: Sorry, somebody just started some AI thing or another.
+
+00:27:58.000 --> 00:28:01.000
+Andrew Bond: So where was I? Let's see…
+
+00:28:01.000 --> 00:28:02.000
+Andrew Bond: Now I lost my train of thought.
+
+00:28:03.000 --> 00:28:04.000
+Andrew Bond: Alright, so…
+
+00:28:04.000 --> 00:28:13.000
+Andrew Bond: the way these extensions are gonna talk to the core is the things you already know about, right? Events, uh, an API.
+
+00:28:13.000 --> 00:28:17.000
+Andrew Bond: Uh, uh, side-by-side apps that can call the core rather than change it.
+
+00:28:21.000 --> 00:28:28.000
+Andrew Bond: So, if the vendor is shipping an AI agent inside the core, and you keep the core clean.
+
+00:28:28.000 --> 00:28:34.000
+Andrew Bond: The vendor owns more of your process than before, right? So this is a trade-off you have to be willing to make.
+
+00:28:39.000 --> 00:28:45.000
+Andrew Bond: So why is replacing an ERP so hard, right? These things can get buried in like a tick.
+
+00:28:47.000 --> 00:28:51.000
+Andrew Bond: So there's essentially four reasons. The first is data gravity.
+
+00:28:51.000 --> 00:29:00.000
+Andrew Bond: And ERP is holding decades of transactions and master data, and we have processes that are built around that data.
+
+00:29:00.000 --> 00:29:04.000
+Andrew Bond: If you're gonna move it, now you have to clean it. Map it.
+
+00:29:04.000 --> 00:29:10.000
+Andrew Bond: demonstrate that nothing was lost in the process, right? So this… this can be difficult.
+
+00:29:11.000 --> 00:29:17.000
+Andrew Bond: Processes actually are the org chart in many of these organizations. ERP and codes.
+
+00:29:17.000 --> 00:29:23.000
+Andrew Bond: Who approves what? Who can ship? Who can pay? Uh, if you change the system.
+
+00:29:23.000 --> 00:29:29.000
+Andrew Bond: And you change people's jobs, right? That's why these projects fail on the people, not the code.
+
+00:29:31.000 --> 00:29:34.000
+Andrew Bond: Big Bang vs Phased Cutover.
+
+00:29:34.000 --> 00:29:37.000
+Andrew Bond: So there are two tests.
+
+00:29:37.000 --> 00:29:40.000
+Andrew Bond: Case studies that you should know about.
+
+00:29:40.000 --> 00:29:49.000
+Andrew Bond: Hershey, right, the big chocolate company, switched on a new ERP supply chain and CRM system at once in 1999.
+
+00:29:49.000 --> 00:29:56.000
+Andrew Bond: and couldn't ship its Halloween candy that year, right? So they lost orders in the hundreds of millions of dollars.
+
+00:29:58.000 --> 00:30:04.000
+Andrew Bond: Lidl, the German grocer, abandoned an SAP project in 2018.
+
+00:30:04.000 --> 00:30:15.000
+Andrew Bond: after 7 years and a reported 500 million dollar… a million euros, uh, loss, uh, or investment in an abandoned project, right? So these are Big Bang stories.
+
+00:30:18.000 --> 00:30:24.000
+Andrew Bond: So the realistic posture, right, is, you know, a strangulation.
+
+00:30:24.000 --> 00:30:28.000
+Andrew Bond: Uh, if you build new capabilities around the edges of old systems.
+
+00:30:29.000 --> 00:30:35.000
+Andrew Bond: You can move traffic over piece by piece. You can retire the old parts.
+
+00:30:35.000 --> 00:30:38.000
+Andrew Bond: When nothing uses them anymore.
+
+00:30:38.000 --> 00:30:43.000
+Andrew Bond: Rip and replace is rarely the answer, right? This is a way to…
+
+00:30:43.000 --> 00:30:45.000
+Andrew Bond: Have it blow up in your face, essentially.
+
+00:30:48.000 --> 00:30:54.000
+Andrew Bond: Alright, so let's first do some classic background, right? So before we talk about the systems, we need the…
+
+00:30:54.000 --> 00:31:01.000
+Andrew Bond: See the problem they solve, and how companies are organized, and why that organization can get in the way of the process.
+
+00:31:02.000 --> 00:31:07.000
+Andrew Bond: So, most of the companies you're gonna be involved with in your career.
+
+00:31:07.000 --> 00:31:23.000
+Andrew Bond: have some type of functional structure, where the company is divided into departments, and each one owns a set of related activities. Purchasing buys, the warehouse receives and ships, accounting handles money.
+
+00:31:23.000 --> 00:31:27.000
+Andrew Bond: Sales and marketing find customers and sell things.
+
+00:31:36.000 --> 00:31:40.000
+Andrew Bond: So, if you see these arrows in the right side of the picture there.
+
+00:31:40.000 --> 00:31:51.000
+Andrew Bond: The real work doesn't stay inside one box. A single customer order starts in sales, it needs a warehouse to ship it, it ends in accounting when the invoice is paid.
+
+00:31:51.000 --> 00:31:57.000
+Andrew Bond: And we can see these departments are vertical, the processes run across them. Well, here it's showing them horizontally, but…
+
+00:31:58.000 --> 00:31:59.000
+Andrew Bond: It's considered a vertical.
+
+00:32:02.000 --> 00:32:12.000
+Andrew Bond: Right, so hold that picture. Uh, every system that we talk about tonight is existing because the process is crossing these boundaries, these department…
+
+00:32:12.000 --> 00:32:16.000
+Andrew Bond: Uh, uh, uh, organizational, uh, boundaries.
+
+00:32:19.000 --> 00:32:26.000
+Andrew Bond: So when I was talking about vertical, I was talking about that silo effect, right? Imagine that previous slide, but turned sideways, so those things were vertical.
+
+00:32:27.000 --> 00:32:32.000
+Andrew Bond: Didn't really fit in the picture, though. So, people in different functional areas…
+
+00:32:32.000 --> 00:32:40.000
+Andrew Bond: are performing their steps in isolation, right? They don't necessarily know what came before, or even what comes next.
+
+00:32:41.000 --> 00:32:47.000
+Andrew Bond: They're doing their part of the process, and just handing it, tossing it over the wall to whoever's there to pick it up.
+
+00:32:48.000 --> 00:32:56.000
+Andrew Bond: They can lose sight of that big picture, of that larger process, whether it's procurement, fulfillment, or any other common business process.
+
+00:32:57.000 --> 00:33:02.000
+Andrew Bond: This is the silo effect, because we're essentially blind to what's happening in these other…
+
+00:33:02.000 --> 00:33:07.000
+Andrew Bond: Uh, organizations, or groups, or silos, and this becomes a major challenge.
+
+00:33:07.000 --> 00:33:10.000
+Andrew Bond: to coordinate effectively and efficiently.
+
+00:33:10.000 --> 00:33:12.000
+Andrew Bond: And reliably.
+
+00:33:12.000 --> 00:33:15.000
+Andrew Bond: and do error handling when things go wrong.
+
+00:33:18.000 --> 00:33:23.000
+Andrew Bond: So we have these business processes that span departments.
+
+00:33:23.000 --> 00:33:29.000
+Andrew Bond: Today, these are also spanning countries, right? The organizations span the globe many times.
+
+00:33:30.000 --> 00:33:40.000
+Andrew Bond: And we see here, right, buying a component in Italy, uh, building it… a bicycle in Germany, selling it in the United States…
+
+00:33:41.000 --> 00:33:44.000
+Andrew Bond: Where was this thing made, right?
+
+00:33:44.000 --> 00:33:48.000
+Andrew Bond: Uh, uh, what kind of business is this? Uh, uh.
+
+00:33:48.000 --> 00:33:52.000
+Andrew Bond: If each department is keeping their own spreadsheet.
+
+00:33:52.000 --> 00:33:56.000
+Andrew Bond: Systems, reporting processes from end to end.
+
+00:33:57.000 --> 00:34:07.000
+Andrew Bond: across departments and locations are these enterprise systems, right? So, ERP, CRM, supply chain management, these are examples of this.
+
+00:34:13.000 --> 00:34:20.000
+Andrew Bond: So, in 1962, Douglas Engelbart wrote about augmenting human intellect.
+
+00:34:20.000 --> 00:34:26.000
+Andrew Bond: With computers, to raise a group's ability to understand and solve complex problems.
+
+00:34:26.000 --> 00:34:42.000
+Andrew Bond: So this idea became groupware, right? Teams! It was the logical, uh, extension, or evolution of this concept. It's allowing people to communicate, right? Instant messaging, or sharing documents, or all this sort of thing. This is where the idea originated.
+
+00:34:44.000 --> 00:34:55.000
+Andrew Bond: This was originally Lotus Notes, so I'm not going to show you a history lesson, but it's essentially a very primitive version of the tools we know and love today. I'm not going to go into too much detail there, you get the idea.
+
+00:34:56.000 --> 00:35:01.000
+Andrew Bond: So this is an example of an enterprise system. So these enterprise systems.
+
+00:35:01.000 --> 00:35:05.000
+Andrew Bond: or systems that support the enterprise.
+
+00:35:05.000 --> 00:35:11.000
+Andrew Bond: To buy, make, sell, design, plan, store, service.
+
+00:35:11.000 --> 00:35:15.000
+Andrew Bond: Uh, manage, uh, track, right, all of these types of things.
+
+00:35:17.000 --> 00:35:24.000
+Andrew Bond: Three of these are going to be talked about in more detail, right? So, think about procurement. So, this is buying a thing.
+
+00:35:25.000 --> 00:35:27.000
+Andrew Bond: Right.
+
+00:35:27.000 --> 00:35:32.000
+Andrew Bond: Fulfillment is selling a thing, right? You order something, you fulfill the order, order to cash.
+
+00:35:32.000 --> 00:35:41.000
+Andrew Bond: production is making a thing, right? So, you gotta have material to do the manufacturing, to the production, you know, there's an input and the output.
+
+00:35:41.000 --> 00:35:43.000
+Andrew Bond: And they have to be matched.
+
+00:35:46.000 --> 00:35:56.000
+Andrew Bond: The last two ones are something people confuse. Financial accounting is tracking the company for outsiders, the tax authorities, the investors, the auditors.
+
+00:35:57.000 --> 00:36:10.000
+Andrew Bond: Management accounting, however, this is something SAP calls controlling, is tracking things for insiders. Which product line makes money? Which cost center is overspending their budget?
+
+00:36:12.000 --> 00:36:14.000
+Andrew Bond: So that diagram in the top right.
+
+00:36:14.000 --> 00:36:20.000
+Andrew Bond: is kind of that key idea. Every process is a trigger, then the steps.
+
+00:36:20.000 --> 00:36:23.000
+Andrew Bond: That are in several functional areas.
+
+00:36:23.000 --> 00:36:24.000
+Andrew Bond: and then an outcome.
+
+00:36:28.000 --> 00:36:39.000
+Andrew Bond: So, how are these systems built? So, you can start with client-server, right? We were talking about different architectures with multiple layers, a presentation layer where you interact with the application.
+
+00:36:39.000 --> 00:36:46.000
+Andrew Bond: uh, business logic, a data layer, uh, so we see a diagram that can be used for these types of things. Clients.
+
+00:36:46.000 --> 00:36:53.000
+Andrew Bond: Talking to several application servers, you can share a common database server, not the best pattern.
+
+00:36:53.000 --> 00:37:01.000
+Andrew Bond: Uh, but in these legacy architectures, right, Oracle Application Server, you better believe all those applications were using the same database.
+
+00:37:02.000 --> 00:37:11.000
+Andrew Bond: Nowadays, we're in a more service-oriented architecture, right? So, uh, extending this architecture, uh, paradigm.
+
+00:37:11.000 --> 00:37:17.000
+Andrew Bond: With multiple client-server applications, message handling, message bus…
+
+00:37:17.000 --> 00:37:23.000
+Andrew Bond: Uh, microservice architectures are technically a subset of these types of architectures.
+
+00:37:27.000 --> 00:37:36.000
+Andrew Bond: Right, so remember these services, uh, the four properties of a service. That might be a good midterm exam question. What are the four properties of a service?
+
+00:37:36.000 --> 00:37:40.000
+Andrew Bond: And then you have to select all that apply, right? So…
+
+00:37:40.000 --> 00:37:50.000
+Andrew Bond: Think of what these properties are. Logically representing a business activity, being self-contained, being a black box so its internals are hidden.
+
+00:37:51.000 --> 00:37:57.000
+Andrew Bond: may be composed of other underlying services, right? So these are all the properties that are important.
+
+00:38:01.000 --> 00:38:07.000
+Andrew Bond: So, ERP, as an architecture, uh, uh, uh, as a system.
+
+00:38:07.000 --> 00:38:15.000
+Andrew Bond: focusing on these intra-company processes, right? So, the operations that are performed within an organization.
+
+00:38:15.000 --> 00:38:18.000
+Andrew Bond: Integrating functions…
+
+00:38:18.000 --> 00:38:20.000
+Andrew Bond: Across the business.
+
+00:38:20.000 --> 00:38:26.000
+Andrew Bond: So, see what we have here? Finance, sales, materials, manufacturing, human capital…
+
+00:38:26.000 --> 00:38:30.000
+Andrew Bond: These are like modules that you can then…
+
+00:38:30.000 --> 00:38:36.000
+Andrew Bond: band across the middle, right? So, forecasting, budgeting, planning is what integration buys you.
+
+00:38:36.000 --> 00:38:41.000
+Andrew Bond: You can only plan across departments if their data…
+
+00:38:41.000 --> 00:38:50.000
+Andrew Bond: is connected. It doesn't have to all be in one place, but it has to be… right, you have to be able to join it, there has to be relation… it has to have those relations.
+
+00:38:52.000 --> 00:38:56.000
+Andrew Bond: And then, at the bottom, right, we can see vendors' technology stacks.
+
+00:38:56.000 --> 00:39:02.000
+Andrew Bond: Right, so how it's being implemented can be very different depending on the particular stack.
+
+00:39:05.000 --> 00:39:13.000
+Andrew Bond: So let's dig into this idea of ERP. So the practice of consolidating planning, manufacturing, sales, marketing into one.
+
+00:39:13.000 --> 00:39:19.000
+Andrew Bond: management system. So, all the databases across departments into a single database.
+
+00:39:19.000 --> 00:39:23.000
+Andrew Bond: A single source of truth, as they say.
+
+00:39:27.000 --> 00:39:34.000
+Andrew Bond: So before ERP, these departments had their own systems, their own copy of the customer information.
+
+00:39:34.000 --> 00:39:41.000
+Andrew Bond: After ERP, there's one customer record that's then read by the departments. There's a single source of truth.
+
+00:39:41.000 --> 00:39:44.000
+Andrew Bond: Rather than conflicting truth, which causes…
+
+00:39:44.000 --> 00:39:45.000
+Andrew Bond: conflicts.
+
+00:39:52.000 --> 00:39:58.000
+Andrew Bond: So, who sells ERP, right? So, here is a relatively recent…
+
+00:39:58.000 --> 00:40:02.000
+Andrew Bond: Ranking of the top 10 ERP systems from 2025.
+
+00:40:03.000 --> 00:40:14.000
+Andrew Bond: Right, so in the top right, we have the enterprise leaders, right? SAP S4 HANA, Oracle Cloud ERP, Microsoft Dynamics 365, NetSuite.
+
+00:40:14.000 --> 00:40:19.000
+Andrew Bond: At the bottom right, we see the leaders for small and mid-sized businesses.
+
+00:40:19.000 --> 00:40:22.000
+Andrew Bond: Companies like Udo sit down here.
+
+00:40:22.000 --> 00:40:24.000
+Andrew Bond: Open source.
+
+00:40:24.000 --> 00:40:27.000
+Andrew Bond: Useful for startups and small entities.
+
+00:40:29.000 --> 00:40:38.000
+Andrew Bond: So, you see the point here. Large companies run the professional, big-ticket platforms. Mid-sized companies run Dynamics or NetSuite.
+
+00:40:38.000 --> 00:40:43.000
+Andrew Bond: Small, individual, whatever their accountant is recommending, as you see.
+
+00:40:45.000 --> 00:40:52.000
+Andrew Bond: So, how do these systems work, right? So, here we can see an example, uh, how an ERP works. Uh, we can start at the top.
+
+00:40:52.000 --> 00:40:56.000
+Andrew Bond: Uh, business planning and product innovation, feed master planning.
+
+00:40:56.000 --> 00:40:59.000
+Andrew Bond: Sales forecasts come in from the right.
+
+00:41:00.000 --> 00:41:04.000
+Andrew Bond: So Master Planning drives Requirements Planning.
+
+00:41:04.000 --> 00:41:07.000
+Andrew Bond: How much material do we need? When do we need it?
+
+00:41:08.000 --> 00:41:09.000
+Andrew Bond: Uh…
+
+00:41:09.000 --> 00:41:15.000
+Andrew Bond: Then that splits into purchasing for what we buy, and for production, and for what we make.
+
+00:41:16.000 --> 00:41:28.000
+Andrew Bond: Sales is taking that customer request and creating orders. So, orders for things we assemble, go to assembly, physical things, go to the warehouse, you see theirs at the bottom.
+
+00:41:33.000 --> 00:41:40.000
+Andrew Bond: So there was a question that came in a couple minutes ago, I didn't notice, and it was, what was… what's the vendor core exactly?
+
+00:41:40.000 --> 00:41:48.000
+Andrew Bond: So, this is, like, for example, when you're, uh, uh, uh, using SAP or one of these large vendor platforms.
+
+00:41:48.000 --> 00:41:54.000
+Andrew Bond: The vendor core is the main executable libraries, right? The main functions.
+
+00:41:54.000 --> 00:42:03.000
+Andrew Bond: So the idea here is that, say the SAP provides its core functionality, what it can actually do, like it's making.
+
+00:42:03.000 --> 00:42:09.000
+Andrew Bond: Uh, calls, it's making connections to systems, right? It's core functionality, whatever it may be.
+
+00:42:09.000 --> 00:42:24.000
+Andrew Bond: That's the vendor core, so what they're saying is, don't make changes to that vendor core, because that vendor core can change, right? As soon as the vendor updates their core, guess what? If you're going in there and you're editing some of those modules yourself.
+
+00:42:24.000 --> 00:42:41.000
+Andrew Bond: Well, every time they do an update, you're going to now be beholden. You're going to have a technology debt that you're going to have to go in there and get it to work all over again because you've now modified something that's been updated. And so now you're going to have to handle whatever those updates were. Just make sure you have to rerun all your tests.
+
+00:42:41.000 --> 00:42:44.000
+Andrew Bond: To see if the vendor's update in the core broke something.
+
+00:42:44.000 --> 00:43:02.000
+Andrew Bond: So the point is, there's parts of the software that you don't want to touch. You just… you create a line of demarcation where the vendor manages the core code, and you manage the code that attaches to that core through a well-defined interface, an API.
+
+00:43:02.000 --> 00:43:08.000
+Andrew Bond: Right, so you don't want to be modifying the vendor code, you want to modify the things that attach to the vendor code.
+
+00:43:08.000 --> 00:43:18.000
+Andrew Bond: Because they can then update their code, and if you've been fiddling around with it, whatever changes you made are gonna get clobbered by their update, and now all of your stuff is gonna get broken.
+
+00:43:18.000 --> 00:43:20.000
+Andrew Bond: Does that make sense?
+
+00:43:25.000 --> 00:43:28.000
+Andrew Bond: So that's what that means.
+
+00:43:29.000 --> 00:43:31.000
+Andrew Bond: Alright, so…
+
+00:43:32.000 --> 00:43:36.000
+Andrew Bond: We have three families for components, in general.
+
+00:43:37.000 --> 00:43:42.000
+Andrew Bond: Uh, right, so in finance, the general ledger accounts receivable for money owed to us.
+
+00:43:43.000 --> 00:43:46.000
+Andrew Bond: Accounts payable for money we owe.
+
+00:43:46.000 --> 00:43:54.000
+Andrew Bond: Uh, in HR, administration, payroll, and self-service, where employees can change their own address or tax withholding.
+
+00:43:57.000 --> 00:44:03.000
+Andrew Bond: Manufacturing and Logistics, Production, Planning, Materials Management, Order Entry.
+
+00:44:03.000 --> 00:44:05.000
+Andrew Bond: Right, so.
+
+00:44:05.000 --> 00:44:10.000
+Andrew Bond: These are examples of different components that you might see in ERP systems.
+
+00:44:11.000 --> 00:44:13.000
+Andrew Bond: Because they tend to be modular.
+
+00:44:13.000 --> 00:44:20.000
+Andrew Bond: These modules are usually sold with or around this Enterprise Resource Planning System.
+
+00:44:20.000 --> 00:44:24.000
+Andrew Bond: Again, you have this core, and then you have all these modules that interact with the core.
+
+00:44:24.000 --> 00:44:31.000
+Andrew Bond: So the idea here is that if you need to customize the system, you customize it in the modules, not in the core. That's the main idea.
+
+00:44:32.000 --> 00:44:41.000
+Andrew Bond: So, two of these are tonight's other topics, right? SCM is extending planning outside the company. CRM is handling the customer side.
+
+00:44:45.000 --> 00:44:57.000
+Andrew Bond: Alright, so here we see the same idea as one picture, right? We have ERP in the middle, we have four areas around it that are connecting the financial, the sales and marketing, operations and logistics, human resources.
+
+00:44:57.000 --> 00:45:08.000
+Andrew Bond: But the arrows here are the point, right? The data can be entered in one area, and then is immediately visible in the other, right? So this can be, you know, like the hub between all the different.
+
+00:45:09.000 --> 00:45:11.000
+Andrew Bond: Uh, components, or…
+
+00:45:11.000 --> 00:45:12.000
+Andrew Bond: of the enterprise.
+
+00:45:13.000 --> 00:45:17.000
+Andrew Bond: So let's take a look at a concrete, if somewhat.
+
+00:45:17.000 --> 00:45:21.000
+Andrew Bond: Old-fashioned example, so imagine a company…
+
+00:45:21.000 --> 00:45:24.000
+Andrew Bond: Right, you have customers…
+
+00:45:24.000 --> 00:45:27.000
+Andrew Bond: And the customer is ordering some parts.
+
+00:45:29.000 --> 00:45:36.000
+Andrew Bond: Right, so, we go over here to the sales department. The sales checks for the parts.
+
+00:45:36.000 --> 00:45:38.000
+Andrew Bond: By asking the warehouse.
+
+00:45:41.000 --> 00:45:46.000
+Andrew Bond: Alright, so we have the warehouse down there. So, are there any parts? We need parts.
+
+00:45:48.000 --> 00:45:49.000
+Andrew Bond: So.
+
+00:45:50.000 --> 00:45:52.000
+Andrew Bond: Right?
+
+00:45:52.000 --> 00:45:55.000
+Andrew Bond: They call back, oh, sorry, not in stock.
+
+00:45:56.000 --> 00:46:01.000
+Andrew Bond: So, guess what? We're gonna have to buy the part! Hey! We need the parts!
+
+00:46:02.000 --> 00:46:08.000
+Andrew Bond: Well, now, the purchasing is gonna have to contact the vendor and place an order.
+
+00:46:08.000 --> 00:46:12.000
+Andrew Bond: And then they're gonna call back and say, hey, we ordered those parts, they're gonna be here.
+
+00:46:12.000 --> 00:46:16.000
+Andrew Bond: And then the message gets passed back to the customer.
+
+00:46:17.000 --> 00:46:20.000
+Andrew Bond: Now, of course, eventually, the parts are gonna actually ship.
+
+00:46:20.000 --> 00:46:24.000
+Andrew Bond: Now, of course, they have to be paid for, so there's invoicing.
+
+00:46:24.000 --> 00:46:28.000
+Andrew Bond: Uh, there's reporting to make sure that everybody knows what's going on.
+
+00:46:28.000 --> 00:46:31.000
+Andrew Bond: And as you can imagine, right?
+
+00:46:32.000 --> 00:46:36.000
+Andrew Bond: This could get quite complicated, and we could lose a lot of time.
+
+00:46:37.000 --> 00:46:40.000
+Andrew Bond: Now, with ERP systems…
+
+00:46:41.000 --> 00:46:43.000
+Andrew Bond: Right, we can then…
+
+00:46:43.000 --> 00:46:44.000
+Andrew Bond: Go through.
+
+00:46:45.000 --> 00:46:52.000
+Andrew Bond: automatically place these orders through an API, and they can just ship the parts.
+
+00:46:52.000 --> 00:46:55.000
+Andrew Bond: I do all this in an automated…
+
+00:46:55.000 --> 00:46:59.000
+Andrew Bond: simple and accelerated fashion.
+
+00:47:03.000 --> 00:47:07.000
+Andrew Bond: So, with ERP systems, we're attempting to integrate everything.
+
+00:47:08.000 --> 00:47:22.000
+Andrew Bond: So, in particular, CRM is driving what the supply chain produces, right? Customers are ordering, and that's deciding, effectively, what is getting made and then bought.
+
+00:47:25.000 --> 00:47:29.000
+Andrew Bond: Now, think about the school, you know, here at San Jose State University.
+
+00:47:30.000 --> 00:47:33.000
+Andrew Bond: Can you register for a class if you owe money?
+
+00:47:33.000 --> 00:47:48.000
+Andrew Bond: can you register for a class if you haven't met the prerequisites? Well, you're not supposed to, but actually there's a secret. If you can get a professor to give you a code, it bypasses all the prerequisites, right? So those registration codes.
+
+00:47:48.000 --> 00:47:57.000
+Andrew Bond: Uh, uh, uh, uh, uh, is a secret backdoor, because, uh, if you get a code from the professor, it literally bypasses all checks.
+
+00:47:57.000 --> 00:48:01.000
+Andrew Bond: And just registers it so uh.
+
+00:48:01.000 --> 00:48:03.000
+Andrew Bond: Important, uh, distinction there.
+
+00:48:04.000 --> 00:48:06.000
+Andrew Bond: Right, so.
+
+00:48:07.000 --> 00:48:16.000
+Andrew Bond: That aside, right, the registration system should be looking at the bursar's data and your transcript to see that you've met all those requirements.
+
+00:48:23.000 --> 00:48:30.000
+Andrew Bond: Alright, so, ERP is trying to integrate everything. It doesn't always succeed, but that's the goal.
+
+00:48:30.000 --> 00:48:37.000
+Andrew Bond: So we have customers on the left here, interacting with sales and service, suppliers on the right, interacting with finance.
+
+00:48:37.000 --> 00:48:39.000
+Andrew Bond: The manufacturing…
+
+00:48:39.000 --> 00:48:45.000
+Andrew Bond: An inventory. Human resources, uh, down there in the basement where they belong.
+
+00:48:45.000 --> 00:48:49.000
+Andrew Bond: Uh, uh, connecting to one enterprise system in the middle.
+
+00:48:51.000 --> 00:49:01.000
+Andrew Bond: So, note that customers and suppliers never see this enterprise system. All they see is emails with order confirmations, an invoice, the purchase order.
+
+00:49:01.000 --> 00:49:06.000
+Andrew Bond: Right, these documents are being produced by that system, right, but, uh, it's a black box.
+
+00:49:12.000 --> 00:49:22.000
+Andrew Bond: So this is what integration looks like on a real SAP screen, right? So this is the document flow for one sale. You can read it from top to bottom. It's a quotation.
+
+00:49:22.000 --> 00:49:30.000
+Andrew Bond: Uh, that was completed, a standard order created from that quotation, a delivery created from the order to schedule a shipment.
+
+00:49:30.000 --> 00:49:33.000
+Andrew Bond: A warehouse transfer order, which is…
+
+00:49:33.000 --> 00:49:35.000
+Andrew Bond: The picking ticket…
+
+00:49:35.000 --> 00:49:44.000
+Andrew Bond: A goods issue, which is the shipment leaving the building, an invoice, an accounting document that's cleared, right, that the customer has then paid for.
+
+00:49:47.000 --> 00:50:02.000
+Andrew Bond: Right, so you can see every line references the one above it. You can start from the invoice and walk back to the quotation, or start from the quotation and see whether it was ever paid, right? This is like a rabbit trail for a flow that's happening.
+
+00:50:06.000 --> 00:50:15.000
+Andrew Bond: So, this audit trail is why auditors like these ERP systems. They're very easy to follow, uh, from beginning to end, with the status.
+
+00:50:15.000 --> 00:50:19.000
+Andrew Bond: Being updated, time stamped, all that good stuff.
+
+00:50:19.000 --> 00:50:25.000
+Andrew Bond: So here we can see the audit trail for completion of steps in that SAP purchase process.
+
+00:50:28.000 --> 00:50:36.000
+Andrew Bond: So we can see the goods receipts, 15 units arrived, and were counted into stock, and an invoice receipts, the vendor's bill for those 15 units.
+
+00:50:36.000 --> 00:50:38.000
+Andrew Bond: $40,500.
+
+00:50:39.000 --> 00:50:49.000
+Andrew Bond: So the system can now compute documents, right? What we ordered, what arrived, what we were billed. If the quantities or amounts disagree, right, we can do this verification.
+
+00:50:50.000 --> 00:50:56.000
+Andrew Bond: to make sure the money didn't disappear, right? We could do all sorts of validation here.
+
+00:50:58.000 --> 00:51:05.000
+Andrew Bond: So a question came in. If you sell ERP systems, do you have to customize it to integrate with each individual org? Yes.
+
+00:51:05.000 --> 00:51:13.000
+Andrew Bond: Absolutely, and this is a huge industry with very high-priced consultants that all they do is do this integration.
+
+00:51:13.000 --> 00:51:20.000
+Andrew Bond: Uh, this is the lifeblood of consultants. Consultants for enterprises do this, uh, it's a, it's a…
+
+00:51:20.000 --> 00:51:25.000
+Andrew Bond: Probably $100 billion industry doing this type of custom integration for enterprises.
+
+00:51:26.000 --> 00:51:31.000
+Andrew Bond: It's one of the biggest segments of software development, period.
+
+00:51:31.000 --> 00:51:33.000
+Andrew Bond: Enterprises are exist everywhere.
+
+00:51:33.000 --> 00:51:37.000
+Andrew Bond: And, and soft, soft, they need software to operate.
+
+00:51:37.000 --> 00:51:40.000
+Andrew Bond: And much of it is custom, of this nature.
+
+00:51:43.000 --> 00:51:51.000
+Andrew Bond: So, when we're building enterprise systems in this way, right, what are the pros, right? It's easy to have a single database.
+
+00:51:51.000 --> 00:51:53.000
+Andrew Bond: Where they're integrated…
+
+00:51:54.000 --> 00:51:55.000
+Andrew Bond: Ah ah ah.
+
+00:51:55.000 --> 00:51:57.000
+Andrew Bond: You have.
+
+00:51:57.000 --> 00:52:01.000
+Andrew Bond: Orientation along processes versus functional orientation.
+
+00:52:01.000 --> 00:52:06.000
+Andrew Bond: A standardization that you can then apply across different organizations.
+
+00:52:08.000 --> 00:52:14.000
+Andrew Bond: This can lead to faster business processes, more timely information, better financial management.
+
+00:52:14.000 --> 00:52:19.000
+Andrew Bond: Uh, giving just one face to the customer, improving all sorts of…
+
+00:52:19.000 --> 00:52:22.000
+Andrew Bond: Finance related characteristics.
+
+00:52:26.000 --> 00:52:32.000
+Andrew Bond: You might decide to buy a package instead of rolling your own from scratch.
+
+00:52:33.000 --> 00:52:37.000
+Andrew Bond: So why would you do that? So, a package across many functions.
+
+00:52:37.000 --> 00:52:53.000
+Andrew Bond: can be replicated, right? Built in best practices can be packaged packages of institutional knowledge. So when you're buying a vendor package, you're buying their experience, you know, encoded in that software's behavior.
+
+00:52:55.000 --> 00:53:09.000
+Andrew Bond: So, if you're implementing a particular vendor's software, right, you're implementing their view of how something like order-to-cash should work, based on their experience with thousands of customers and lots of issues that have been refined over decades.
+
+00:53:10.000 --> 00:53:25.000
+Andrew Bond: Right, so that's what you're getting, uh, when you're buying into these big vendors. You're getting their experience and their support, right? They've seen everything that could go wrong, and so if something's going wrong with your deployment, then you call their 1-800 support line.
+
+00:53:25.000 --> 00:53:35.000
+Andrew Bond: You're likely to have, you know, contact with support engineers who may have seen this exact same problem before, and can help you resolve it in a timely fashion.
+
+00:53:37.000 --> 00:53:49.000
+Andrew Bond: These types of platforms are more configurable than, you know, developed, right? A lot of the customization that you're doing is just, you know, setting parameters, or, you know, creating templates.
+
+00:53:49.000 --> 00:53:57.000
+Andrew Bond: This reduces errors, though, right? If you're creating your logic from scratch, if you're writing all this custom code manually, right, that's…
+
+00:53:57.000 --> 00:54:08.000
+Andrew Bond: requires boatloads of testing. But if you're just creating templates, or you're just setting parameters in a file, that obviously would require much less rigor in your testing envelope.
+
+00:54:13.000 --> 00:54:28.000
+Andrew Bond: So there are cons, right? Central control. Remember when we talked about microservice architectures? Well, yeah, this is the opposite of that, right? This is… it violates most of the microservice architecture constraints that we talked about, right? So this is just a different.
+
+00:54:28.000 --> 00:54:35.000
+Andrew Bond: development paradigm, uh, it has its benefits, but it has its cons as well, right? So, centralized control.
+
+00:54:35.000 --> 00:54:42.000
+Andrew Bond: Uh, inability to support traditional business processes that may be best practices for the organization.
+
+00:54:42.000 --> 00:54:49.000
+Andrew Bond: Loss of flexibility. Basically, you're inheriting all the limitations of the platform that you deploy on.
+
+00:54:49.000 --> 00:54:58.000
+Andrew Bond: And you're increasing the complexity. I mean, if you've ever seen the Oracle application framework, yeah, it's extremely complex, and the IBM solutions, no less so.
+
+00:54:59.000 --> 00:55:10.000
+Andrew Bond: they're rigid, right? They're fitting you into an architectural pattern that may or may not be appropriate for what you're trying to do, but you don't really have much choice there once you've decided on that particular platform.
+
+00:55:11.000 --> 00:55:15.000
+Andrew Bond: So they're complex and relatively inflexible.
+
+00:55:16.000 --> 00:55:18.000
+Andrew Bond: Right?
+
+00:55:18.000 --> 00:55:30.000
+Andrew Bond: the best practices are shared by all of those who buy it, right? So, once an attacker learns one pattern, right, it would apply to all who are doing it. They're difficult to configure. They require very expensive consultants.
+
+00:55:30.000 --> 00:55:35.000
+Andrew Bond: To come in and set it up correctly, or to keep it, even maintain it, or make changes to it.
+
+00:55:35.000 --> 00:55:39.000
+Andrew Bond: It can take long times to implement, like we saw before.
+
+00:55:39.000 --> 00:55:41.000
+Andrew Bond: That company in Germany.
+
+00:55:41.000 --> 00:55:48.000
+Andrew Bond: They gave up after 10 years, which means they were paying the consultants for 10 years. That's a long time to wait.
+
+00:55:48.000 --> 00:55:51.000
+Andrew Bond: Before it's correct and it it wasn't.
+
+00:55:52.000 --> 00:56:02.000
+Andrew Bond: Best of breed might be better, right, than a single ERP package. You just get, you know, spot solutions for each little piece, and then try to integrate that together yourself.
+
+00:56:03.000 --> 00:56:14.000
+Andrew Bond: it may not meet all of the needs. It's designed for many different user types, so, you know, it only has basically the least common denominator set of features, typically.
+
+00:56:16.000 --> 00:56:20.000
+Andrew Bond: So CRM, the Customer Relationship Management portion.
+
+00:56:21.000 --> 00:56:26.000
+Andrew Bond: Right, sometimes called eCRM systems, is allowing us to…
+
+00:56:26.000 --> 00:56:31.000
+Andrew Bond: Uh, uh, manage our customer base, right? So it's that customer relationship.
+
+00:56:32.000 --> 00:56:41.000
+Andrew Bond: Matching customer needs with product plans, offerings, uh, communicating with customers, determining their needs.
+
+00:56:41.000 --> 00:56:51.000
+Andrew Bond: So, tightly coupled with marketing, right? So, marketing resource, marketing management is tied into these ideas. Uh, you can manage budgets.
+
+00:56:51.000 --> 00:56:54.000
+Andrew Bond: Uh, people, time, assets…
+
+00:56:54.000 --> 00:56:59.000
+Andrew Bond: Making sure you're aligning activities and resources to goals, and getting visibility for that.
+
+00:56:59.000 --> 00:57:06.000
+Andrew Bond: Managing costs, and budgets, and brands, and brand awareness, and advertising, and all that good stuff.
+
+00:57:13.000 --> 00:57:23.000
+Andrew Bond: So, back to ERP, and now, uh, uh, the inside of it, right? So, how is the data managed in SAP's ERP? What's…
+
+00:57:23.000 --> 00:57:25.000
+Andrew Bond: going into creating a sales order.
+
+00:57:25.000 --> 00:57:29.000
+Andrew Bond: Are the steps of the stan- what are the steps of a standard order?
+
+00:57:29.000 --> 00:57:35.000
+Andrew Bond: Uh, what does the whole order management process look like, and how does CRM fit into this?
+
+00:57:36.000 --> 00:57:40.000
+Andrew Bond: So, here are some definitions, if you're new to this…
+
+00:57:40.000 --> 00:57:42.000
+Andrew Bond: these concepts.
+
+00:57:50.000 --> 00:58:05.000
+Andrew Bond: So, there's a question that came in. So, these are examples of enterprise software. Does that mean, for our project, it should be an ERP? Yes. I'm expecting your project to be some type of enterprise software.
+
+00:58:05.000 --> 00:58:22.000
+Andrew Bond: Now, it doesn't have to be an ERP system. There are many different types of enterprise software. ERP is one type, but if you want to do a different type of enterprise software, as long as it's software that would be used in an enterprise.
+
+00:58:22.000 --> 00:58:40.000
+Andrew Bond: You know, we can probably work something out. But, you know, if you want to build, you know, something that's obviously not appropriate, like a video game, you know, that's not an enterprise software, right? There's certain types of software, you know, that's, like, if you want to build a social networking app.
+
+00:58:40.000 --> 00:58:46.000
+Andrew Bond: like a dating website. A dating website is not an enterprise software platform, I'm sorry.
+
+00:58:48.000 --> 00:58:55.000
+Andrew Bond: So there's a, there's a question that came in. Should we have ideally started on our group projects?
+
+00:58:55.000 --> 00:58:59.000
+Andrew Bond: I don't know what that means. Started what on your group projects?
+
+00:58:59.000 --> 00:59:01.000
+Andrew Bond: We have a group projects.
+
+00:59:01.000 --> 00:59:07.000
+Andrew Bond: Yeah, by now, yes, you should have started on your group project, if that's what you mean. I mean…
+
+00:59:07.000 --> 00:59:15.000
+Andrew Bond: You didn't have to start building it, but you should have at least thought about what you're gonna build, and maybe start thinking about the architecture.
+
+00:59:17.000 --> 00:59:23.000
+Andrew Bond: No, I don't… you don't need to be building it yet. This is more the architecture phase. Yeah, the planning phase.
+
+00:59:23.000 --> 00:59:31.000
+Andrew Bond: Uh, I wouldn't be expecting you to build it yet. I mean, so the thing that you have to realize, though, in the planning phase.
+
+00:59:31.000 --> 00:59:33.000
+Andrew Bond: You're doing prototyping.
+
+00:59:34.000 --> 00:59:46.000
+Andrew Bond: Right? Prototyping is a legitimate activity in the planning phase, and especially with AI, you can build a prototype in one night, so, uh, you know, I don't want to hear too many complaints. I know how easy it is, I do it myself.
+
+00:59:47.000 --> 00:59:53.000
+Andrew Bond: Yeah, the timeline is it needs to be finished by the end of the semester. Now, you know.
+
+00:59:53.000 --> 01:00:09.000
+Andrew Bond: how you wanna lay that out, I'm gonna give you some, some, some, you know, freedom there, but, uh, you know, it should be… we're talking about how… we literally just did, you know, the software development lifecycle. You have, you know, however many months to finish the project.
+
+01:00:10.000 --> 01:00:14.000
+Andrew Bond: Come up with a plan and make it happen. I don't know what to tell you.
+
+01:00:17.000 --> 01:00:33.000
+Andrew Bond: But you will be graded on your plan. If your entire plan is you're gonna do the whole project in the last two days before it's due, you're not gonna get a good grade for your, you know, project management skills. That's not a good plan, right? If you've been working on it the whole semester, that is a good plan.
+
+01:00:33.000 --> 01:00:38.000
+Andrew Bond: Right? So you're gonna be graded on how you plan it out, and how you manage your time effectively.
+
+01:00:40.000 --> 01:00:42.000
+Andrew Bond: That is part of the grade.
+
+01:00:42.000 --> 01:00:52.000
+Andrew Bond: But I'm not gonna give you a timeline, and, you know, this isn't… you know, this isn't high school, where I'm gonna mandate your timeline. You're the engineer, you work it out.
+
+01:00:58.000 --> 01:01:09.000
+Andrew Bond: And I'll tell you if it's good. I mean, you can… you can show it to me, and ask my opinion, and I can give you feedback, right? We have… I have office hours, if you want to come to me and show me your plan, and I can tell you if I like.
+
+01:01:09.000 --> 01:01:11.000
+Andrew Bond: Uh, you know…
+
+01:01:11.000 --> 01:01:13.000
+Andrew Bond: I'm certainly willing to do that.
+
+01:01:14.000 --> 01:01:26.000
+Andrew Bond: So, in these types of architectures, we were talking about how you only want to have one copy of the data. You don't want to have lots of different duplicates. Who's, you know, which one is correct causes all kinds of problems.
+
+01:01:27.000 --> 01:01:32.000
+Andrew Bond: Right, so when we have long-term data, we need to have…
+
+01:01:33.000 --> 01:01:37.000
+Andrew Bond: a single place where we can restore that.
+
+01:01:38.000 --> 01:01:40.000
+Andrew Bond: Uh, because it's important information, right?
+
+01:01:40.000 --> 01:01:53.000
+Andrew Bond: you know, business deals that we have, uh, vendors, the materials we use. So these are typically stored centrally in a single instance, so there's no duplicates. Now, there can be backups.
+
+01:01:53.000 --> 01:01:59.000
+Andrew Bond: Right, you can have offline copies, but generally you want to have one active master copy.
+
+01:01:59.000 --> 01:02:04.000
+Andrew Bond: And this central master record is usually going to have layers, right? So, general data…
+
+01:02:04.000 --> 01:02:10.000
+Andrew Bond: That is the same across the whole company, things like customer's name, financial data, payment terms.
+
+01:02:10.000 --> 01:02:17.000
+Andrew Bond: these sorts of things, right? So, uh, why is this so important? If you have a duplicate.
+
+01:02:17.000 --> 01:02:22.000
+Andrew Bond: or a wrong master record, right? It can break every process that reads it.
+
+01:02:22.000 --> 01:02:31.000
+Andrew Bond: If you have two records for the same vendor, right, you have two places to pay them. Uh, you now have a chance you might actually pay twice by mistake.
+
+01:02:31.000 --> 01:02:35.000
+Andrew Bond: Alright, so we want to reduce the chance of these types of errors.
+
+01:02:38.000 --> 01:02:52.000
+Andrew Bond: So transactional data is the data that's created when a process runs. So when an order is entered, when goods are issued, when an invoice is posted, right, these are examples of transactions.
+
+01:02:53.000 --> 01:02:57.000
+Andrew Bond: So every transaction combines three kinds of data.
+
+01:02:58.000 --> 01:03:01.000
+Andrew Bond: So you have organizational data, so this is.
+
+01:03:01.000 --> 01:03:06.000
+Andrew Bond: Which part of the company does it belong to? So in SAP, this is what's called the client.
+
+01:03:07.000 --> 01:03:12.000
+Andrew Bond: The company code, which is the legal entity, and the sales area.
+
+01:03:14.000 --> 01:03:17.000
+Andrew Bond: So for master data.
+
+01:03:17.000 --> 01:03:21.000
+Andrew Bond: We care about who and what, meaning the customer and the material.
+
+01:03:21.000 --> 01:03:27.000
+Andrew Bond: And the situational data, the facts about the moment, the date, the time, the person who entered it.
+
+01:03:36.000 --> 01:03:39.000
+Andrew Bond: Right, so we have to consider.
+
+01:03:45.000 --> 01:03:52.000
+Andrew Bond: two rules that follow from this, right? So they matter if you ever design one of these ERP integrations.
+
+01:03:53.000 --> 01:03:54.000
+Andrew Bond: So, first…
+
+01:03:55.000 --> 01:03:58.000
+Andrew Bond: The transaction references the master data.
+
+01:03:58.000 --> 01:04:04.000
+Andrew Bond: But it's snapshotting the values that can change, so if a price list changes tomorrow.
+
+01:04:04.000 --> 01:04:08.000
+Andrew Bond: Yesterday's order keeps yesterday's price.
+
+01:04:09.000 --> 01:04:13.000
+Andrew Bond: Secondly, transactions are never edited in place.
+
+01:04:13.000 --> 01:04:15.000
+Andrew Bond: So, a mistake?
+
+01:04:15.000 --> 01:04:20.000
+Andrew Bond: is only corrected with a new document that reverses the old one, so the Audit Trail.
+
+01:04:20.000 --> 01:04:23.000
+Andrew Bond: stays complete, right? You can't hide the evidence.
+
+01:04:28.000 --> 01:04:36.000
+Andrew Bond: These invoices are legal documents, and so they have to show what was true on the day it was issued.
+
+01:04:38.000 --> 01:04:40.000
+Andrew Bond: And that can be important.
+
+01:04:42.000 --> 01:04:49.000
+Andrew Bond: So here we have the same idea as a picture. So organizational data, such as client, company code, and plant.
+
+01:04:49.000 --> 01:04:55.000
+Andrew Bond: Master data, such as customer, vendor, and material. Situational data, who…
+
+01:04:55.000 --> 01:04:57.000
+Andrew Bond: When and where?
+
+01:04:57.000 --> 01:05:00.000
+Andrew Bond: And then all three combine into one transactional record.
+
+01:05:02.000 --> 01:05:07.000
+Andrew Bond: So, organizational and master data are stored once, and seen by everyone.
+
+01:05:08.000 --> 01:05:14.000
+Andrew Bond: Situational data is what makes this transaction different from others who placed the order and when.
+
+01:05:22.000 --> 01:05:23.000
+Andrew Bond: So.
+
+01:05:23.000 --> 01:05:29.000
+Andrew Bond: When we're creating an order in SAP, we have those three types of master data.
+
+01:05:30.000 --> 01:05:34.000
+Andrew Bond: Right, the customer, the material, and the pricing.
+
+01:05:35.000 --> 01:05:41.000
+Andrew Bond: So when you type the customer's number on an order, the system pulls in payment terms.
+
+01:05:41.000 --> 01:05:46.000
+Andrew Bond: Things like credit limit, tax status, the shipping address.
+
+01:05:47.000 --> 01:05:51.000
+Andrew Bond: The material master is shared with materials management, and…
+
+01:05:51.000 --> 01:05:53.000
+Andrew Bond: production planning.
+
+01:05:53.000 --> 01:05:59.000
+Andrew Bond: Pricing is not one record, it's a set of condition records, right? So things like price lists.
+
+01:05:59.000 --> 01:06:05.000
+Andrew Bond: Maybe the customer's getting a discount, uh, you have to deal with freight, shipping, taxes.
+
+01:06:05.000 --> 01:06:07.000
+Andrew Bond: And the taxes can vary.
+
+01:06:07.000 --> 01:06:10.000
+Andrew Bond: Tremendously, it's quite complicated.
+
+01:06:11.000 --> 01:06:16.000
+Andrew Bond: So, when a system pulls in, uh…
+
+01:06:16.000 --> 01:06:25.000
+Andrew Bond: And you create an order, right? Uh, the customer master, the material master, the pricing condition records, the configuration tables.
+
+01:06:26.000 --> 01:06:29.000
+Andrew Bond: All right, so we're pulling all this information in.
+
+01:06:31.000 --> 01:06:37.000
+Andrew Bond: So, an order is created, uh, the system copies the data forward, records the link.
+
+01:06:41.000 --> 01:06:45.000
+Andrew Bond: Now, of course, the data can be manipulated from the inquiry or quote.
+
+01:06:49.000 --> 01:06:52.000
+Andrew Bond: But we couldn't include all that information.
+
+01:06:56.000 --> 01:07:06.000
+Andrew Bond: So, a standard order in SAP's plain sales document, someone opens an order entry screen, in SAP Classic, that's transaction…
+
+01:07:06.000 --> 01:07:09.000
+Andrew Bond: VA01, enter.
+
+01:07:09.000 --> 01:07:15.000
+Andrew Bond: Enters the customer and the items, saves, and then the system's gonna assign a document number.
+
+01:07:16.000 --> 01:07:19.000
+Andrew Bond: So we have two kinds of unique numbers.
+
+01:07:19.000 --> 01:07:29.000
+Andrew Bond: We have the customer has a unique customer number, and the order has its own unique order number, right? So these come from number ranges controlled by the system that can then be validated and checked.
+
+01:07:30.000 --> 01:07:41.000
+Andrew Bond: And then the order is saved as one transaction, as all or nothing. Either the whole order, with its prices and schedule, is committed, or none of it is, just like in a database, right? This is a…
+
+01:07:41.000 --> 01:07:44.000
+Andrew Bond: Atomicity, if you recall.
+
+01:07:47.000 --> 01:07:52.000
+Andrew Bond: So, here we see the entire order management process on one slide, order to cash.
+
+01:07:52.000 --> 01:07:57.000
+Andrew Bond: With pre-sales at the top, the contact, the inquiry, the quotation…
+
+01:07:57.000 --> 01:07:58.000
+Andrew Bond: A contract…
+
+01:07:59.000 --> 01:08:06.000
+Andrew Bond: Then we have sales order processing, where the order is created with pricing, availability checks, credit checks.
+
+01:08:06.000 --> 01:08:09.000
+Andrew Bond: Inventory sourcing, do we have the thing to sell?
+
+01:08:10.000 --> 01:08:13.000
+Andrew Bond: How are we gonna get it there?
+
+01:08:13.000 --> 01:08:16.000
+Andrew Bond: What's the shipping method? And then we gotta get paid, right? The billing.
+
+01:08:16.000 --> 01:08:20.000
+Andrew Bond: The customer pays, the receivable is cleared.
+
+01:08:24.000 --> 01:08:31.000
+Andrew Bond: We also have a relationship with our customers, right, that has to be managed, so we want software.
+
+01:08:31.000 --> 01:08:40.000
+Andrew Bond: to manage that sales process. We want to track interactions, store the relevant intel on the customer.
+
+01:08:40.000 --> 01:08:45.000
+Andrew Bond: Who… what they bought, how much they spent, how much money… how much more money do they have.
+
+01:08:47.000 --> 01:08:54.000
+Andrew Bond: Right, so this isn't about software system, right? It's about interacting with clients to make sure that they're happy.
+
+01:08:54.000 --> 01:08:59.000
+Andrew Bond: continue that relation. They are here, the relationship part is the important thing.
+
+01:09:00.000 --> 01:09:04.000
+Andrew Bond: And so you're providing support for the sales team.
+
+01:09:04.000 --> 01:09:14.000
+Andrew Bond: Right? Throughout that cycle. Right? We want the sales team to be successful. This is the lifeblood of the company, right? This is where the revenue comes in.
+
+01:09:16.000 --> 01:09:21.000
+Andrew Bond: Right, so all of this information can then be shared across the teams.
+
+01:09:25.000 --> 01:09:32.000
+Andrew Bond: So, these are the core activities, uh, one-on-one marketing, so messages can be tailored to each customer.
+
+01:09:33.000 --> 01:09:38.000
+Andrew Bond: Uh, call center automation, so you don't have to hire individual support agents.
+
+01:09:38.000 --> 01:09:45.000
+Andrew Bond: Salesforce automation, so you can fire all your sales staff. Well, not all of them, but, you know, they can operate more efficiently.
+
+01:09:45.000 --> 01:09:51.000
+Andrew Bond: Uh, campaign management, if you want to go out and have an ad campaign or a sales.
+
+01:09:51.000 --> 01:09:52.000
+Andrew Bond: campaign.
+
+01:09:52.000 --> 01:09:59.000
+Andrew Bond: contact management so that information about contacts is available across the organization.
+
+01:10:00.000 --> 01:10:07.000
+Andrew Bond: Right? And something to manage sales activity, right? Planning sales, making sure follow-ups actually happen.
+
+01:10:09.000 --> 01:10:23.000
+Andrew Bond: So, CRM succeeds when four things line up, and here we see a diagram showing them around a circle, so it's strategy, the business goals, process, the rules and procedures for how sales and services work.
+
+01:10:23.000 --> 01:10:30.000
+Andrew Bond: So the people, the organization, and their skills, and of course the technology, uh, the software or hardware supporting this process.
+
+01:10:32.000 --> 01:10:37.000
+Andrew Bond: A common failure is to start with the technology. You just buy some platform, configure it.
+
+01:10:37.000 --> 01:10:44.000
+Andrew Bond: And then worry later about, you know, the process that it supports, or things like that. No, you want to flip things around.
+
+01:10:46.000 --> 01:10:54.000
+Andrew Bond: Right, the people, especially when the sales compensation is working correctly, are the things that drive this.
+
+01:10:54.000 --> 01:10:58.000
+Andrew Bond: CRM succeeds when the strategy, process.
+
+01:10:58.000 --> 01:11:03.000
+Andrew Bond: people and technology are actually working together and reinforcing each other.
+
+01:11:04.000 --> 01:11:07.000
+Andrew Bond: So you gotta get input from all the stakeholders.
+
+01:11:07.000 --> 01:11:13.000
+Andrew Bond: do trials and experiments, things like that. If you didn't test it, it doesn't work. That's my philosoph.
+
+01:11:16.000 --> 01:11:27.000
+Andrew Bond: So, SAP has a CRM system, their business warehouse, for reporting and analyzing transactional data with the customer. There's the Advance Planner and Optimizer to support.
+
+01:11:27.000 --> 01:11:35.000
+Andrew Bond: Efficient planning of supply chain of CRM to provide sets of tools for marketing, sales, service.
+
+01:11:37.000 --> 01:11:43.000
+Andrew Bond: Here we see a typical SAP CRM system. So we have four systems that must stay in step.
+
+01:11:43.000 --> 01:11:53.000
+Andrew Bond: The CRM handles the customer-facing work, the ERP executes things like orders, deliveries, invoices, accounts, and then a business warehouse reports.
+
+01:11:53.000 --> 01:11:55.000
+Andrew Bond: Across.
+
+01:11:55.000 --> 01:11:57.000
+Andrew Bond: the ecosystem.
+
+01:11:57.000 --> 01:12:04.000
+Andrew Bond: So, we see arrows that are these integrations, and those are the actual hard parts. Customers and products…
+
+01:12:04.000 --> 01:12:11.000
+Andrew Bond: Uh, their master data is then used to copy from ERM to CRM so that we can have them in sync.
+
+01:12:14.000 --> 01:12:17.000
+Andrew Bond: And so this is how these systems proceed.
+
+01:12:19.000 --> 01:12:26.000
+Andrew Bond: Marketing automation is event-triggered marketing, so something happens, a sign-up, a purchase.
+
+01:12:26.000 --> 01:12:28.000
+Andrew Bond: Uh, an email.
+
+01:12:28.000 --> 01:12:33.000
+Andrew Bond: even a customer going quiet for a period of time would be a trigger, right? So then.
+
+01:12:33.000 --> 01:12:37.000
+Andrew Bond: A message can be sent, right? CRM sends it.
+
+01:12:37.000 --> 01:12:40.000
+Andrew Bond: We can then measure the result. Is there a response?
+
+01:12:40.000 --> 01:12:47.000
+Andrew Bond: The measuring part is the thing people often forget. A campaign that is never measured.
+
+01:12:47.000 --> 01:12:50.000
+Andrew Bond: can't be improved, right? Because you didn't know what happened the first time.
+
+01:12:52.000 --> 01:12:57.000
+Andrew Bond: Double opt-in is where a person signs up on your website.
+
+01:12:57.000 --> 01:13:12.000
+Andrew Bond: you send them an email to confirm by clicking on a link, and only then do they add to your list, right? So, anyone can type in someone else's email into a form, but with this, you're proving that the owner wanted.
+
+01:13:12.000 --> 01:13:17.000
+Andrew Bond: To sign up, right, so this is a good way for avoiding, you know.
+
+01:13:17.000 --> 01:13:19.000
+Andrew Bond: a false connection.
+
+01:13:21.000 --> 01:13:28.000
+Andrew Bond: So, four phases can be used to cultivate that customer relationship. So, prospecting, finding the right people.
+
+01:13:28.000 --> 01:13:38.000
+Andrew Bond: Acquiring, turning interest into a sale. Servicing, delivering, and supporting. Retaining, keeping them, and growing the account over time.
+
+01:13:40.000 --> 01:13:48.000
+Andrew Bond: Right, so the diagram on the right there is a marketing loop. Plan and budget, a campaign, build a target group, run the campaign.
+
+01:13:48.000 --> 01:13:52.000
+Andrew Bond: Through phone, web, mobile, email, analyze the results.
+
+01:13:52.000 --> 01:13:56.000
+Andrew Bond: Feed what you've learned into the next phase.
+
+01:13:59.000 --> 01:14:04.000
+Andrew Bond: So, some key differences between CRM and SFA, Salesforce Automation.
+
+01:14:05.000 --> 01:14:13.000
+Andrew Bond: Uh, often referred as a primary component of CRM, so we're… Salesforce automation is used by salespeople and managers.
+
+01:14:13.000 --> 01:14:17.000
+Andrew Bond: Contact management, account management, activity management, so forth.
+
+01:14:17.000 --> 01:14:24.000
+Andrew Bond: Sometimes these systems also include capabilities such as sales order processing or partner relationship management.
+
+01:14:25.000 --> 01:14:30.000
+Andrew Bond: So here we can illustrate some of those key differences side by side, with SFA on the left.
+
+01:14:31.000 --> 01:14:37.000
+Andrew Bond: And it's talking about a seller's day, targets, calls, contacts, appointments, the pipeline of deals.
+
+01:14:37.000 --> 01:14:44.000
+Andrew Bond: Where the CRM on the right is broader, it's looking at things like customers' full profile, all communications.
+
+01:14:44.000 --> 01:14:46.000
+Andrew Bond: E-commerce history.
+
+01:14:46.000 --> 01:14:51.000
+Andrew Bond: campaigns, right? Service interactions, right? So these are fundamentally different products.
+
+01:14:53.000 --> 01:15:06.000
+Andrew Bond: So the benefits of a CRM system is it allows you to recognize prospective customers, learn more about your existing customers and their preferences, and anticipate their needs.
+
+01:15:06.000 --> 01:15:17.000
+Andrew Bond: Right, so allowing you to track, organize, and consolidate your clients, right? Salespeople are very busy, they like to have tools that help them keep track of all this, so they can operate efficiently.
+
+01:15:19.000 --> 01:15:33.000
+Andrew Bond: So, with these systems, you can improve productivity, reach out to more prospects, close more sales, raise satisfaction, increase retention, reduce expenses… I mean, you know, these are all good things that…
+
+01:15:33.000 --> 01:15:35.000
+Andrew Bond: organizations would like to have.
+
+01:15:36.000 --> 01:15:39.000
+Andrew Bond: So here we see an example of an email management.
+
+01:15:43.000 --> 01:15:46.000
+Andrew Bond: So these systems can be plugged in.
+
+01:15:46.000 --> 01:15:54.000
+Andrew Bond: So that they can receive customer emails, route them to the right person by a rule, send automated replies, attach email attachments.
+
+01:15:54.000 --> 01:15:57.000
+Andrew Bond: To the right customer, in case.
+
+01:15:57.000 --> 01:16:00.000
+Andrew Bond: Right, so this is a popular trend and technique.
+
+01:16:02.000 --> 01:16:09.000
+Andrew Bond: We also have on-premise and cloud-based CRM solutions. Obviously, everything's moving to the cloud these days.
+
+01:16:09.000 --> 01:16:17.000
+Andrew Bond: But, a lot of things are moving back from the cloud. The cloud can be expensive, the cloud can be risky, we've seen many outages.
+
+01:16:17.000 --> 01:16:24.000
+Andrew Bond: I don't know if you heard about this, but during a recent Iranian missile attack on.
+
+01:16:24.000 --> 01:16:28.000
+Andrew Bond: It was either Bahrain, or Qatar, or one of these Middle Eastern countries.
+
+01:16:29.000 --> 01:16:39.000
+Andrew Bond: They hit both availability zones in AWS's Mideast region, and customer data was permanently lost.
+
+01:16:39.000 --> 01:16:52.000
+Andrew Bond: 11 nines of durability notwithstanding, they actually lost customer data, for real. So, I guess, you know, the universe didn't end a heat death before they lost data. It just took an Iranian missile attack.
+
+01:16:53.000 --> 01:16:55.000
+Andrew Bond: Strange things can happen.
+
+01:16:56.000 --> 01:16:59.000
+Andrew Bond: Alright, so nevertheless…
+
+01:16:59.000 --> 01:17:00.000
+Andrew Bond: Right.
+
+01:17:00.000 --> 01:17:15.000
+Andrew Bond: There are options in the cloud, right? If they had used, you know, availability zones around the world outside of a war zone, they might have had better luck. So, you know, they have to bear a little responsibility for that, but nevertheless, the cloud represents risk. That's just the nature of it.
+
+01:17:19.000 --> 01:17:24.000
+Andrew Bond: Alright, so, Salesforce, there's a little video clip here if you want to watch a demo, you can do that during the break.
+
+01:17:25.000 --> 01:17:37.000
+Andrew Bond: Right, so Salesforce is the popular cloud CRM that the rest of the market is measured against, right? This is the poster child for modern ERP type applications.
+
+01:17:38.000 --> 01:17:49.000
+Andrew Bond: Here, this is a little bit older, right, from 2021, but basically, uh, not much has changed. Salesforce in the lead, Microsoft, Pegasystems, ServiceNow, Zendesk, Oracle…
+
+01:17:49.000 --> 01:17:51.000
+Andrew Bond: Uh, are the players…
+
+01:17:52.000 --> 01:17:57.000
+Andrew Bond: Of course, cloud-based solutions are very popular these days.
+
+01:17:57.000 --> 01:18:07.000
+Andrew Bond: Uh, unlike CRM, ERP-based solutions are often a hybrid of both, because you're gonna have certain applications that are just never gonna leave the local data center.
+
+01:18:08.000 --> 01:18:13.000
+Andrew Bond: So, we have a variety of cloud-based ERP platforms to choose from that.
+
+01:18:13.000 --> 01:18:16.000
+Andrew Bond: fit the cloud-based paradigm.
+
+01:18:16.000 --> 01:18:22.000
+Andrew Bond: Right? We have, you know, all the characteristics of the cloud now available to us. I'm not going to spend too much time on that.
+
+01:18:23.000 --> 01:18:36.000
+Andrew Bond: As opposed to an on-premise solution, right? So, you can, you know… a lot of those cloud solutions that we saw here, right, you could have an on-premise cloud, right? You know, you kind of get the best of both worlds, but…
+
+01:18:36.000 --> 01:18:47.000
+Andrew Bond: The problem with an on-premise cloud is, you know, clouds are expensive to run. You need specialists, you need resources, uh, it's not something trivial, but it can be very powerful if you have a data center to spin up your own private clouds.
+
+01:18:48.000 --> 01:18:53.000
+Andrew Bond: So here's kind of a list of some of the cloud-based, uh, versus…
+
+01:18:53.000 --> 01:19:06.000
+Andrew Bond: on-prem pros and cons, right? So, depending on which one you want to do, cost-wise, access-wise, reliability-wise, scalability-wise, governance-wise, these are some things to…
+
+01:19:06.000 --> 01:19:08.000
+Andrew Bond: Keep in mind.
+
+01:19:10.000 --> 01:19:26.000
+Andrew Bond: In general, most enterprises are using hybrid systems. I mean, I can't imagine… I can't think of an enterprise that isn't doing some type of hybrid. Everybody's using the cloud to some degree, and they all have resources that are just never going to go into the cloud. So, by definition, these are hybrid solutions. Now.
+
+01:19:27.000 --> 01:19:41.000
+Andrew Bond: I guess, really, the hybrid that is of interest is multi-cloud, right? So, you've got multiple clouds, right? You've got an enterprise with some resources in AWS, some in Google, some in Azure.
+
+01:19:41.000 --> 01:19:48.000
+Andrew Bond: and some in their enterprise, you know, private data center. Now, that is a true modern hybrid solution, and.
+
+01:19:48.000 --> 01:19:54.000
+Andrew Bond: Uh, it's getting to be more common, especially with tools like AI that make it almost trivial to.
+
+01:19:54.000 --> 01:20:08.000
+Andrew Bond: you know, oh, ask Claude, we have these solutions for AWS, could you refactor it for Azure and Google Cloud? And you come back an hour later, and now your whole multi-cloud rollout is.
+
+01:20:08.000 --> 01:20:11.000
+Andrew Bond: mo- mostly finished. It's not that hard, I mean…
+
+01:20:11.000 --> 01:20:15.000
+Andrew Bond: Uh uh uh, I've been using the new Opus.
+
+01:20:15.000 --> 01:20:24.000
+Andrew Bond: 5.5 model, and let me tell you, it's amazing. It can do things that, you know, you may not have thought were possible.
+
+01:20:25.000 --> 01:20:41.000
+Andrew Bond: So, how do you implement these complex solutions? So, here we see, uh, we're gonna have a sequence of steps that you could follow, uh, hopefully to, uh, achieve these types of goals. And this could be, you know, something to think about for your project. So, first, of course, you have to.
+
+01:20:41.000 --> 01:20:52.000
+Andrew Bond: Define your objectives and your goals. What do we want to build? What are our measurable goals? How do we know that we're gonna… how do we know when we're finished, right? This is the exit criteria problem.
+
+01:20:54.000 --> 01:21:03.000
+Andrew Bond: Then we want to choose the right platform. Where do we want to start? What vendor? Do we want to roll our own? Do we want to start with an open source platform? Do we want to use a commercial platform?
+
+01:21:03.000 --> 01:21:10.000
+Andrew Bond: Then we have to form our team, right? So this is assembling the, you know, the super, you know.
+
+01:21:10.000 --> 01:21:14.000
+Andrew Bond: The super team of superheroes to work on your project.
+
+01:21:14.000 --> 01:21:16.000
+Andrew Bond: The Justice League, as they were.
+
+01:21:17.000 --> 01:21:24.000
+Andrew Bond: You generally want to have a project manager for this project. You're just going to have a team leader that's going to take on that role.
+
+01:21:25.000 --> 01:21:31.000
+Andrew Bond: Then, of course, you have to have a detailed plan, right? So, uh, outline…
+
+01:21:31.000 --> 01:21:41.000
+Andrew Bond: in the beginning, timelines, milestones, increasing the detail later, right, as you go through. You can allocate resources.
+
+01:21:41.000 --> 01:21:45.000
+Andrew Bond: Right? Contingency plans are all part of that.
+
+01:21:46.000 --> 01:21:52.000
+Andrew Bond: Then, the data, right? Comprehensive review of existing data. What needs to be cleaned?
+
+01:21:52.000 --> 01:21:55.000
+Andrew Bond: Deduplicated, right?
+
+01:21:56.000 --> 01:21:58.000
+Andrew Bond: All of these things can be considered.
+
+01:21:59.000 --> 01:22:07.000
+Andrew Bond: Then, a data mapping plan. How are we gonna get the data into the form structure of the new system?
+
+01:22:08.000 --> 01:22:14.000
+Andrew Bond: Which tools are we gonna use? Commercial tools? Open source tools? Homegrown tools?
+
+01:22:14.000 --> 01:22:18.000
+Andrew Bond: Right, those all have to be tested, nevertheless, whichever choice you pick.
+
+01:22:19.000 --> 01:22:25.000
+Andrew Bond: configuration and customization, right? So if you're picking one of these standardized work ERP systems.
+
+01:22:25.000 --> 01:22:30.000
+Andrew Bond: You're not gonna do much programming, it's gonna be mostly configuration and customization.
+
+01:22:32.000 --> 01:22:44.000
+Andrew Bond: Of course, you have to know how to use it, right? So if you've got one of these complex ERP systems, yeah, they have training classes that you can take, and probably Coursera courses, even, for the bigger ones.
+
+01:22:44.000 --> 01:22:50.000
+Andrew Bond: So, all the users are gonna have to be trained on how to actually use the tool to.
+
+01:22:50.000 --> 01:22:52.000
+Andrew Bond: complete their work.
+
+01:22:52.000 --> 01:23:00.000
+Andrew Bond: A change management strategy is a popular way to make sure that the system can be maintained with minimal risk.
+
+01:23:02.000 --> 01:23:15.000
+Andrew Bond: Pilot testing, right? You've got a prototype, or your first release, and you're gonna have to test it with a group of users in a limited scope, right? You don't want to roll something out to the whole enterprise, and then have it fall flat on its face.
+
+01:23:15.000 --> 01:23:23.000
+Andrew Bond: You want to collect and analyze that feedback, so by the time you do go into production, you're going to have something that you can feel confident, and you're not going to be sweating bullets.
+
+01:23:25.000 --> 01:23:28.000
+Andrew Bond: All right, so we want to implement the ERP system.
+
+01:23:28.000 --> 01:23:37.000
+Andrew Bond: Ensure all the necessary integrations and data migrations. When we get to the full deployment stage, that's after comprehensive testing, of course.
+
+01:23:37.000 --> 01:23:47.000
+Andrew Bond: And you should have a facility for rollback, right? During that full deployment, if it doesn't go to plan, right, there should be a plan B, right? You should be able to get out of danger.
+
+01:23:47.000 --> 01:23:49.000
+Andrew Bond: Uh, in any situation.
+
+01:23:50.000 --> 01:24:01.000
+Andrew Bond: Assuming everything went well, right, then you're gonna monitor and optimize, see how it operates, collect statistics, so that eventually you can find ways to make improvements.
+
+01:24:01.000 --> 01:24:11.000
+Andrew Bond: Those improvements in Step 11 are going to be the result of those evaluations, so that you can make the system better over time in a continuous fashion.
+
+01:24:14.000 --> 01:24:25.000
+Andrew Bond: If you want to try one out yourself, ERP Next is a free, open-source ERP, available as a ready-made server on the AWS Marketplace.
+
+01:24:25.000 --> 01:24:30.000
+Andrew Bond: It has accounting, inventory, sales, purchasing, manufacturing, modules…
+
+01:24:30.000 --> 01:24:35.000
+Andrew Bond: It's a reasonable base for a term project if you need an ERP.
+
+01:24:36.000 --> 01:24:44.000
+Andrew Bond: So, if you use the AWS image, right, make sure that you're stopping the instance when you're not using it, because.
+
+01:24:44.000 --> 01:24:48.000
+Andrew Bond: These types of marketplace instances.
+
+01:24:48.000 --> 01:24:54.000
+Andrew Bond: charge fees for when they're instantiated, and I, you know, you don't want to run up.
+
+01:24:54.000 --> 01:24:55.000
+Andrew Bond: More money than you should.
+
+01:24:56.000 --> 01:25:11.000
+Andrew Bond: So, that leads us to our fun in-class exercise, where you get to build your own ERP in a lab, right? So, here we have a fictional company, we have a Jupyter notebook that I've uploaded to the file…
+
+01:25:11.000 --> 01:25:22.000
+Andrew Bond: file folder in Canvas, and then through this in-class, or, I'm sorry, through this lab that you're going to start in class, you can then build your own example.
+
+01:25:22.000 --> 01:25:32.000
+Andrew Bond: ERP system. So, here is the Bluefin ERP represented as a BPMN diagram. We haven't covered that yet, but…
+
+01:25:32.000 --> 01:25:46.000
+Andrew Bond: this is basically a business process model notation diagram, so it's like a UML diagram, but it describes business processes, and so we'll be actually talking about this in great detail in a future lecture.
+
+01:25:47.000 --> 01:25:52.000
+Andrew Bond: So, Salesforce is the homework assignment, uh, that should be published.
+
+01:25:52.000 --> 01:25:58.000
+Andrew Bond: Uh, so I'm giving you some leeway there. Uh, I'll probably even stretch that to the following week, that's…
+
+01:25:58.000 --> 01:26:06.000
+Andrew Bond: We don't need to be pressing it that far, so I'll go adjust those, but in the meanwhile, you can work on the in-class assignments.
+
+01:26:07.000 --> 01:26:11.000
+Andrew Bond: And I'm gonna take a break here for about, uh, 10 or 15 minutes. I've been talking…
+
+01:26:12.000 --> 01:26:19.000
+Andrew Bond: For a bit now, so if you have any questions or comments, post it in the chat. I'll open up the breakout room so that you can collaborate.
+
+01:26:19.000 --> 01:26:21.000
+Andrew Bond: Otherwise…
+
+01:26:21.000 --> 01:26:24.000
+Andrew Bond: Have fun with the lab.
+
+01:26:39.000 --> 01:26:43.000
+Andrew Bond: Sure, I'll extend the in-class till the end of the week.
+
+01:26:48.000 --> 01:26:56.000
+Andrew Bond: So there's a question that came in for what was the coolest thing you're able to do with Opus 5.
+
+01:26:56.000 --> 01:27:02.000
+Andrew Bond: Well, it's funny that you ask that. Let's see, I'm having it right…
+
+01:27:02.000 --> 01:27:19.000
+Andrew Bond: I'm having it do testing on my ICLR paper, right? So there's the International Conference on Learning Representation. Their deadline is in 2 days, on the 25th, and so I'm doing the final, uh, testing and, uh.
+
+01:27:19.000 --> 01:27:22.000
+Andrew Bond: I basically want to get more evidence for my paper.
+
+01:27:22.000 --> 01:27:26.000
+Andrew Bond: So that's that paper.
+
+01:27:27.000 --> 01:27:34.000
+Andrew Bond: is, uh, going to be an implementation and an example of my observation theory.
+
+01:27:34.000 --> 01:27:39.000
+Andrew Bond: So another thread that I'm doing, I'm working on.
+
+01:27:39.000 --> 01:27:46.000
+Andrew Bond: My observation theory paper, which is… the latest release is right here, which, if you're interested…
+
+01:27:46.000 --> 01:27:51.000
+Andrew Bond: This is some of my best work, but it's incredibly dense.
+
+01:27:51.000 --> 01:27:54.000
+Andrew Bond: So unless you're familiar with information theory.
+
+01:27:54.000 --> 01:27:58.000
+Andrew Bond: Could be a little tricky, but let's see if we can get this thing to open up.
+
+01:28:01.000 --> 01:28:07.000
+Andrew Bond: Alright, so this is my latest paper on information theory, so…
+
+01:28:07.000 --> 01:28:09.000
+Andrew Bond: It's talking about…
+
+01:28:10.000 --> 01:28:12.000
+Andrew Bond: When you're observing.
+
+01:28:12.000 --> 01:28:15.000
+Andrew Bond: A constrained communication link.
+
+01:28:15.000 --> 01:28:18.000
+Andrew Bond: And what you can know.
+
+01:28:18.000 --> 01:28:24.000
+Andrew Bond: about a noisy connection, right? So, it's basically… imagine…
+
+01:28:24.000 --> 01:28:26.000
+Andrew Bond: Like any connection over the internet.
+
+01:28:26.000 --> 01:28:41.000
+Andrew Bond: Or actually, the funny thing is, this theory even applies to things like poker, where you have imperfect information. It's a fascinating theory. I've been spending all summer working on this. You can check out my repo.
+
+01:28:41.000 --> 01:28:56.000
+Andrew Bond: geometric observation, and some of the other work that I've been doing, if anybody's interested, or is interested in collaborating. I find this stuff very fascinating, and if anybody shares my interest, please let me know.
+
+01:28:58.000 --> 01:29:02.000
+Andrew Bond: I don't want to spend too much time on my personal hobby projects, though, this is…
+
+01:29:02.000 --> 01:29:08.000
+Andrew Bond: A little bit off-topic for enterprise software, but…
+
+01:29:08.000 --> 01:29:10.000
+Andrew Bond: Another one of my top.
+
+01:29:10.000 --> 01:29:16.000
+Andrew Bond: probably my most impressive project that I work on, or the one I'm most proud of.
+
+01:29:17.000 --> 01:29:20.000
+Andrew Bond: It's called TurboQuant Pro, if you're interested.
+
+01:29:24.000 --> 01:29:30.000
+Andrew Bond: This is the one that is, I think, the most mature of my public projects.
+
+01:29:31.000 --> 01:29:38.000
+Andrew Bond: So, TurboQuant Pro, as you see here, I can put a link in the chat window if anybody wants to check it out.
+
+01:29:41.000 --> 01:29:48.000
+Andrew Bond: So, this is basically a software package built on that observation theory, right? We're using.
+
+01:29:48.000 --> 01:30:03.000
+Andrew Bond: consumer-aware compression, right? So this is the consumer, whoever is using the compression, is actually having the compression compressed in a way that's most beneficial to the consumer of the compression, right? Think about that.
+
+01:30:03.000 --> 01:30:18.000
+Andrew Bond: So, uh, uh, 14,000 downloads, uh, already, right? This project's only been out for less than a year, so for something that's pretty arcane, like consumer-aware compression for embedding indexes.
+
+01:30:18.000 --> 01:30:23.000
+Andrew Bond: Uh, 14,000's a pretty good number in my book, uh, so you can see it's…
+
+01:30:23.000 --> 01:30:34.000
+Andrew Bond: super advanced, it's got every feature, uh… the feature mode is pretty deep at this point. I'm even working on some even more advanced topics that I can't really discuss right now.
+
+01:30:34.000 --> 01:30:39.000
+Andrew Bond: Uh, and also, fun fact, apparently NVIDIA…
+
+01:30:46.000 --> 01:30:53.000
+Andrew Bond: observation group. So, I'm very interested to see how that's going to pan out.
+
+01:30:53.000 --> 01:30:56.000
+Andrew Bond: Yeah, here, I'll show you the… yeah.
+
+01:30:56.000 --> 01:30:58.000
+Andrew Bond: That's pretty fun. Check this out.
+
+01:31:04.000 --> 01:31:06.000
+Andrew Bond: So, I think the zoom crashed.
+
+01:31:29.000 --> 01:31:32.000
+Andrew Bond: Let me see if I can reshare that, there we go.
+
+01:31:34.000 --> 01:31:39.000
+Andrew Bond: I don't know, I think I had too many things open, something bad just happened, I don't think it crashed, but.
+
+01:31:41.000 --> 01:31:45.000
+Andrew Bond: Anyway, those are some of my fun projects.
+
+01:31:45.000 --> 01:31:49.000
+Andrew Bond: Like I said, if anybody's interested in collaborating, I'd be…
+
+01:31:49.000 --> 01:31:51.000
+Andrew Bond: Happy to talk to you about it.
+
+01:31:52.000 --> 01:31:54.000
+Andrew Bond: In the meantime…
+
+01:31:55.000 --> 01:31:56.000
+Andrew Bond: Back to the lab.
+
+01:42:21.000 --> 01:42:22.000
+Navya Illa: Professor?
+
+01:42:29.000 --> 01:42:32.000
+Navya Illa: Professor, are you there?
+
+01:42:33.000 --> 01:42:35.000
+Navya Illa: Oh.
+
+01:42:35.000 --> 01:42:36.000
+Navya Illa: Thank you.
+
+01:42:42.000 --> 01:42:44.000
+Andrew Bond: Hello, is there a question?
+
+01:42:49.000 --> 01:42:52.000
+Navya Illa: Uh, yeah, Professor, this is Napia.
+
+01:43:08.000 --> 01:43:09.000
+Navya Illa: Hello?
+
+01:43:18.000 --> 01:43:20.000
+Andrew Bond: Sorry, could you repeat that?
+
+01:43:20.000 --> 01:43:25.000
+Navya Illa: Yeah, so the in-class that you are showing, it's not in Canvas for us to upload.
+
+01:43:27.000 --> 01:43:30.000
+Andrew Bond: Let me double check, did you see my message?
+
+01:43:31.000 --> 01:43:32.000
+Navya Illa: Yo.
+
+01:43:50.000 --> 01:43:53.000
+Andrew Bond: Oh no, that's not it. Oh wait, yeah, it is right there.
+
+01:43:56.000 --> 01:43:59.000
+Liliya Panfilova: The file is there, but the assignment is not there.
+
+01:43:59.000 --> 01:44:05.000
+Navya Illa: The assignment is not there, like, the file is there for us to submit, yeah.
+
+01:44:02.000 --> 01:44:07.000
+Andrew Bond: Oh, oh, oh, oh, I see. Oh, I see, okay, my bad.
+
+01:44:03.000 --> 01:44:05.000
+Bernie Miao: Yeah, yeah, I can't submit.
+
+01:44:12.000 --> 01:44:13.000
+Andrew Bond: I see the problem now.
+
+01:45:39.000 --> 01:45:41.000
+Andrew Bond: Okay, can you see it now?
+
+01:45:45.000 --> 01:45:48.000
+Navya Illa: Yes, Professor. Thank you.
+
+01:45:47.000 --> 01:45:51.000
+Andrew Bond: Eh, alright, perfect, sorry. It wasn't published.
+
+01:45:51.000 --> 01:45:53.000
+Andrew Bond: Thanks for bringing it to my attention.
+
+01:45:58.000 --> 01:46:05.000
+Liliya Panfilova: I also wanted to reconfirm, we have Homework 3 and Homework 5 are due this Sunday, is that correct?
+
+01:46:05.000 --> 01:46:07.000
+Andrew Bond: Oh yeah, I'm gonna extend that.
+
+01:46:07.000 --> 01:46:10.000
+Andrew Bond: Thanks for reminding me.
+
+01:46:08.000 --> 01:46:09.000
+Liliya Panfilova: And…
+
+01:46:09.000 --> 01:46:14.000
+Liliya Panfilova: Yeah, and there is also a Salesforce assignment.
+
+01:46:13.000 --> 01:46:19.000
+Andrew Bond: Yeah, I'll, I'll, yeah, I'll, I'll adjust those and also extend the in class as I mentioned.
+
+01:46:14.000 --> 01:46:16.000
+Liliya Panfilova: Is it also? Okay.
+
+01:46:17.000 --> 01:46:19.000
+Liliya Panfilova: Yeah, thank you.
+
+01:46:20.000 --> 01:46:21.000
+Liliya Panfilova: Okay, thank you.
+
+01:46:21.000 --> 01:46:23.000
+Andrew Bond: So, in class…
+
+01:46:25.000 --> 01:46:27.000
+Andrew Bond: We'll go to Sunday.
+
+01:47:38.000 --> 01:47:42.000
+Bernie Miao: Do you have access to the lecture recordings?
+
+01:47:45.000 --> 01:47:47.000
+Bernie Miao: Professor?
+
+01:47:46.000 --> 01:47:51.000
+Andrew Bond: Um, they should be there somewhere in Zoom, let me see…
+
+01:47:54.000 --> 01:48:01.000
+Bernie Miao: Because RT said he emailed you, but you didn't give out, you gave a broken link in the chat.
+
+01:48:00.000 --> 01:48:05.000
+Andrew Bond: Well, that's the link… yeah, well, that's the link that I got from Zoom, so, I mean, I can try it again.
+
+01:48:06.000 --> 01:48:10.000
+Bernie Miao: Do you want to send it again in chat, and then we can see if it's broken?
+
+01:48:09.000 --> 01:48:11.000
+Andrew Bond: Yeah, let me see if I can find it.
+
+01:48:13.000 --> 01:48:15.000
+Bernie Miao: Thanks so much, man.
+
+01:48:34.000 --> 01:48:41.000
+Manali Vijay Mankad: Uh, so, in the upcoming assignment section, uh…
+
+01:48:41.000 --> 01:48:49.000
+Manali Vijay Mankad: There is, uh, homework to GitHub service, which we already submitted. It shows due September 27.
+
+01:48:49.000 --> 01:48:52.000
+Andrew Bond: Yeah, I was just given extra time for.
+
+01:48:51.000 --> 01:48:53.000
+Manali Vijay Mankad: Oh, okay.
+
+01:48:52.000 --> 01:48:54.000
+Andrew Bond: People who hadn't submitted it yet.
+
+01:48:54.000 --> 01:48:55.000
+Manali Vijay Mankad: Oh, okay.
+
+01:50:29.000 --> 01:50:32.000
+Andrew Bond: Yeah, see, the problem is…
+
+01:50:33.000 --> 01:50:37.000
+Andrew Bond: I know I've recorded these, but if I.
+
+01:50:38.000 --> 01:50:43.000
+Andrew Bond: It doesn't show any recordings. I can show you my screen.
+
+01:50:43.000 --> 01:50:46.000
+Andrew Bond: I mean, I know I clicked recording, I know I clicked record, but…
+
+01:50:46.000 --> 01:50:48.000
+Andrew Bond: Let me show you.
+
+01:51:13.000 --> 01:51:17.000
+Andrew Bond: So, I'm gonna have to work with Canvas to see why the recording's…
+
+01:51:17.000 --> 01:51:20.000
+Andrew Bond: are not persisting, because I'm sure I recorded some of them.
+
+01:51:21.000 --> 01:51:23.000
+Andrew Bond: But according to this, there's no recording, so…
+
+01:51:26.000 --> 01:51:28.000
+Andrew Bond: I'm not sure what to do.
+
+01:51:28.000 --> 01:51:30.000
+Andrew Bond: I'll look into it and let you know.
+
+01:51:30.000 --> 01:51:34.000
+Andrew Bond: So I also saw there's a question about the midterm, so…
+
+01:51:34.000 --> 01:51:39.000
+Andrew Bond: The midterm is going to be in class.
+
+01:51:40.000 --> 01:51:47.000
+Andrew Bond: in person, right? So we're gonna find a room on campus where you're gonna have to actually show it. Remember, this class is hybrid, so…
+
+01:51:47.000 --> 01:51:49.000
+Andrew Bond: Uh, we're actually gonna show up in person.
+
+01:51:49.000 --> 01:51:52.000
+Andrew Bond: For the midterm, uh…
+
+01:51:52.000 --> 01:51:55.000
+Andrew Bond: And then, uh, it's just gonna be…
+
+01:51:55.000 --> 01:52:00.000
+Andrew Bond: Uh, like a Canvas quiz style exam, but in person.
+
+01:52:00.000 --> 01:52:08.000
+Andrew Bond: So, I will be allowing a cheat sheet, but we'll talk more about that. Like, you'll get to have a handwritten sheet of paper that's double-sided.
+
+01:52:14.000 --> 01:52:17.000
+Andrew Bond: But, uh, yeah, as the midterm approaches, we'll talk more.
+
+01:52:19.000 --> 01:52:22.000
+Andrew Bond: Are there any other questions?
+
+01:52:32.000 --> 01:52:38.000
+Anshita Savankumar Shah: Sir, what would be the syllabus, or what sort of questions? Would it be MCQ, or short answer, or…
+
+01:52:38.000 --> 01:52:45.000
+Anshita Savankumar Shah: Will you be providing us, like, questions so that we know what sort of questions to be expected in the exam?
+
+01:53:16.000 --> 01:53:17.000
+Bernie Miao: I don't think he heard you.
+
+01:53:18.000 --> 01:53:20.000
+Andrew Bond: Oh, sorry, uh…
+
+01:53:21.000 --> 01:53:24.000
+Andrew Bond: Yeah, so the midterm will be.
+
+01:53:25.000 --> 01:53:27.000
+Andrew Bond: Uh, uh…
+
+01:53:28.000 --> 01:53:36.000
+Andrew Bond: in a Canvas quiz format with multiple choice, multiple select, true-false, matching, those type of questions.
+
+01:53:36.000 --> 01:53:38.000
+Andrew Bond: But you'll have to be in person.
+
+01:53:40.000 --> 01:53:45.000
+Andrew Bond: I think this is an in-person… I'll have to check, this should be a hybrid class, so…
+
+01:53:45.000 --> 01:53:51.000
+Andrew Bond: The plan is to have it in person, but I gotta see if we have a room, so there's a possibility it may be fully remote, but…
+
+01:53:51.000 --> 01:53:54.000
+Andrew Bond: I prefer not to have remote exams, because…
+
+01:53:54.000 --> 01:53:58.000
+Andrew Bond: It encourages people to be less than fully ethical.
+
+01:53:59.000 --> 01:54:09.000
+Andrew Bond: So, uh, there would be an option for, uh, like a cheat sheet, as they say, so a double-sided handwritten sheet of paper.
+
+01:54:09.000 --> 01:54:13.000
+Andrew Bond: But as the midterm approaches, we'll talk more about that.
+
+01:54:13.000 --> 01:54:16.000
+Andrew Bond: But that's the basic parameters.
+
+01:54:18.000 --> 01:54:20.000
+Andrew Bond: Does that make sense?
+
+01:54:25.000 --> 01:54:28.000
+Bernie Miao: What are you gonna… what's the content?
+
+01:54:28.000 --> 01:54:29.000
+Bernie Miao: Like, I don't know.
+
+01:54:28.000 --> 01:54:32.000
+Andrew Bond: All the material from the slides up until the midterm.
+
+01:54:32.000 --> 01:54:36.000
+Andrew Bond: And the in-class assignments and the homeworks.
+
+01:54:33.000 --> 01:54:34.000
+Bernie Miao: Okay.
+
+01:54:40.000 --> 01:54:43.000
+Andrew Bond: Is the material that you can be tested on.
+
+01:54:40.000 --> 01:54:41.000
+Bernie Miao: Eighth.
+
+01:54:46.000 --> 01:54:50.000
+Bernie Miao: Are you gonna release, like, a study guide or something?
+
+01:54:50.000 --> 01:54:54.000
+Andrew Bond: The study guide are the slides, I mean, I don't know what else…
+
+01:54:55.000 --> 01:54:56.000
+Andrew Bond: I don't know what you're expecting.
+
+01:55:00.000 --> 01:55:03.000
+Andrew Bond: I mean, we can do a review session where I…
+
+01:55:03.000 --> 01:55:06.000
+Andrew Bond: Highlight the things that I think are important, but.
+
+01:55:09.000 --> 01:55:13.000
+Andrew Bond: It's a, you know, it's an exam on the material we covered so far.
+
+01:55:18.000 --> 01:55:19.000
+Bernie Miao: Yeah, okay.
+
+01:55:18.000 --> 01:55:21.000
+Anshita Savankumar Shah: It would be in the first week of October.
+
+01:55:22.000 --> 01:55:26.000
+Andrew Bond: Um, it's whatever it is in the syllabus, I'd have to check, I mean…
+
+01:55:26.000 --> 01:55:27.000
+Andrew Bond: Let's see.
+
+01:55:27.000 --> 01:55:32.000
+Bernie Miao: Do you have, like, past practice exams, uh, available to, like, look at?
+
+01:55:30.000 --> 01:55:32.000
+Andrew Bond: No.
+
+01:55:32.000 --> 01:55:34.000
+Bernie Miao: Okay.
+
+01:55:32.000 --> 01:55:37.000
+Andrew Bond: I'm sure if you talk to a fraternity probably.
+
+01:55:37.000 --> 01:55:41.000
+Andrew Bond: apparently have stuff like that, but uh… I don't have anything…
+
+01:55:41.000 --> 01:55:43.000
+Andrew Bond: Available.
+
+01:55:45.000 --> 01:55:47.000
+Bernie Miao: It's just when you say, like.
+
+01:55:47.000 --> 01:55:52.000
+Bernie Miao: It's all the slides. I mean, there's like a lot of content.
+
+01:55:52.000 --> 01:56:03.000
+Bernie Miao: Like, usually, I guess I just want to know what, like, a practice test might look like, what kind of questions I might practice, or if it's, like, trivia, what kind of facts.
+
+01:56:02.000 --> 01:56:03.000
+Andrew Bond: Well.
+
+01:56:03.000 --> 01:56:05.000
+Bernie Miao: Um, yeah, that sort of thing.
+
+01:56:03.000 --> 01:56:14.000
+Andrew Bond: if you remember… if you remember from the lecture today, I actually pointed out things that could be useful for exam questions, so let me show you.
+
+01:56:14.000 --> 01:56:15.000
+Andrew Bond: Like.
+
+01:56:23.000 --> 01:56:32.000
+Andrew Bond: I remember very clearly, I said, 4 properties of a service, wouldn't that make a great exam question? Select all that apply.
+
+01:56:32.000 --> 01:56:34.000
+Bernie Miao: Mmhm.
+
+01:56:32.000 --> 01:56:35.000
+Andrew Bond: Did you not hear me say that?
+
+01:56:35.000 --> 01:56:38.000
+Bernie Miao: No, I must have missed that part.
+
+01:56:37.000 --> 01:56:47.000
+Andrew Bond: Right, so that's… so go through the slides, and when you see things like the four properties of a service, that's exactly the kind of thing that I would put on an exam question.
+
+01:56:47.000 --> 01:56:50.000
+Bernie Miao: Damn, okay, okay, for sure.
+
+01:56:50.000 --> 01:56:54.000
+Bernie Miao: Um, yeah, I feel like a Zoom recording would be really helpful now.
+
+01:56:51.000 --> 01:56:53.000
+Andrew Bond: What?
+
+01:56:54.000 --> 01:57:03.000
+Andrew Bond: Alright, what are… well, somebody had transcribed it too, if you remember, somebody requested a transcription, so that should be available too, but…
+
+01:57:03.000 --> 01:57:07.000
+Andrew Bond: Like, what are the modules of ERP systems?
+
+01:57:07.000 --> 01:57:19.000
+Andrew Bond: and select all that apply. SCM, CRM, HRM, collaboration, and I could throw in traffic control or something that's not a CRM, and you'd have to not select that one or something.
+
+01:57:19.000 --> 01:57:24.000
+Andrew Bond: I mean, they're not really… it's not that complicated. You just go through the slides, and…
+
+01:57:25.000 --> 01:57:31.000
+Andrew Bond: Maybe not that one, but what are examples of transactional data? And then select all that apply.
+
+01:57:31.000 --> 01:57:33.000
+Bernie Miao: Hmm, okay.
+
+01:57:32.000 --> 01:57:35.000
+Andrew Bond: What are the steps in a…
+
+01:57:35.000 --> 01:57:37.000
+Andrew Bond: ERP order.
+
+01:57:37.000 --> 01:57:40.000
+Andrew Bond: And then you put them in order, one through four.
+
+01:57:40.000 --> 01:57:51.000
+Andrew Bond: You see what I'm saying? It's not too complicated. What are examples of core activities in CRM? And I'm gonna let you have a cheat sheet, so you can, you know, write all this down with your pencil.
+
+01:57:50.000 --> 01:57:51.000
+Bernie Miao: Mm-hmm.
+
+01:57:51.000 --> 01:57:53.000
+Bernie Miao: Yeah, yeah.
+
+01:57:53.000 --> 01:57:55.000
+Bernie Miao: Makes sense.
+
+01:57:54.000 --> 01:58:09.000
+Andrew Bond: Okay. Shouldn't be that, that hard, uh, you just, you know, and like I said, we can go, I can, before the midterm, we can have a session, uh, uh, where we just go through, and I, just like I am now, I'll point out the things that I think are examples.
+
+01:57:55.000 --> 01:57:56.000
+Bernie Miao: Cool, yeah.
+
+01:58:09.000 --> 01:58:17.000
+Andrew Bond: Uh, uh, uh, you know, what are the benefits of a CRM? I mean, that's a little subjective, but…
+
+01:58:17.000 --> 01:58:22.000
+Andrew Bond: Uh, uh, we'll try to keep it more objective so that the answers are more clear, but, um.
+
+01:58:22.000 --> 01:58:27.000
+Andrew Bond: Which of these is not a major CRM vendor? And then I'll put, like, you know…
+
+01:58:27.000 --> 01:58:31.000
+Andrew Bond: Ford Motor Company or something. No, no, that's too obvious, but…
+
+01:58:32.000 --> 01:58:40.000
+Andrew Bond: Like, if I… if I listed who are the major CRM vendors, and I put Salesforce, Oracle, Microsoft, and NVIDIA…
+
+01:58:42.000 --> 01:58:46.000
+Andrew Bond: Obviously, Nvidia is not a CRM vendor, but…
+
+01:58:46.000 --> 01:58:49.000
+Andrew Bond: Some people might make that mistake.
+
+01:58:49.000 --> 01:58:50.000
+Andrew Bond: You see what I'm saying.
+
+01:58:50.000 --> 01:58:52.000
+Bernie Miao: Yum, yum.
+
+01:58:50.000 --> 01:58:55.000
+Andrew Bond: So that that's that's the sort of thing that I would be asking about.
+
+01:58:55.000 --> 01:59:05.000
+Andrew Bond: What are some of the pros and cons, right? So, you might have to separate out, which, you know, I give you some characteristics, and then you say, which one is a pro, and which one is a con, or something like that.
+
+01:58:55.000 --> 01:58:57.000
+Michael Pham-Tran: So basic.
+
+01:59:06.000 --> 01:59:09.000
+Andrew Bond: Just so that you got the idea, you see?
+
+01:59:09.000 --> 01:59:18.000
+Bernie Miao: Okay, okay. And yeah, I'm hugely in favour of a review session, but that's just me.
+
+01:59:15.000 --> 01:59:21.000
+Andrew Bond: Yeah, yeah, we can do that. So, so yeah, the, the session before the midterm will.
+
+01:59:21.000 --> 01:59:23.000
+Andrew Bond: We'll dedicate an hour just to go through it, how about.
+
+01:59:24.000 --> 01:59:27.000
+Bernie Miao: I think that's great. Thank you.
+
+01:59:25.000 --> 01:59:27.000
+Andrew Bond: Yeah, yeah, sure, no problem.
+
+01:59:27.000 --> 01:59:30.000
+Andrew Bond: I want you to be successful.
+
+01:59:30.000 --> 01:59:39.000
+Michael Pham-Tran: What do you say, as long as you're paying attention in the lectures, you should be able to get a good grasp of, I guess, the topics?
+
+01:59:36.000 --> 01:59:49.000
+Andrew Bond: Yeah, I think… I think you should, yeah. If you pay attention to what we're talking about, that's… everything in the exam is pretty much coming… So, there is, you know, like, sometimes I'll put some stuff.
+
+01:59:49.000 --> 02:00:04.000
+Andrew Bond: like, you know, from the lab, or the homework, you know, so that… because what happens is, sometimes you'll have one team member, uh, doing the assignment, and the other team members aren't even paying attention, so I usually stick a few questions in.
+
+02:00:05.000 --> 02:00:12.000
+Andrew Bond: Such that, if you had done the assignment, it should be trivial to answer, but if you hadn't done it, you might be struggling.
+
+02:00:14.000 --> 02:00:18.000
+Michael Pham-Tran: And do you know how long and how many questions there might be for the midterm?
+
+02:00:18.000 --> 02:00:24.000
+Andrew Bond: So, the midterm… so, basically, the way we do the… the day of the midterm…
+
+02:00:24.000 --> 02:00:29.000
+Andrew Bond: So, we split it up into two sections. And so, the first section…
+
+02:00:29.000 --> 02:00:35.000
+Andrew Bond: uh, basically an hour to an hour and 15 minutes. We're gonna have each team leader.
+
+02:00:35.000 --> 02:00:46.000
+Andrew Bond: talk about what your project is gonna be, right? You don't have to have built it, but you should have your abstract by now, and so, you know, you can tell the class.
+
+02:00:46.000 --> 02:00:52.000
+Andrew Bond: what you're planning to do for your project. So, we're gonna go around the room, and each team is gonna talk for about 5 minutes about their project.
+
+02:00:53.000 --> 02:01:06.000
+Andrew Bond: Then we're gonna take a break, and then the second half of the class, we're gonna take the exam, and that's gonna be about 90 minutes, maybe an hour and 15… 75 to 90 minutes, I'm not quite sure yet, and in that, there's about 40 questions.
+
+02:01:06.000 --> 02:01:09.000
+Andrew Bond: And again, the questions are going to be all…
+
+02:01:09.000 --> 02:01:13.000
+Andrew Bond: deterministic, right? Multiple choice…
+
+02:01:13.000 --> 02:01:16.000
+Andrew Bond: True false.
+
+02:01:16.000 --> 02:01:18.000
+Andrew Bond: Multiple select.
+
+02:01:18.000 --> 02:01:21.000
+Andrew Bond: Matching these type of questions.
+
+02:01:20.000 --> 02:01:22.000
+Michael Pham-Tran: The other one. Boom.
+
+02:01:22.000 --> 02:01:25.000
+Michael Pham-Tran: All right, thank you.
+
+02:01:25.000 --> 02:01:27.000
+Andrew Bond: Sure, you're welcome.
+
+02:01:27.000 --> 02:01:29.000
+Andrew Bond: All right, anything else?
+
+02:01:31.000 --> 02:01:36.000
+Andrew Bond: Alright, I'll just get back to the in-class assignment.
+
+02:01:36.000 --> 02:01:39.000
+Andrew Bond: And let me know if you have any other questions.
+
+02:01:40.000 --> 02:01:44.000
+Liliya Panfilova: Is homework 5 still due on this Sunday?
+
+02:01:46.000 --> 02:01:48.000
+Andrew Bond: I was going to change it. Let me see.
+
+02:01:47.000 --> 02:01:48.000
+Liliya Panfilova: Yep.
+
+02:02:31.000 --> 02:02:35.000
+Andrew Bond: There, they're both pushed out to October 4th.
+
+02:02:39.000 --> 02:02:40.000
+Andrew Bond: So yeah, that should be fine.
+
+02:02:46.000 --> 02:02:48.000
+Andrew Bond: All right.
+
+03:26:14.000 --> 03:26:20.000
+Andrew Bond: Alright folks, we're past the end of class time, so I'm gonna wrap things up. Thanks all for your attendance, and…
+
+03:26:21.000 --> 03:26:23.000
+Andrew Bond: We'll catch you all again next week.
+

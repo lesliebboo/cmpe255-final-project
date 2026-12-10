@@ -1,0 +1,1714 @@
+  CMPE 256 – Recommender Systems
+
+
+
+
+Chandrasekar Vuppalapati
+Professor, MS Software Engineering – Data Science,
+Department of Computer Engineering, San Jose State
+University.
+
+                                                                                                            1
+               Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                               CMPE 256 – Recommender Systems
+                     Computer Engineering, San Jose State University.                             08/21/2025
+             About Me
+
+
+
+
+                                                                                             2
+Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+      Computer Engineering, San Jose State University.                             08/27/2026
+                                 About Me
+•   Entrepreneur
+    •   Data Science Companies in Bay Area
+    •   IoT Sensor Manufacturer (SF, South Korea & India)
+    •   Healthcare Analytics Company (India)
+•   Principal & Director of Cyber Security & Assurance
+•   Principal AI/Cognitive Specialist - Big 4 Audit Company
+•   Visiting Professor – Cisco Cyber Security Program
+•   Professor, San Jose State University
+•   Senior Vice President (SVP)
+•   CTO
+•   Author
+•   Father of Two Wonderful Daughters                                                                            3
+                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                          Computer Engineering, San Jose State University.                             08/27/2026
+                                                      Class Roadmap
+                                                                                                                                     09/24
+        08/20                     08/27                   09/03                         09/10                       09/17                                       10/08
+                                                                                                                                     10/01
+
+
+
+                             •Content based                                      • Recommendation
+                             Recommender Systems   • Scale Information                                                             • Information Retrieval
+                                                                                 Systems                      • Recommendation     • Link Analysis
+• Introduction to CMPE 256   •Sucture, Semi        Retrieval Architectures
+                                                   •RAG
+                                                                                 • Content Based              Systems              • Web Searching                  Mid-term
+                             Structure, and                                      • Collaborative              • Association Rule
+                                                   •KAG                                                                            • Rank Analysis
+                             Unstructured Data                                   • Matrix Factorization
+
+
+
+
+                             Due - Team            Due - Team
+                             formation &                                        Due - Team
+                                                   based research               Project Topic
+                             name to be            paper topic
+                             provided
+                                                                                                                                                                    Midterm
+                                                   Goal: IEEE
+                             Team size: 3          Submission
+
+
+                                                                                                           Pop-
+                                                                                                          Quizzes
+
+                                                                                                                                                                                4
+                                                        Chandrasekar Vuppalapati, Professor, MS Software Engineering,                              CMPE 256 – Recommender Systems
+                                                              Computer Engineering, San Jose State University.                                                        08/27/2026
+                                                     Class Roadmap
+                                                                                                                                                11/19
+       10/15                      10/22                  10/29                        11/05                            11/12                                         12/03
+                                                                                                                                                11/26
+
+
+
+• AI agent orchestration &                        • Audio and Video
+                             • Time Series Data                                • Streaming Architecture      •Big Data Processing to   •Hyper parameters Auto
+Development of               Mining & TimeGPT
+                                                  Modalities Signal Mining
+                                                                               & Universal Edge Device       Edge Devices
+                                                                                                                                                                     Project
+                                                  and Recommender                                                                      Machine Learning
+Autonomous Agent             Models                                            Recommender Systems                                                                presentations
+                                                  Systems                                                                              Framework
+Systems
+
+
+
+
+                                                                                                                                         Thanksgiving
+                                                                                                                                                                    Due –
+                             Use Case –                Use Case –                   Use Case –                   Use Case –              Holiday                    provide
+                             Healthcare                Chatbots                     Cyber Security               Retail Sector                                      project
+                                                                                                                                                                    deployment
+                                                                                                                                                                    link
+
+
+
+                                                                                                                                                                        12/10
+                                   Pop-                                                                                                                                 Final
+                                  Quizzes                                                                                                                               Exam
+
+
+
+                                                                                                                                                                                 5
+                                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,                                CMPE 256 – Recommender Systems
+                                                             Computer Engineering, San Jose State University.                                                          08/27/2026
+                                   Agenda
+
+1. Course Objectives
+2. Things You will learn
+3. What is Data Mining?
+
+
+
+
+                                                                                                               6
+                  Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                        Computer Engineering, San Jose State University.                             08/27/2026
+               Things You will Learn
+•   Discuss and apply recommender-system concepts and
+    techniques using state-of-the-art technologies and
+    platforms.
+•   Design and implement vector-based search/retrieval
+    recommenders (dense/sparse embeddings, ANN indices,
+    hybrid retrieval).
+•   Prepare, preprocess, analyze, and mine unstructured
+    data (web/app logs, text, audio) to build personalized
+    services, selecting appropriate techniques and algorithms
+    for each modality.
+•   Apply web mining & NLP to extract signals from social
+    platforms, blogs, and review sites for personalization.
+•   Explain how web search engines index and rank content
+    (information retrieval, SEO, graph-mining algorithms) and
+    relate these methods to recommendation.
+                   Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                                7
+                                                                                   CMPE 256 – Recommender Systems
+                         Computer Engineering, San Jose State University.                             08/27/2026
+              Things You will Learn
+
+
+•   Explain how web search engines index and rank content
+    (information retrieval, SEO, graph-mining algorithms) and
+    relate these methods to recommendation.
+•   Use    prompt     engineering to build   advanced
+    recommenders over transactional, structured, and
+    unstructured datasets.
+•   Explain and architect agentic recommenders, including
+    multi-agent   orchestration,   Agent-to-Agent   (A2A)
+    protocols, and state models for short- and long-term
+    memory within the recommendation workflow.
+•   Effectively present and communicate the knowledge they
+    have acquired in the course.
+•                 Chandrasekar Vuppalapati, Professor, MS Software Engineering,
+                                                                                                               8
+                                                                                  CMPE 256 – Recommender Systems
+                        Computer Engineering, San Jose State University.                             08/27/2026
+                    Course Modules
+
+•   Recommendation Systems
+•   Information retrieval and Web Search
+•   Link Analysis
+•   Generative AI Models and Large Language Models
+•   Time Series Modeling & TimeGPT
+•   Multi Modalities
+•   Audio, Video Data & Recommendation
+•   RAG & KAG Design Patterns & ChatGPT
+•   Agents and Mult Agentic Architecture
+•   Copilot Architectures
+                                                                                                                 9
+                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                          Computer Engineering, San Jose State University.                             08/27/2026
+                              Evaluation
+
+•   In-class assignments (5%)
+•   Individual home-work assignments (5%)
+•   Pop Quizzes (10%)
+•   Team Research Paper / Hackathon (15%)
+•   Team Project (20%)
+•   Exams
+    •   Mid-term (15%)
+    •   Final, comprehensive, (30%)
+
+
+
+
+                                                                                                               10
+                   Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                         Computer Engineering, San Jose State University.                             08/27/2026
+    In-class assignments, home-work, Pop
+                   Quizzes
+•   White board solution
+•   Write high-level pseudo algorithm
+•   Quizzes – multiple choices, fill in the blanks
+•   Home assignments
+    •   Programming samples (on WEKA)
+    •   Programming Samples on R (if permitted)
+
+
+
+
+                                                                                                                11
+                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                          Computer Engineering, San Jose State University.                             08/27/2026
+                       Team Project
+
+•   Goal: Gain hands-on experience by
+    designing/implementing a data/web algorithm or
+    application
+    •   Group of 2-3 people
+    •   Your final grade will be posted based on individual
+        contribution & assessment in ALL project deliverables
+    •   Project
+        •   Develop a project of your choice using AWS and
+            Apache Mahout or AWS and R
+
+
+
+
+                                                                                                               12
+                   Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+                         Computer Engineering, San Jose State University.                             08/27/2026
+Department Policy
+“All non-proctored report (or similarly sized) assignments in courses where
+some of the final grade depends on prose writing will be submitted to
+Turnitin.com.”
+
+
+
+
+                                                                                                                         13
+                             Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 239 - Web and Data Mining
+                                   Computer Engineering, San Jose State University.                              8/27/2026
+University Policies
+• Academic Integrity Statement
+o “Your own commitment to learning, as evidenced by your enrollment at San
+Jose State University, and the University’s Integrity Policy, require you to be honest
+in all your academic course work. Faculty members are required to report all
+infractions to the office of Judicial Affairs.” The policy on academic integrity can be
+found at:
+o http://sa.sjsu.edu/judicial_affairs/index.html
+o Incidents of violation of academic integrity are taken seriously, and will be dealt
+    with in accordance with the SJSU policy on Academic Integrity and other related
+    university, college, or departmental policies and regulations.
+
+
+
+
+                                                                                                                          14
+                              Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 239 - Web and Data Mining
+                                    Computer Engineering, San Jose State University.                              8/27/2026
+Academic Dishonesty
+
+
+
+
+                                                                                                          15
+              Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 239 - Web and Data Mining
+                    Computer Engineering, San Jose State University.                              8/27/2026
+Academic Dishonesty
+
+
+
+
+                                                                                                          16
+              Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 239 - Web and Data Mining
+                    Computer Engineering, San Jose State University.                              8/27/2026
+Pledge
+
+
+
+
+                                                                                                     17
+         Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 239 - Web and Data Mining
+               Computer Engineering, San Jose State University.                              8/27/2026
+University Policies
+
+
+
+
+                                                                                                             18
+                 Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 239 - Web and Data Mining
+                       Computer Engineering, San Jose State University.                              8/27/2026
+University Policies
+
+
+
+
+                                                                                                             19
+                 Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 239 - Web and Data Mining
+                       Computer Engineering, San Jose State University.                              8/27/2026
+Web Designs for Developers
+                       Data Mining
+
+
+
+
+                                                                                                   20
+       Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 – Recommender Systems
+             Computer Engineering, San Jose State University.                             08/27/2026
+                                                                                                   Source: http://techcrunch.com/2013/11/19/google-wallet-creators-raise-7m-from-eric-schmidt-khosla-
+                                                                                                   to-bring-personalization-and-analytics-to-in-store-commerce/
+
+
+
+
+                                                                                                                                                   The software includes the ability to
+                                                                                                                                                   provide a linked identity and enable
+                                                                                                                                                   retailers to develop unified customer
+                                                                                                                                                   profiles and deliver truly personalized
+                                                                                                                                                   service. Data mining is another big
+                                                                                                                                                   part of the technology–with the
+                                                                                                                                                   hope of going beyond just targeting
+                                                                                                                                                   by checkout basket.
+C97-713269-00 © 2012 Cisco and/or its affiliates. All rights reserved.                                                                                                                    Cisco Confidential   21
+                                                                         Chandrasekar Vuppalapati, Professor, San Jose State University
+                                                                                                  Source: http://techcrunch.com/2013/03/22/decide-com-raises-8m-series-c-for-its-price-
+                                                                                                  predictions-engine-will-expand-to-more-categories-improve-data-mining-mobile-apps/
+
+
+
+
+C97-713269-00 © 2012 Cisco and/or its affiliates. All rights reserved.                                                                                                           Cisco Confidential   22
+                                                                         Chandrasekar Vuppalapati, Professor, San Jose State University
+                                                                                                  Source: http://techcrunch.com/2013/10/23/intuit-acquires-level-analytics-a-consulting-firm-
+                                                                                                  with-a-specialty-in-data-analytics/
+
+
+
+
+C97-713269-00 © 2012 Cisco and/or its affiliates. All rights reserved.                                                                                                             Cisco Confidential   23
+                                                                         Chandrasekar Vuppalapati, Professor, San Jose State University
+  Big Data Characterstics
+The sheer volume of data being stored today is exploding.
+
+       Year                           Data
+
+       2000                           800,000 petabytes (PB) of
+                                      data were stored in the
+                                      world.
+       2020                           35 zettabytes (ZB)
+
+
+                                    More than 7 terrabytes
+                                    (TB) of data every day
+
+                                    > 10 terrabytes (TB) of
+                                    data
+
+
+
+
+Source: 1. Understanding Big Data – IBM Book
+
+
+  C97-713269-00 © 2012 Cisco and/or its affiliates. All rights reserved.                                                                    Cisco Confidential   24
+                                                                           Chandrasekar Vuppalapati, Professor, San Jose State University
+   In Order to Realize New Opportunities, You Need to
+   Think Beyond Traditional Sources of Data
+
+
+  Transactional and                                                          Machine Data                                    Social Data           Enterprise
+   Application Data                                                                                                                                 Content
+
+
+
+
+   ▪ Volume                                                                ▪ Velocity                                 ▪ Variety                 ▪ Variety
+   ▪ Structured                                                            ▪ Semi-structured                          ▪ Highly unstructured     ▪ Highly unstructured
+   ▪ Throughput                                                            ▪ Ingestion                                ▪ Veracity                ▪ Volume
+
+
+
+Source: 1. BigData Lunchnlearn v3.4.ppt
+
+
+                   25
+  C97-713269-00 © 2012 Cisco and/or its affiliates. All rights reserved.
+                                                                               Chandrasekar Vuppalapati, Professor, San Jose State University
+                                                                                                                                                            Cisco Confidential   25
+ 25
+     Why Data Driven Business?
+
+                                       Data driven decisions are
+                                       better decisions – its as simple
+                                       as that. Using big data enables
+                                       mangers to decide on the
+                                       basis of evidence rather than
+                                       intuition. For that reason it has
+                                       the potential to revolutionize
+                                       management
+                                       Harvard Business Review
+                                       October 2012
+
+1110010100001010011101010100010010100100101001001000010010001001000001000100000100
+0100100100010000101110000100100010001010010010111101010010001001001010010100100111
+11001010010100011111010001001010000010010001010010111101010011001001010010001000111
+
+                                                                          Page 26
+Every Industry can Leverage Big Data and Analytics
+
+
+
+
+Source: 1. http://www.cisco.com/en/US/solutions/collateral/ns341/ns525/ns537/ns705/ns827/VNI_Hyperconnectivity_WP.html
+  C97-713269-00 © 2012 Cisco and/or its affiliates. All rights reserved.                                                                    Cisco Confidential   27
+                                                                           Chandrasekar Vuppalapati, Professor, San Jose State University
+             https://www-950.ibm.com/events/wwe/grp/grp004.nsf/vLookupPDFs/Steve%20Stennet's%20Presentation/$file/Steve%20Stennet's%20Presentation.pdf
+
+
+C97-713269-00 © 2012 Cisco and/or its affiliates. All rights reserved.                                                                                   Cisco Confidential   28
+                                                                         Chandrasekar Vuppalapati, Professor, San Jose State University
+       Competing on Analytics
+
+
+
+
+Source: Competing on Analytics by Thomas H. Davenport
+
+
+                                                        Page 29
+       Big Data Will Impact Every Aspect of Your Business
+
+                                                                                Know Everything about your Customer
+                                                                                Analyze all sources of data to know your customers as
+                                                                                individuals, from channel interactions to social media.
+
+
+                                                                                Run Zero-latency Operations
+                                                                                Analyze all available operational data and react in
+                                                                                real-time to optimize processes. Reduce the cost of IT
+                                                                                with new cost-effective technologies.
+
+                                                                                Innovate New Products at Speed and Scale
+                                                                                Capture all sources of feedback and analyze vast amounts
+                                                                                of market and research data to drive innovation.
+
+
+                                                                                Instant Awareness of Fraud and Risk
+                                                                                Develop better fraud/risk models by analyzing all available
+                                                                                data, and detect fraud in real-time with streaming
+                                                                                transaction analysis.
+
+                                                                                Exploit Instrumented Assets
+                                                                                Monitor assets from real-time data feeds to predict and
+                                                                                prevent maintenance issues and develop new products
+                                                                                and services.
+     Source: 1. IBM Big Data Lunch Session
+                                                                                                                                                    Cisco Confidential   30
+30     C97-713269-00 © 2012 Cisco and/or its affiliates. All rights reserved.
+                                                                                   Chandrasekar Vuppalapati, Professor, San Jose State University
+What is Big Data?
+
+
+
+
+C97-713269-00 © 2012 Cisco and/or its affiliates. All rights reserved.                                                                    Cisco Confidential   31
+                                                                         Chandrasekar Vuppalapati, Professor, San Jose State University
+Preparing and Architecting for ML
+•    Machine learning (ML) — a subset of artificial intelligence (AI) — is more than a technique for analyzing
+     data. It's a system that is fueled by data, with the ability to learn and improve by using algorithms that
+     provide new insights without being explicitly programmed to do so.
+
+•    Preparing data for ML pipelines is challenging when end-to-end data and analytic architectures are not
+     refined to interoperate with underlying analytic platforms..
+
+•    ML is best-suited for dealing with big data. Organizations overwhelmed with data are using multiple ML
+     frameworks to increase operational efficiencies and achieve greater business agility.
+
+
+•    Technical professionals are using machine learning to add elements of intelligence to software
+     development and IT operations (DevOps) to gain operational efficiencies.
+
+•    The ML compute and storage cluster — which is the heart of the ML system — will vary based on
+     learning method, learning application and need for automation.
+
+
+
+
+    Source https://www.gartner.com/binaries/content/assets/events/keywords/catalyst/catus8/preparing_and_architecting_for_machine_learning.pdf
+
+                                                                                                                                                                     32
+                                                          Chandrasekar Vuppalapati, Professor, MS Software Engineering,                  CMPE 256 – Recommender Systems
+                                                                Computer Engineering, San Jose State University.                                            08/21/2025
+Learning from Data without being explicitly Programmed
+
+
+
+
+ Source https://www.gartner.com/binaries/content/assets/events/keywords/catalyst/catus8/preparing_and_architecting_for_machine_learning.pdf
+
+                                                                                                                                                                  33
+                                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,                  CMPE 256 – Recommender Systems
+                                                             Computer Engineering, San Jose State University.                                            08/21/2025
+Preparing and Architecting for ML
+• Supervised learning, where observations contain input/output pairs (aka labeled
+  data): These sample pairs are used to "train" the machine learning system to
+  recognize certain rules for correlating inputs to outputs. Examples include types of
+  ML that are trained to recognize a shape based on a series of shapes in pictures.
+
+• Unsupervised learning, where those labels are omitted: In this form of ML, rather
+  than being "trained" with sample data, the machine learning system finds
+  structures and patterns in the data on its own. Examples include types of ML that
+  recognize patterns in attributes from input data that can be used to make a
+  prediction or classify an object.
+
+
+• Reinforcement learning, where evaluations are given about how good or bad a
+  certain situation is: Examples include types of ML that enable computers to learn
+  to play games or drive vehicles.
+
+ Source https://www.gartner.com/binaries/content/assets/events/keywords/catalyst/catus8/preparing_and_architecting_for_machine_learning.pdf
+
+                                                                                                                                                                  34
+                                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,                  CMPE 256 – Recommender Systems
+                                                             Computer Engineering, San Jose State University.                                            08/21/2025
+Basics of ML
+
+
+
+
+Source https://www.gartner.com/binaries/content/assets/events/keywords/catalyst/catus8/preparing_and_architecting_for_machine_learning.pdf
+
+                                                                                                                                                                 35
+                                                      Chandrasekar Vuppalapati, Professor, MS Software Engineering,                  CMPE 256 – Recommender Systems
+                                                            Computer Engineering, San Jose State University.                                            08/21/2025
+Basics of ML
+• Learning: Typically, the ML used for business purposes is either supervised or
+  unsupervised in nature. Within these categories, however, there many different
+  types of algorithms and ML routines, which can be used to accomplish different
+  goals. Additionally, there are often different learning methods, such as "eager"
+  and "lazy" learning methods. These methods govern how to process training data,
+  and that governance will determine compute and storage requirements:
+    • Eager learning methods evaluate training data and "eagerly" begin computing
+      (for example, classification) before receiving new (test) data. They generally
+      depend more on upfront evaluation of training data in order to compute (that
+      is, predict) without the need for new data. As a result, eager learning
+      methods tend to spend more time on processing the training data.
+    • Lazy learning methods delay processing and data evaluation until new test
+      data is provided — hence the term "lazy" or "lazy evaluation." As a result, lazy
+      learning methods are often case-based, spending less time on the training
+      data and more time on predicting.
+
+ Source https://www.gartner.com/binaries/content/assets/events/keywords/catalyst/catus8/preparing_and_architecting_for_machine_learning.pdf
+
+                                                                                                                                                                  36
+                                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,                  CMPE 256 – Recommender Systems
+                                                             Computer Engineering, San Jose State University.                                            08/21/2025
+Basics of ML
+• Learning: Typically, the ML used for business purposes is either supervised or
+  unsupervised in nature. Within these categories, however, there many different
+  types of algorithms and ML routines, which can be used to accomplish different
+  goals. Additionally, there are often different learning methods, such as "eager"
+  and "lazy" learning methods. These methods govern how to process training data,
+  and that governance will determine compute and storage requirements:
+    • Eager learning methods evaluate training data and "eagerly" begin computing
+      (for example, classification) before receiving new (test) data. They generally
+      depend more on upfront evaluation of training data in order to compute (that
+      is, predict) without the need for new data. As a result, eager learning
+      methods tend to spend more time on processing the training data.
+    • Lazy learning methods delay processing and data evaluation until new test
+      data is provided — hence the term "lazy" or "lazy evaluation." As a result, lazy
+      learning methods are often case-based, spending less time on the training
+      data and more time on predicting.
+
+ Source https://www.gartner.com/binaries/content/assets/events/keywords/catalyst/catus8/preparing_and_architecting_for_machine_learning.pdf
+
+                                                                                                                                                                  37
+                                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,                  CMPE 256 – Recommender Systems
+                                                             Computer Engineering, San Jose State University.                                            08/21/2025
+Learning from Data without being explicitly Programmed
+
+
+
+
+ Source https://www.gartner.com/binaries/content/assets/events/keywords/catalyst/catus8/preparing_and_architecting_for_machine_learning.pdf
+
+                                                                                                                                                                  38
+                                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,                  CMPE 256 – Recommender Systems
+                                                             Computer Engineering, San Jose State University.                                            08/21/2025
+What is Big Data?
+
+
+
+
+C97-713269-00 © 2012 Cisco and/or its affiliates. All rights reserved.                                                                    Cisco Confidential   39
+                                                                         Chandrasekar Vuppalapati, Professor, San Jose State University
+“Necessity is the Mother of Invention”
+•     Data explosion problem
+        • Automated data collection tools and mature database technology lead to tremendous amounts
+            of data stored in databases, data warehouses and other information repositories
+•     We are drowning in data, but starving for knowledge!
+•     Solution: Data warehousing and data mining
+        • Data warehousing and on-line analytical processing (OLAP)
+        • Extraction of interesting knowledge (rules, regularities, patterns, constraints) from data in large
+            databases
+
+
+
+
+                            Warehousing                                            OLAP
+                                                                                                        Data
+                                                                                                        Mined
+
+    Source: Data Mining Concepts and Techniques Jaiwei Han and Macheline Kambler
+
+                                                                                                                                                   40
+                                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                                             Computer Engineering, San Jose State University.                             08/21/2025
+What is Data Mining?
+Data mining has been defined as: The process of discovering meaningful new correlations, patterns and
+trends by sifting through large amounts of data stored in repositories, using pattern recognition
+technologies as well as statistical and mathematical techniques.
+
+Data mining itself has also developed in the last decade. Algorithms and approaches that once demanded
+advanced computational resources are now available on desktop computers. Advances in database and
+storage technology have made mass amounts of data available in an efficient format. Finally, advances in
+technology surrounding the analysis of data has made it possible to include both structured and
+unstructured data in the data mining exercise. This has resulted in the ability to add blog, email, chat and
+social media data to the data mining exercise. All of this has resulted in an increased interest in, and use of,
+data mining.
+
+
+
+
+   Data mining uncovers patterns in data through
+   a variety of predictive techniques
+  Source: An Introduction to Data Mining and Predictive Analytics, http://public.dhe.ibm.com/common/ssi/ecm/en/imw14282usen/IMW14282USEN.PDF
+
+                                                                                                                                                             41
+                                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,               CMPE 256 - Recommender Systems
+                                                           Computer Engineering, San Jose State University.                                         08/21/2025
+The evolution of database system technology
+
+
+
+
+Source: Data
+Mining
+Concepts and
+Techniques
+Jaiwei Han and
+Macheline
+Kambler
+
+
+                                                                                                             42
+                 Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                       Computer Engineering, San Jose State University.                             08/21/2025
+What is Data Mining?
+Data mining consists of the use of algorithms that are directed at one, or more, of four basic areas of
+exploration. These are:
+1. Classification: the ability to classify a record or case as either belonging to a certain group or
+    of taking on a particular value.
+2. Segmentation: the ability to create groups (segments or clusters) from a set of data. The groups may
+    be created using either continuous or discrete measures, or a mix of these measures.
+3. Association: the ability to understand activities that may occur together (for example people who buy
+    bread, also buy milk) or in sequence (for example, people download a song, then download the entire
+    CD)
+4. Anomaly detection: the ability to find those items, which do not fit the pattern. This is often used in
+    fraud detection or in the identification of aberrant activities.
+
+
+
+
+  Source: An Introduction to Data Mining and Predictive Analytics
+                                                                                                                                                     43
+                                                         Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                                               Computer Engineering, San Jose State University.                             08/21/2025
+Classification
+                                          Source: http://www.brickstream.com/solutions/behavior/
+
+
+
+
+                                                                                                                               44
+                 Chandrasekar Vuppalapati, Professor, MS Software Engineering,                     CMPE 256 - Recommender Systems
+                       Computer Engineering, San Jose State University.                                               08/21/2025
+Segmentation   Source: http://www.placed.com/how-it-works
+
+
+
+
+                                             Source: http://www.brickstream.com/solutions/behavior/
+
+
+
+
+                                                                                                                                  45
+                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,                     CMPE 256 - Recommender Systems
+                          Computer Engineering, San Jose State University.                                               08/21/2025
+Association & Detection                                 Source: http://www.realeyesit.com/homepage.aspx
+
+
+
+
+                                             Source: http://www.brickstream.com/solutions/behavior/
+ Realeyes uses computer vision to read people's faces and
+  to measure how they feel.
+ Online advertisers can use human reaction and behavior
+  for stronger product branding and improve conversion
+  rate – viewers to buyers.
+ Works over regular web cameras and advertisers get
+  results in less than two days.
+
+
+
+
+                                                                                                                                      46
+                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,                         CMPE 256 - Recommender Systems
+                          Computer Engineering, San Jose State University.                                                   08/21/2025
+What is Data Mining?
+Data mining, at its core, is the transformation
+of large amounts of data into meaningful
+patterns and rules. Further, it could be broken
+down into two types: directed and undirected.
+In directed data mining, you are trying to
+predict a particular data point — the sales
+price of a house given information about other
+houses for sale in the neighborhood, for
+example
+
+
+In undirected data mining, you are trying to
+create groups of data, or find patterns in
+existing data — creating the "Soccer Mom"
+demographic group, for example. In effect,
+every U.S. census is data mining, as the
+government looks to gather data about
+everyone in the country and turn it into useful
+information.
+
+
+  Source: Data mining with WEKA, Part 1: Introduction and regression http://www.ibm.com/developerworks/library/os-weka1/
+  Data Mining Concepts and Techniques Jaiwei Han and Macheline Kambler                                                                                 47
+                                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,       CMPE 256 - Recommender Systems
+                                                             Computer Engineering, San Jose State University.                                 08/21/2025
+What is Data Mining?
+•   Data mining (knowledge discovery in databases):
+       • Extraction of interesting (non-trivial, implicit, previously unknown and potentially useful)
+           information or patterns from data in large databases
+•   Alternative names and their “inside stories”:
+       • Knowledge discovery(mining) in databases (KDD), knowledge extraction, data/pattern analysis,
+           data archeology, data dredging, information harvesting, business intelligence, etc.
+•   Data mining involves exploring and analyzing large amounts of data to find patterns for big data. The
+    techniques came out of the fields of statistics and artificial intelligence (AI), with a bit of database
+    management thrown into the mix.
+•   A common misconception is that data mining involves passing huge amounts of data through
+    intelligent technologies that, alone, find patterns and give magical solutions to business problems. This
+    is not true, although there is more automation than in traditional statistical applications.
+•   Data mining is an interactive and iterative process. Business expertise must be used jointly with
+    advanced technologies to identify underlying relationships and features in the data. A seemingly
+    useless pattern in data discovered by data-mining technology can often be transformed into a valuable
+    piece of actionable information using business experience and expertise.
+
+
+
+
+                Data mining is also sometimes called Knowledge Discovery in Databases (KDD).
+
+    Source: Data Mining Concepts and Techniques Jaiwei Han and Macheline Kambler                                                                48
+                                                    Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                                          Computer Engineering, San Jose State University.                             08/21/2025
+ Knowledge Discovery Process
+Data Mining as a step in the process of Knowledge discovery.
+                                                                                                         1.      Data Cleansing (to remove noise and
+                                                                                                                 inconsistent data)
+                                                                                                         2.      Data Integration (where multiple data
+                                                                                                                 sources may be combined)
+                                                                                                         3.      Data selection (where data relevant to
+                                                                                                                 the analysis task are retrieved from the
+                                                                                                                 database)
+                                                                                                         4.      Data Transformation (where data are
+                                                                                                                 transformed or consolidated into forms
+                                                                                                                 appropriate for mining by performing
+                                                                                                                 summary or aggregation operations, for
+                                                                                                                 instance
+                                                                                                         5.      Data Mining (an essential process where
+                                                                                                                 intelligent methods are applied in order
+                                                                                                                 to extract data patterns)
+                                                                                                         6.      Pattern evaluation (to identify the truly
+                                                                                                                 interesting patterns representing
+                                                                                                                 knowledge based on some
+                                                                                                                 interestingness measures)
+                                                                                                         7.      Knowledge presentation (where
+                                                                                                                 visualization and knowledge
+                                                                                                                 representation techniques are used to
+                                                                                                                 present the mined knowledge to the
+                                                                                                                 user)
+    Source: Data Mining Concepts and Techniques Jaiwei Han and Macheline Kambler                                                                                  49
+                                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,                    CMPE 256 - Recommender Systems
+                                                           Computer Engineering, San Jose State University.                                              08/21/2025
+Architecture of a Data Mining System
+
+
+
+
+                                                                                        Source: Data
+                                                                                        Mining
+                                                                                        Concepts and
+                                                                                        Techniques
+                                                                                        Jaiwei Han
+                                                                                        and Macheline
+                                                                                        Kambler
+
+
+
+
+                                                                                                           50
+               Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                     Computer Engineering, San Jose State University.                             08/21/2025
+Knowledge Discovery in Databases (KDD)
+
+
+
+
+Source: Overview of the KDD process - http://www2.cs.uregina.ca/~dbd/cs831/notes/kdd/1_kdd.html
+
+
+                                                                                                                                                  51
+                                                      Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                                            Computer Engineering, San Jose State University.                             08/21/2025
+Knowledge Discovery in Databases (KDD)
+
+ Develop an understanding of
+ • The application domain
+ • The relevant prior knowledge
+ • The goals of the end-user
+
+
+
+
+   1
+
+
+
+
+Source: Overview of the KDD process - http://www2.cs.uregina.ca/~dbd/cs831/notes/kdd/1_kdd.html
+                                                                                                                                                 52
+                                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                                           Computer Engineering, San Jose State University.                             08/21/2025
+Knowledge Discovery in Databases (KDD)
+
+ Creating a target data set: selecting a
+ data set, or focusing on a subset of
+ variables, or data samples, on which
+ discovery is to be performed
+
+
+
+
+                                              2
+
+
+
+
+ Source: Overview of the KDD process - http://www2.cs.uregina.ca/~dbd/cs831/notes/kdd/1_kdd.html
+
+                                                                                                                                                 53
+                                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                                           Computer Engineering, San Jose State University.                             08/21/2025
+Knowledge Discovery in Databases (KDD)
+Data cleaning and preprocessing.
+• Removal of noise or outliers.
+• Collecting necessary information to
+  model or account for noise.
+• Strategies for handling missing data
+  fields.
+• Accounting for time sequence
+  information and known changes.
+
+
+
+
+                    3
+
+
+
+
+  Source: Overview of the KDD process - http://www2.cs.uregina.ca/~dbd/cs831/notes/kdd/1_kdd.html
+
+
+                                                                                                                                                  54
+                                                      Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                                            Computer Engineering, San Jose State University.                             08/21/2025
+ Knowledge Discovery in Databases (KDD)
+
+
+
+
+                                               4
+
+
+
+                                                                                                                                         Iterative
+                                                                                                                                          process
+
+
+
+
+                                                                                                           Data reduction and projection
+                                                                                                           • Finding useful features to represent the
+                                                                                                             data depending on the goal of the task.
+                                                                                                           • Using dimensionality reduction or
+                                                                                                             transformation methods to reduce the
+                                                                                                             effective number of variables under
+Source: Overview of the KDD process - http://www2.cs.uregina.ca/~dbd/cs831/notes/kdd/1_kdd.html
+                                                                                                             consideration or to find invariant
+                                                                                                             representations for the data.                       55
+                                                          Chandrasekar Vuppalapati, Professor, MS Software Engineering,              CMPE 256 - Recommender Systems
+                                                                Computer Engineering, San Jose State University.                                        08/21/2025
+Knowledge Discovery in Databases (KDD)
+Choosing the data mining algorithm(s).
+
+•       Selecting method(s) to be used for
+        searching for patterns in the data.
+•       Deciding which models and
+        parameters may be appropriate.
+•       Matching a particular data mining
+        method with the overall criteria of
+                                                                                                                                           5
+        the KDD process.
+
+                                                                                                                                6
+
+
+
+
+                                                                                                          Choosing the data mining task.
+                                                                                                          • Deciding whether the goal of the KDD
+                                                                                                             process is classification, regression,
+                                                                                                             clustering, etc.
+    Source: Overview of the KDD process - http://www2.cs.uregina.ca/~dbd/cs831/notes/kdd/1_kdd.html
+
+                                                                                                                                                                56
+                                                         Chandrasekar Vuppalapati, Professor, MS Software Engineering,              CMPE 256 - Recommender Systems
+                                                               Computer Engineering, San Jose State University.                                        08/21/2025
+Knowledge Discovery in Databases (KDD)
+
+
+                                                                7
+
+
+
+
+                                                                                            Data mining
+                                                                                            • Searching for patterns of interest in a
+                                                                                                particular representational form or a set of
+                                                                                                such representations as classification rules
+                                                                                                or trees, regression, clustering, and so
+Source: Overview of the KDD process - http://www2.cs.uregina.ca/~dbd/cs831/notes/kdd/1_kdd.html
+                                                                                                forth.
+                                                                                                                                                    57
+                                                  Chandrasekar Vuppalapati, Professor, MS Software Engineering,         CMPE 256 - Recommender Systems
+                                                        Computer Engineering, San Jose State University.                                   08/21/2025
+Knowledge Discovery in Databases (KDD)
+      Interpreting mined
+      patterns.                                                                                 8
+
+
+
+
+Source: Overview of the KDD process - http://www2.cs.uregina.ca/~dbd/cs831/notes/kdd/1_kdd.html
+
+
+                                                                                                                                                    58
+                                                        Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                                              Computer Engineering, San Jose State University.                             08/21/2025
+Knowledge Discovery in Databases (KDD)
+
+
+
+                                                                                                                                              9
+
+
+
+
+                                                                                                                      Consolidating discovered
+                                                                                                                      knowledge.
+
+
+
+
+Source: Overview of the KDD process - http://www2.cs.uregina.ca/~dbd/cs831/notes/kdd/1_kdd.html
+
+
+                                                                                                                                                             59
+                                                      Chandrasekar Vuppalapati, Professor, MS Software Engineering,              CMPE 256 - Recommender Systems
+                                                            Computer Engineering, San Jose State University.                                        08/21/2025
+Knowledge Discovery in Databases (KDD)
+
+
+
+
+Source: Overview of the KDD process - http://www2.cs.uregina.ca/~dbd/cs831/notes/kdd/1_kdd.html
+
+
+                                                                                                                                                  60
+                                                      Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                                            Computer Engineering, San Jose State University.                             08/21/2025
+ Knowledge Discovery in Databases (KDD)
+The overall process of finding and interpreting patterns from data involves the repeated application of the following steps:
+1.Developing an understanding of
+        1. the application domain
+        2. the relevant prior knowledge
+        3. the goals of the end-user
+2.Creating a target data set: selecting a data set, or focusing on a subset of variables, or data samples, on which discovery is to be performed.
+3.Data cleaning and preprocessing.
+        1. Removal of noise or outliers.
+        2. Collecting necessary information to model or account for noise.
+        3. Strategies for handling missing data fields.
+        4. Accounting for time sequence information and known changes.
+4.Data reduction and projection.
+        1. Finding useful features to represent the data depending on the goal of the task.
+        2. Using dimensionality reduction or transformation methods to reduce the effective number of variables under consideration or to
+             find invariant representations for the data.
+5.Choosing the data mining task.
+        1. Deciding whether the goal of the KDD process is classification, regression, clustering, etc.
+6.Choosing the data mining algorithm(s).
+        1. Selecting method(s) to be used for searching for patterns in the data.
+        2. Deciding which models and parameters may be appropriate.
+        3. Matching a particular data mining method with the overall criteria of the KDD process.
+7.Data mining.
+        1. Searching for patterns of interest in a particular representational form or a set of such representations as classification rules or
+             trees, regression, clustering, and so forth.
+8.Interpreting mined patterns.
+9.Consolidating discovered knowledge.
+
+
+   Source: Overview of the KDD process - http://www2.cs.uregina.ca/~dbd/cs831/notes/kdd/1_kdd.html
+
+
+                                                                                                                                                      61
+                                                         Chandrasekar Vuppalapati, Professor, MS Software Engineering,    CMPE 256 - Recommender Systems
+                                                               Computer Engineering, San Jose State University.                              08/21/2025
+HP HAVEn
+
+
+
+
+Source: HP HAVEn
+
+                                                                                                               62
+                   Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                         Computer Engineering, San Jose State University.                             08/21/2025
+Key Questions for a Data-Mining Project
+Before considering which specific data-mining technique is suitable, the business problem and the data
+need to be assessed for any potential data-mining project. There are several aspects which should be
+considered:
+• Are data available?
+• Do data cover the relevant factors?
+• Are the data too noisy?
+• Are there enough data?
+• Is expertise on the data available?
+     • Domain experts…
+
+
+
+
+Source: An Introduction to Data Mining and Predictive Analytics
+
+
+
+                                                                                                                                                      63
+                                                          Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                                                Computer Engineering, San Jose State University.                             08/21/2025
+Strategy for Data Mining: the CRISP-DM
+Process Methodology
+The majority work in data mining requires the careful eye of a knowledgeable business analyst to keep
+the process on track. To guide your planning, answer the following questions: :
+• What substantive problem do you want to solve?
+• What data sources are available, and what parts of the data are relevant to the current
+   problem?
+• What kind of preprocessing and data cleaning do you need to do before you start mining the
+   data?
+• What data mining technique(s) will you use?
+• How will you evaluate the results of the data mining analysis?
+• How will you get the most out of the information you obtained from data mining?
+
+The typical data-mining process can become complicated very quickly. There is a lot to keep track of—
+complex business problems, multiple data sources, varying data quality across data sources, an array of
+data mining techniques, different ways of measuring data mining success, and so on.
+
+To stay on track, it helps to have an explicitly defined process model for data mining. The process model
+guides you through the critical issues outlined above and makes sure that the important points are
+addressed. It serves as a data mining road map so that you won't lose your way as you dig into the
+complexities of your data.
+
+  Source: Introduction to IBM SPSS Modeler and Data Mining                                                                                        64
+                                                      Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                                            Computer Engineering, San Jose State University.                             08/21/2025
+ The CRISP-DM Process Methodology
+The Cross-Industry Standard Process for Data Mining (CRISP-DM) is the model that is designed as a
+general model that can be applied to a wide variety of industries and business problems.
+
+
+
+
+Source: Introduction to IBM SPSS
+Modeler and Data Mining,
+ftp://ftp.software.ibm.com/software/a
+nalytics/spss/support/Modeler/Docu
+mentation/14/UserManual/CRISP-
+DM.pdf
+
+
+
+
+                                                                                                                                    65
+                                        Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                              Computer Engineering, San Jose State University.                             08/21/2025
+Stages in CRISP-DM
+
+The figure below illustrates the
+main stages in a successful data
+mining process: Business
+Understanding, Data
+Understanding, Data Preparation,
+Modeling, Evaluation and
+Deployment (we have also added
+monitoring of model performance,
+which as just noted is crucial). The
+outer circle represents the fact
+that the whole process is iterative.
+The clockwise order of the tasks
+represents the common sequence.
+
+
+
+  Source: Introduction to IBM SPSS Modeler
+  and Data Mining,
+  ftp://ftp.software.ibm.com/software/analytics/
+  spss/support/Modeler/Documentation/14/Use
+  rManual/CRISP-DM.pdf
+
+
+
+                                                                                                                                               66
+                                                   Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                                         Computer Engineering, San Jose State University.                             08/21/2025
+       THINK
+
+6767
+               #ibmiod
+Data Mining – Kind of Data
+In principle, data mining should be applicable to any kind of data repository, as well as to transient data,
+such as data streams. Thus the scope of our examination of data repositories will include relational
+databases, data warehouses, transactional databases, advanced database systems, flat files, data
+streams, and the World Wide Web. Advanced database systems include object-relational databases and
+specific application-oriented databases, such as spatial databases, time-series databases, text databases,
+and multimedia databases. The challenges and techniques of mining may differ for each of the
+repository systems.
+• Relational Databases
+• Data Warehouses
+• Transactional Databases
+• Object Relational Databases
+• Temporal Databases, Sequence Databases, and Time-Series Databases
+• Spatial Databases and Spatiotemporal Databases
+• Text Databases and Multimedia Databases
+• Heterogeneous Databases and Legacy Databases
+• Data Streams
+• The World Wide Web
+
+
+
+
+  Source: An Introduction to Data Mining and Predictive Analytics
+
+
+                                                                                                                                                     68
+                                                         Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                                               Computer Engineering, San Jose State University.                             08/21/2025
+Analysis expanding from enterprise data to big data, creating
+new cost-effective opportunities for competitive advantage
+             Traditional Approach                                   New Approach
+             Structured, analytical, logical                 Creative, holistic thought, intuition
+
+
+
+
+                                                                     Hadoop
+                             Data                                   Streaming
+                           Warehouse                                   Data
+        Transaction Data                                                                Web logs, URLs
+
+
+     Internal App Data                                                             Text Data: emails, chats
+                            Structured         Enterprise       Unstructured
+                            Repeatable                          Exploratory
+     Mainframe Data           Linear
+                                                  Wide                                           Social data
+                                                                  Iterative
+                                               Integration
+
+     OLTP System Data                                                                   RFID, sensor data
+
+                           Traditional
+              ERP data                                                New               Network data
+                            Sources
+                                                                     Sources
+
+
+
+
+69                                                                                                             69
+     Application & Data Integration Architecture
+
+                                                     Application Development / End User Access
+
+
+                         Hadoop Applications                                         Technical Computing Applications
+
+
+
+
+                                                                                                                                  Management Console
+     MR Java                Pig               Hive        Jaql         MR Apps         R, C/C++, Python, Java, Binaries   Other
+
+
+           Hadoop MapReduce Processing Framework                                                       SOA Framework
+
+                                        Distributed Runtime Scheduling Engine - Platform Symphony
+
+                                                        IBM Platform Resource Orchestrator
+
+                                                   File System / Data Store Connectors
+                             (Distributed parallel fault-tolerant file systems / Relational & MPP Databases)
+
+
+
+               Picture              Picture                Picture         Picture
+                                                                                             Picture
+
+
+
+
+                HDFS              Distributed             Scale-out       Relational          MPP
+                HBase             File System            File System      Database          Database
+
+70
+Data Mining – Kind of Data
+
+
+
+
+Source: Harness the power of Big data - http://public.dhe.ibm.com/common/ssi/ecm/en/imm14100usen/IMM14100USEN.PDF
+                                                                                                                                                71
+                                                  Chandrasekar Vuppalapati, Professor, MS Software Engineering,     CMPE 256 - Recommender Systems
+                                                        Computer Engineering, San Jose State University.                               08/21/2025
+Data Mining – Kind of Data
+
+
+
+
+ Source: Advanced analytics shape smart business outcomes for service providers - http://www-01.ibm.com/common/ssi/cgi-
+ bin/ssialias?htmlfid=TIS14129USEN&appname=wwwsearch
+                                                                                                                                                      72
+                                                   Chandrasekar Vuppalapati, Professor, MS Software Engineering,          CMPE 256 - Recommender Systems
+                                                         Computer Engineering, San Jose State University.                                    08/21/2025
+  Data Mining – Kind of Data
+
+
+
+Source: Advanced
+analytics shape smart
+business outcomes for
+service providers -
+http://www-
+01.ibm.com/common/ssi/cgi
+-
+bin/ssialias?htmlfid=TIS141
+29USEN&appname=wwwse
+arch
+
+
+
+
+                                                                                                                          73
+                              Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                    Computer Engineering, San Jose State University.                             08/21/2025
+Data Mining – Kind of Data
+
+
+
+
+Source: Advanced analytics shape smart business outcomes for service providers - http://www-01.ibm.com/common/ssi/cgi-
+bin/ssialias?htmlfid=TIS14129USEN&appname=wwwsearch                                                                                                  74
+                                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,       CMPE 256 - Recommender Systems
+                                                           Computer Engineering, San Jose State University.                                 08/21/2025
+Data Mining – Kind of Data
+
+
+
+
+Source: Advanced analytics shape smart business outcomes for service providers - http://www-01.ibm.com/common/ssi/cgi-
+bin/ssialias?htmlfid=TIS14129USEN&appname=wwwsearch
+                                                                                                                                                     75
+                                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,       CMPE 256 - Recommender Systems
+                                                           Computer Engineering, San Jose State University.                                 08/21/2025
+ Big Data Characterstics
+
+
+
+
+Source: 1. Understanding Big Data – IBM Book
+                               TECHNIQUES FOR ANALYZING BIG DATA
+                                               Chandrasekar Vuppalapati, Professor, San Jose State University
+Data Mining Functionalities
+Data mining functionalities are used to specify the kind of patterns to be found in
+data mining tasks. In general, data mining tasks can be classified into two categories descriptive and
+predictive.
+
+•    Descriptive mining tasks characterize the general properties of the data in the database
+•    Predictive mining tasks perform inference on the current data in order to make predictions.
+
+
+
+
+    Source: An Introduction to Data Mining and Predictive Analytics
+
+
+
+
+                                                                                                                                                       77
+                                                           Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                                                 Computer Engineering, San Jose State University.                             08/21/2025
+Data Mining: Confluence of Multiple Disciplines
+
+                   Machine                                                                                                Pattern
+                                                                     Algorithms
+                   Learning                                                                                             Recognition
+
+
+
+
+                                                                                                                          Statistics
+               Application                                          Data Mining
+
+
+
+
+                                                                                                                               HPC
+                 Database
+                                                                        Visualization
+                Technology
+
+ Source: An Introduction to Data Mining and Predictive Analytics
+                                                                                                                                                                   78
+                                                        Chandrasekar Vuppalapati, Professor, MS Software Engineering,                  CMPE 256 - Recommender Systems
+                                                              Computer Engineering, San Jose State University.                                            08/21/2025
+  TECHNIQUES FOR ANALYZING BIG DATA
+
+Some of the techniques to analyze Big Data:
+• Cluster Analysis
+• Data Mining
+• Predictive Modeling
+• Regression
+• Sentiment Analysis
+• Signal Processing
+• Time Series Analysis
+
+
+
+
+Source: 1. Understanding Big Data – IBM Book
+
+
+  C97-713269-00 © 2012 Cisco and/or its affiliates. All rights reserved.                                                                    Cisco Confidential   79
+                                                                           Chandrasekar Vuppalapati, Professor, San Jose State University
+   TECHNIQUES FOR ANALYZING BIG DATA
+Data Mining. A set of techniques to extract patterns from large datasets by
+combining methods from statistics and machine learning with database
+management. These techniques include association rule learning, cluster
+analysis, classification, and regression. Applications include mining customer
+data to determine segments most likely to respond to an offer, mining human
+resources data to identify characteristics of most successful employees, or
+market basket analysis to model the purchase behavior of customers.
+
+
+
+
+Source: 1. http://www.mckinsey.com/insights/business_technology/big_data_the_next_frontier_for_innovation
+  C97-713269-00 © 2012 Cisco and/or its affiliates. All rights reserved.                                                                    Cisco Confidential   80
+                                                                           Chandrasekar Vuppalapati, Professor, San Jose State University
+   Data Mining Techniques
+Association rule learning. A set of techniques for discovering interesting
+relationships, i.e., “association rules,” among variables in large databases.
+These techniques consist of a variety of algorithms to generate and test
+possible rules. One application is market basket analysis, in which a retailer
+can determine which products are frequently bought together and use this
+information for marketing (a commonly cited example is the discovery that
+many supermarket shoppers who buy diapers also tend to buy beer).
+
+
+
+
+Source: 1. http://www.mckinsey.com/insights/business_technology/big_data_the_next_frontier_for_innovation
+  C97-713269-00 © 2012 Cisco and/or its affiliates. All rights reserved.                                                                    Cisco Confidential   81
+                                                                           Chandrasekar Vuppalapati, Professor, San Jose State University
+   Data Mining Techniques
+Cluster analysis. A statistical method for classifying objects that splits a
+diverse group into smaller groups of similar objects, whose characteristics of
+similarity are not known in advance. An example of cluster analysis is
+segmenting consumers into self-similar groups for targeted marketing.
+This is a type of unsupervised learning because training data are not used.
+This technique is in contrast to classification, a type of supervised learning.
+Used for data mining.
+
+
+
+
+Source: 1. http://www.mckinsey.com/insights/business_technology/big_data_the_next_frontier_for_innovation
+  C97-713269-00 © 2012 Cisco and/or its affiliates. All rights reserved.                                                                    Cisco Confidential   82
+                                                                           Chandrasekar Vuppalapati, Professor, San Jose State University
+   Data Mining Techniques
+Classification. A set of techniques to identify the categories in which new
+data points belong, based on a training set containing data points that have
+already been categorized. One application is the prediction of segment-
+specific customer behavior (e.g., buying decisions, churn rate, consumption
+rate) where there is a clear hypothesis or objective outcome. These
+techniques are often described as supervised learning because of the
+existence of a training set; they stand in contrast to cluster analysis, a type of
+unsupervised learning.
+
+
+
+
+Source: 1. http://www.mckinsey.com/insights/business_technology/big_data_the_next_frontier_for_innovation
+  C97-713269-00 © 2012 Cisco and/or its affiliates. All rights reserved.                                                                    Cisco Confidential   83
+                                                                           Chandrasekar Vuppalapati, Professor, San Jose State University
+   Data Mining Techniques
+Regression. A set of statistical techniques to determine how the value of the
+dependent variable changes when one or more independent variables is
+modified. Often used for forecasting or prediction. Examples of
+applications include forecasting sales volumes based on various market and
+economic variables or determining what measurable manufacturing
+parameters most influence customer satisfaction. Used for data mining.
+
+
+
+
+Source: 1. http://www.mckinsey.com/insights/business_technology/big_data_the_next_frontier_for_innovation
+  C97-713269-00 © 2012 Cisco and/or its affiliates. All rights reserved.                                                                    Cisco Confidential   84
+                                                                           Chandrasekar Vuppalapati, Professor, San Jose State University
+Why Data Mining?
+•     Data mining (knowledge discovery in databases):
+        • Extraction of interesting (non-trivial, implicit, previously unknown and potentially useful)
+            information or patterns from data in large databases
+•     Alternative names and their “inside stories”:
+        • Knowledge discovery(mining) in databases (KDD), knowledge extraction, data/pattern analysis,
+            data archeology, data dredging, information harvesting, business intelligence, etc.
+
+
+•     What is not data mining?
+       • (Deductive) query processing.
+       • Expert systems or small ML/statistical programs
+
+
+
+
+    Source: Data Mining Concepts and Techniques Jaiwei Han and Macheline Kambler
+
+
+
+                                                                                                                                                   85
+                                                       Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                                             Computer Engineering, San Jose State University.                             08/21/2025
+Data Mining System – IBM Netezza Platform
+
+
+
+
+Source: Harness the power of the Big Data -
+https://www14.software.ibm.com/webapp/iwm/web/signup.do?source=sw-infomgt&S_PKG=ov8257&S_TACT=109HF53W&S_CMP=big_data_site
+
+                                                                                                                                                         86
+                                                      Chandrasekar Vuppalapati, Professor, MS Software Engineering,          CMPE 256 - Recommender Systems
+                                                            Computer Engineering, San Jose State University.                                    08/21/2025
+Data Mining System – IBM Netezza Platform
+
+
+
+
+Source: Harness the power of the Big Data -
+https://www14.software.ibm.com/webapp/iwm/web/signup.do?source=sw-infomgt&S_PKG=ov8257&S_TACT=109HF53W&S_CMP=big_data_site
+
+                                                                                                                                                         87
+                                                      Chandrasekar Vuppalapati, Professor, MS Software Engineering,          CMPE 256 - Recommender Systems
+                                                            Computer Engineering, San Jose State University.                                    08/21/2025
+IBM SPSS Modeler
+    http://www-01.ibm.com/software/analytics/spss/products/modeler/
+
+
+
+
+Source: http://www-01.ibm.com/software/analytics/spss/products/modeler/
+
+                                                                                                                                                     88
+                                                         Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                                               Computer Engineering, San Jose State University.                             08/21/2025
+IBM SPSS Modeler
+The Data Mining Toolkit has operators to score several different types of data mining models in real time.
+Although data mining software such as SPSS requires multiple passes over data to build models, scoring
+can often be done on a record-by-record basis. The Data Mining Toolkit can score data mining models that
+are defined by the Predictive Model Markup Language (PMML)
+standard. This toolkit includes the following operators:
+1. Classification: Supports Decision Trees, Naïve Bayes, and Logistic Regression algorithms that are used
+    to classify tuples
+2. Clustering: Supports Demographic Clustering and Kohonen Clustering algorithms that are used to
+    assign tuples to a related group
+3. Regression: Supports Linear Regression, Polynomial Regression, and Transform Regression algorithms
+    that are used for predictive analytics
+4. Associations: Supports association rules for predicting cause-and effect relationships
+
+
+
+
+Source: http://www-01.ibm.com/software/analytics/spss/products/modeler/
+
+
+
+
+                                                                                                                                                     89
+                                                         Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                                               Computer Engineering, San Jose State University.                             08/21/2025
+Machine Learning
+Arguably the single most significant factor driving the move toward truly advanced analytics
+will, in ABI Research’s view, be machine learning and the way the vendors developing
+analytics software will utilize it. Namely, machine learning will allow analytical tools to
+autonomously or semi-autonomously spot patterns in the data, presenting suggestions and
+recommendations on what to do next, or making predictions on what may happen next.
+Understandably, this comes with its own caveats, but such fast tracks in data handling
+processes will, in turn, soften the cognitive and time constraints associated with the working
+methods that rely more on human labor and skills.
+While elements of machine learning are being introduced by more or less all leading analytics
+vendors, the most dramatic examples of innovation can be seen among the start-ups that have
+built their own advanced analytics from the ground-up to leverage predictive algorithms. Meant to
+disrupt the query-centric status quo for interacting with data, these firms currently include, most
+notably, Skytree and Ayasdi. Of the two, Ayasdi is also putting a strong emphasis on the new
+ways of visualizing the findings derived from the machine learning engine by using topological
+data analysis. In this method, the relationships within the data sets are presented in the forms of
+shapes, colors, and network nodes, which will directly highlight the findings for the end user.
+
+
+
+
+  Source: UNLOCKING THE VALUE OF BIG DATA IN ENTERPRISES by Aapo Markkanen & Dan Shey
+
+
+                                                                                                                                           90
+                                               Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                                     Computer Engineering, San Jose State University.                             08/21/2025
+Web Mining
+Discovering useful information from the content, structure and usage of the Web.
+
+Web mining research overlaps substantially with other areas, including data mining, text mining,
+information retrieval, and Web retrieval. A possible classification of research in these areas is shown in the
+following table. The classification is based on two aspects: the purpose and the data
+sources. Retrieval research focuses on retrieving relevant, existing data or documents from a large
+database or document repository, while mining research focuses on discovering new information or
+knowledge in the data.
+
+
+
+
+Source: http://ai.arizona.edu/intranet/papers/WebMining.pdf
+
+
+
+                                                                                                                                                      91
+                                                          Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                                                Computer Engineering, San Jose State University.                             08/21/2025
+Web Mining
+Web mining is not simply the application of information retrieval and text mining techniques to Web
+pages; it also involves non-textual data such as Web server logs and other transaction-based data. From
+this point of view, Web retrieval and Web mining are considered overlapping areas, in which the main
+criterion for classification is the specific purpose of the application.
+
+Web mining research can be divided into three categories:
+• Web content mining
+    • Text Mining for Web Documents
+    • Intelligent Web Spiders
+    • Multilingual Web Mining
+    • Semantic Web
+• Web structure mining, and
+    • Citations
+• Web usage mining
+    • Pattern discovery & analysis
+    • Personalization & Collarbarion
+
+
+
+
+  Source: http://ai.arizona.edu/intranet/papers/WebMining.pdf
+
+
+                                                                                                                                                     92
+                                                         Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                                               Computer Engineering, San Jose State University.                             08/21/2025
+Web Mining Applications
+
+
+
+
+                                                                                                          93
+              Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                    Computer Engineering, San Jose State University.                             08/21/2025
+NOAA Datasets
+
+
+
+
+         Tides data - https://tidesandcurrents.noaa.gov/sltrends/sltrends_station.shtml?id=500-041
+
+
+
+
+                                                                                                                                 94
+                            Chandrasekar Vuppalapati, Professor, MS Software Engineering,            CMPE 256 - Recommender Systems
+                                  Computer Engineering, San Jose State University.                                      08/21/2025
+NOAA Datasets
+
+
+
+
+         Relative Sea Level Trend 190-091 Brest, France -
+         https://tidesandcurrents.noaa.gov/sltrends/sltrends_station.shtml?id=190-091
+
+
+
+
+                                                                                                                        95
+                            Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                  Computer Engineering, San Jose State University.                             08/21/2025
+NOAA Datasets
+
+
+
+
+         Relative Sea Level Trend -
+         https://tidesandcurrents.noaa.gov/sltrends/sltrends_station.shtml?id=8516945
+
+
+
+
+                                                                                                                        96
+                            Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                  Computer Engineering, San Jose State University.                             08/21/2025
+NOAA Datasets
+
+
+
+
+         Global Linear Relative Sea Level (RSL) trends and 95% Confidence Intervals (CI) in
+         mm/year and in ft/century -
+         https://tidesandcurrents.noaa.gov/sltrends/mslGlobalTrendsTable.html
+
+
+
+                                                                                                                          97
+                           Chandrasekar Vuppalapati, Professor, MS Software Engineering,      CMPE 256 - Recommender Systems
+                                 Computer Engineering, San Jose State University.                                08/21/2025
+References
+•   McKinsey Big Data Full Report,
+    http://www.mckinsey.com/insights/business_technology/big_data_the_next_frontier_for_innovation
+•    McKinsey Global Institute July 2013 Game Changers: Five opportunities for US growth and renewal,
+    http://www.mckinsey.com/insights/americas/us_game_changers
+•   Internet of Things, http://www.cisco.com/web/about/ac79/docs/innov/IoE.pdf
+•   Embracing the Internet of Everything To Capture Your Share of $14.4 Trillion,
+    http://www.cisco.com/web/about/ac79/docs/innov/IoE_Economy_Insights.pdf
+•   An Introduction to Data Mining and Predictive Analytics, Tim Daciuk, IBM Canada Ltd.; Stephan Jou,
+    IBM Canada Ltd.
+•   Data Mining for Big Data, http://www.dummies.com/how-to/content/data-mining-for-big-data.html
+•   Three proven methods to achieve a higher ROI from data minings,
+    http://public.dhe.ibm.com/common/ssi/ecm/en/imw14282usen/IMW14282USEN.PDF
+•   http://techcrunch.com/2013/11/19/google-wallet-creators-raise-7m-from-eric-schmidt-khosla-to-
+    bring-personalization-and-analytics-to-in-store-commerce/
+•   http://techcrunch.com/2013/03/22/decide-com-raises-8m-series-c-for-its-price-predictions-engine-
+    will-expand-to-more-categories-improve-data-mining-mobile-apps/
+•   http://techcrunch.com/2013/10/23/intuit-acquires-level-analytics-a-consulting-firm-with-a-specialty-
+    in-data-analytics/
+
+
+
+
+                                                                                                                                 98
+                                     Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                           Computer Engineering, San Jose State University.                             08/21/2025
+References
+•   Data Mining Concepts and Techniques Jaiwei Han and Macheline Kambler
+•   An Introduction to Data Mining and Predictive Analytics,
+    http://public.dhe.ibm.com/common/ssi/ecm/en/imw14282usen/IMW14282USEN.PDF
+•   Data mining with WEKA, Part 1: Introduction and regression
+    http://www.ibm.com/developerworks/library/os-weka1/
+•   Data Mining Concepts and Techniques Jaiwei Han and Macheline Kambler
+•   Overview of the KDD process - http://www2.cs.uregina.ca/~dbd/cs831/notes/kdd/1_kdd.html
+•   HP HAVEn
+•   Introduction to IBM SPSS Modeler and Data Mining,
+    ftp://ftp.software.ibm.com/software/analytics/spss/support/Modeler/Documentation/14/UserManua
+    l/CRISP-DM.pdf
+
+
+
+
+                                                                                                                              99
+                                  Chandrasekar Vuppalapati, Professor, MS Software Engineering,   CMPE 256 - Recommender Systems
+                                        Computer Engineering, San Jose State University.                             08/21/2025
+

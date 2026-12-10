@@ -1,0 +1,957 @@
+          CMPE-272
+Enterprise Software Platforms
+Enterprise Software Platforms
+
+    Instructor: Andrew Bond
+                                     IT News
+•   Snowflake, October 16: Apache Iceberg tables can now be upgraded in place from format
+    version 2 to version 3.
+•   Databricks, October 14: multi-statement transactions are generally available across managed
+    Delta Lake and Iceberg tables.
+•   Apache Flink CDC 3.7, October 10: streams database changes into pipelines, adds a SQL
+    Server source and AI-model calls in transforms.
+•   Boomi, October 19: bought Elementary Data, an open-source data observability and data-
+    quality tool. Terms not disclosed.
+•   Tonight's question: the warehouse and the lake are converging on one copy of the data. Who
+    should own its quality, the team that produces it or the team that reads it?
+UNIT 8 · DATA ENGINEERING AND THE
+MODERN DATA STACK (WEEK 10)
+                                          Tonight
+•   Part I. The classic warehouse: business intelligence, OLAP and the cube, star and snowflake
+    schemas. About 45 minutes.
+•   Break at 6:55.
+•   Part II. The modern data stack: lakehouses, ELT, batch and streaming, data quality and
+    contracts. About 35 minutes.
+•   Part III. The platforms you will meet, and a Tableau walkthrough for HW #6. About 15
+    minutes.
+•   8:00. In-class exercise in your project teams: build a small data stack in a notebook. Due
+    tonight at 11:59 PM.
+           What you should be able to do after today
+
+•   Explain what a data warehouse is for, and why it is kept apart from the systems that take
+    orders.
+•   Read a star schema: which table holds the facts, which hold the dimensions, and what a roll-
+    up does.
+•   Say how a warehouse, a lake and a lakehouse differ, and what an open table format adds.
+•   Explain ELT, and why teams keep the raw data.
+•   Choose batch or streaming from the deadline a decision has.
+•   Write tests and a data contract that stop bad data before a dashboard shows it.
+•   Explain why every load step should be safe to run twice.
+Business intelligence, OLAP and dimensional modelling
+
+PART I: THE CLASSIC WAREHOUSE
+    What is Business Intelligence?
+“The strategies, processes, applications, data, products, technologies
+and technical architectures used to support the collection, analysis,
+presentation and dissemination of business information” "Measuring the
+Success of Changes to Existing Business Intelligence Solutions to Improve Business Intelligence Reporting" (PDF)
+
+      –    Its roots go back to the late 1960s
+      –    In the 1970s, there were decision support systems (DSS)
+      –    In the 1980s, there were EIS, OLAP, GIS, and more
+      –    Data warehousing and dashboards/scorecards became popular in the 1990s
+
+•    BI as a discipline is made up of several related activities:
+      –    Data Mining
+      –    Online analytical processing
+      –    Querying
+      –    Reporting
+•    Data analysis process is aimed at boosting business performance
+•    Helps users back up - with hard numbers- business decisions
+•    BI is now a requirement for businesses looking to stay competitive
+What Is Meant by Analytics?
+
+• A new term for BI
+• Just the data analysis part of BI
+• “Rocket science” algorithms
+• Three kinds of analytics
+  – (descriptive, predictive and prescriptive
+    analytics, which are discussed later).
+           Descriptive Analytics
+Descriptive analytics, such as reporting/OLAP, dashboards, and
+data visualization, have been widely used for some time. They
+are the core of traditional BI.
+
+
+
+
+                           What has occurred?
+                         Descriptive analytics, such as data visualization, is
+                         important in helping users interpret the output
+                         from predictive and predictive analytics.
+                 Predictive Analytics
+Algorithms for predictive analytics, such as regression analysis,
+machine learning, and neural networks, have also been around for
+some time. Prescriptive analytics are often referred to as advanced
+analytics.
+
+
+
+
+   What will occur?
+Marketing is the target for many predictive analytics applications.
+Descriptive analytics, such as data visualization, is important in helping
+users interpret the output from predictive and predictive analytics.
+Prescriptive analytics are often referred to as advanced analytics,
+regression analysis, machine learning, and neural networks
+             Prescriptive Analytics
+Prescriptive analytics are often referred to as advanced analytics.
+
+
+
+
+                                            What should occur?
+
+  For example, the use of mathematical programming for revenue management is common
+  for organizations that have “perishable” goods (e.g., rental cars, hotel rooms, airline
+  seats). Harrah’s has been using revenue management for hotel room pricing for some
+  time.
+              Motivation and Tradeoffs
+•   Goal: Queries over consolidated and cleaned data
+    of several, potentially heterogeneous, data sources
+
+                                                    ?   OLAP (Online Analytical
+
+                                         Analytical Systems
+                                                             Processing)
+
+                                  Material           ERP
+                                                                          CRM
+            SCM                         Operational Systems                       eCommerce
+
+
+•   Tradeoffs
+     –   Analytical query performance: write vs read optimized data stores
+     –   Virtualization: overhead of remote access, source systems affected
+     –   Consistency: sync vs async changes, time regime → up-to-date?
+     –   Others: history, flexibility, redundancy, effort for data exchange
+                Data Warehouse Architecture
+                                                                                                    Analysis-centric
+                                                                                                 independent subsets
+                                                                                                    (e.g., geo, org,
+                                                                                                      functional)
+
+
+
+                                                                                               Materialized, non-
+                                                                                               volatile integration
+
+
+                                                                                                Async replication,
+                                                                                                 and ETL vs ELT
+A data mart is a structure / access
+pattern specific to data warehouse
+environments, used to retrieve                                                                    Operational source
+client-facing data. The data mart is a                                                                 systems
+subset of the data warehouse and is
+usually oriented to a specific
+business line or team
+                                         https://ieeexplore.ieee.org/stampPDF/getPDF.jsp?tp=&arnumber=882
+                                         2203&ref=aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS8=
+   Data Warehouse Architecture, cont.
+• Data Warehouse (DWH)
+   • “A data warehouse is a subject-oriented, integrated, time-varying, non-volatile collection of
+     data in support of the management's decision-making process.” (Bill Inmon)
+    – #1 Subject-oriented: analysis-centric organization (e.g., sales) → Data Mart
+    – #2 Integrated: consistent data from different data sources
+    – #3 Time-varying: History (snapshots of sources), and temporal modelling
+    – #4 Non-volatile: Read-only access, limited to periodic data loading by admin
+
+• Different DWH Instantiations
+    – Single DWH system with virtual/materialized views for data marts
+    – Separate systems for consolidated DWH and aggregates/data marts
+      (dependent data marts)
+    – Data-Mart-local staging areas and ETL (independent data marts)
+                          OLAP
+• On-Line Analytical Processing
+  (OLAP) is a decision support tool
+  that allows users to analyze
+  different dimensions of
+  multidimensional data
+• OLAP structures data hierarchically
+  to reflect the real dimensionality of
+  the enterprise as understood by the     OLAP is typically contrasted to OLTP (online
+                                          transaction processing), which is generally
+  users                                   characterized by much less complex
+                                          queries, in a larger volume, to process
+• An OLAP structure created from the      transactions rather than for the purpose of
+                                          business intelligence or reporting.
+  operational data is called an OLAP
+  cube                                    Whereas OLAP systems are mostly
+                                          optimized for read, OLTP has to process all
+                                          kinds of queries (read, insert, update and
+                                          delete)
+  Multi-dimensional Modeling: Data Cube
+       •     Central Metaphor: Data Cube                                                          Make
+               –    Visualize Multi-dimensional Data                Location
+               –    Qualifying data (categories, dimensions)
+               –    Quantifying data (cells)
+               –    Often sparse (0 for empty cells)
+                                                                 Color
+       •     Multi-dimensional Schema
+               Dimensions are structured into hierarchies
+               to support data aggregation
+               – Set of dimension hierarchies (D1,…, Dn)
+               – Set of measures (M1,...,Mm)
+       •     Dimension Hierarchy                                                                                   TopD
+               – Partially-ordered set D of categorical
+                 attributes ({D1,...,Dn, TopD};→)                    TopD is the maximum                    Year
+                                                                     element regarding →
+               – Generic maximum element
+                                                                     ▪  Di: Di → TopD
+                      ∀(for all)𝑖 1 ≤ 𝑖 ≤ 𝑛 : 𝐷𝑖 → 𝑇𝑜𝑝𝐷                                                    Quarter
+               – Existing minimum element (primary attribute)
+                           ∃(unique)𝑖 1 ≤ 𝑖 ≤ 𝑛 ∀𝑗(1 ≤ 𝑖 ≤ 𝑛, 𝑖 ≠ 𝑗): 𝐷𝑖 → 𝐷𝑗                              Month          Week
+
+                                                                   Example:
+∀, universal quantifier,       ∃, unique quantifier, meaning                                                       Day
+                                                                   – {Day, Month, Quarter, Year, Top}, →
+meaning “for all”              "there exists exactly one"          – Day → Month → Quarter → Year → Top
+            Multi-dimensional Modeling:
+                     Operations
+• Slicing
+    – Select a “slice” of the cube by specifying
+      a filter condition on one of the dimensions
+      (categorical attributes)
+    – Same data granularity but subset of
+      dimensions
+    – “Don’t throw away the dimension —abstract it.“
+    – Topᴰ lets you preserve the dimension contextually in
+      the model by aggregating across the dimension
+• Dicing
+    – Select a “sub-cube” by specifying a filter
+      condition on multiple dimensions
+    – Complex Boolean expressions possible
+
+               Example: Location=San Jose AND
+                  Color=Silver AND Make=BMW
+         Multi-dimensional Modeling:
+               Operations, cont.
+• Roll-up (“Summarize”, similar to Merge – remove dimension)
+    – Aggregation of facts or measures into coarser-grained aggregates (measures)
+    – Same dimensions but different granularity
+• Drill-Down (similar Split add dimension)
+    – Disaggregation of measures into finer-grained measures
+
+
+                                         Roll-up
+
+
+
+
+                                        Drill-Down
+          Multi-dimensional Modeling:
+                Operations, cont.
+• Drill-Across
+   – Navigate to neighboring cells at same granularity (changed selection)
+• Drill-Through                                 FName LName Local       Make    Color
+
+   – Drill-Down to smallest                     Matthias Boehm   Graz   BMW    White
+
+     granularity of underlying                    …       …        …     …       …
+     data store (e.g., RDBMS)
+                                                                             Color
+   – E.g., find relational tuples
+                                                        Location
+                                     Make
+• Pivot               Location
+   – Rotate
+     cube by                                           Make
+     exchanging
+     dimensions
+                     Color
+                 ROLAP: Relational OLAP
+Performs dynamic multidimensional analysis of data stored in a relational database, rather than in a
+multidimensional database
+A typical use of ROLAP is for large data size that is infrequently queried, such as historical data.
+Advantages:
+     –   Well known environments (relational database).
+     –   Can leverage functionality that comes with relational database with ROLAP technologies.
+     –   Can be used with data warehouse and OLTP systems.
+     –   No pre-aggregation is needed - avoid the data explosion effect that some MOLAP implementations incur with
+         large scale models.
+     –   Can handle large amounts of data - the limitation is the data size of the underlying relational database. OLAP
+         itself has no limitation on data amount.
+     –   Full security and administration is provided through RDBMSs.
+     –   Performs better than MOLAP when the data is sparse.
+     –   Performance is getting better by adding more OLAP functions and employing various storage and query
+         optimization techniques.
+•   Disadvantages
+     –   Performance can be slow, since each ROLAP report is a SQL query in the relational database.
+     –   Does not have complex functions that are provided by OLAP tools.
+     –   Limited by SQL functionality.
+     –   Hard to maintain aggregate tables in the data warehouse.
+                              ROLAP – Star Schema                                                      Relational online
+                                                                                                       analytical processing,
+                                                                                                       ROLAP, is a form of
+                                                                                  Product              online analytical
+                           Order                                                                       processing (OLAP) that
+                                                                                  ProductID            performs dynamic
+                           OrderID                                                                     multidimensional
+                           Order Date
+                                                            Fact Table            ProdName             analysis of data stored
+                                                                                  ProdDescr            in a relational database
+                Salesperson                                OrderID                                     rather than in a
+                                                                                  Category             multidimensional
+                SalespersonID                              SalespersonID
+                                                                                  CategoryDescr        database (which is
+                SalespersonName                            CustomerID                                  usually considered the
+                                                                                  UnitPrice            OLAP standard)
+                City                                       ProdID
+                                                                                       Date
+                Quota                                      DateID
+                                                                                       DateID
+                                                           CityID
+                                                                                       Date
+                       Customer                            Quantity
+                       CustomerID                          Total Price     City
+                       Customer Name                                       CityID
+                       Customer Address                                    City                 Denormalized
+                                                                                                 Dimension
+                       City                                                State
+                                                                                                   Tables
+                                                                           Country
+In data warehousing, a fact table consists of the measurements,
+metrics or facts of a business process. It is located at the center of a
+star schema or a snowflake schema surrounded by dimension tables
+ROLAP – Snowflake Schema
+                                          Product
+          Order                           ProductID
+                                                            Category
+          OrderID                         ProdName
+          Order Date
+                           Fact Table                       CategoryName
+                                          ProdDescr
+                                                            CategoryDescr
+                          OrderID         CategoryName
+Salesperson
+SalespersonID             SalespersonID   UnitPrice
+
+SalespersonName           CustomerID
+                          ProdID            Date
+City                                                     Month
+                                            DateID                     Year
+Quota                     DateID                         Month
+                          CityID            Date                       Year
+                                                         Year
+       Customer           Quantity          Month
+
+       CustomerID         Total Price
+       Customer Name                      City
+                                                         State
+       Customer Address                   CityID
+                          “Normalized”                   StateName
+       City                Dimension      CityName
+                                                         Country
+                             Tables       StateName
+            ROLAP – Other Schemas
+• Galaxy Schema
+   – Similar to star-schema but with multiple fact tables
+     and potentially shared dimension tables
+   – Multiple stars → Galaxy
+• Snow-Storm Schema
+   – Similar to snow-flake-schema but with multiple fact tables
+     and potentially shared dimension tables
+   – Multiple snow flakes → snow storm
+• OLAP Benchmark Schemas
+   – TPC-H (8 tables, normalized schema)                                [Raghunath Othayoth
+   – SSB (5 tables, star schema, simplified TPC-H)                     Nambiar, Meikel Poess:
+                                                                       The Making of TPC- DS.
+   – TPC-DS (24 tables, snow-storm schema)                                       VLDB 2006]
+
+            “TPC-D and its successors, TPC-H and TPC-R assumed a 3rd
+            Normal Form (3NF) schema. However, over the years the
+            industry has expanded towards star schema approaches.”
+Evolution of DWH/OLAP Workloads
+• Goals: Advanced analytics and Operational BI
+          Reporting                    Analysis           Forecasting            Operational BI
+        What did happen?       Why did it happen?      What will happen?          What happens
+                                                                                   right now?
+
+
+
+
+                                                                                                           SotA:
+                                                                                                         Column
+       Create reports with     Increasing number of      Extension of the      Continuous streams of
+       pre-defined queries.       ad-hoc queries.        analytical model        ad-hoc queries and     stores w/
+                                                       (advanced analytics).    propagated updates.
+                                                                                                       (multi-stage)
+     Step 1                   Step 2                  Step 3                   Step 4                  write buffers
+
+               Batch                   Adhoc                   Analytics            Updates
+                   Cloud Data Warehousing
+•   #1 Google Big Query
+                                                                                    [Google, Kazunori Sato: An
+     –   Serverless, high-speed SQL engine, ML integration via BigQuery ML.    Inside Look at Google BigQuery,
+     –   Strong ecosystem with Looker, Vertex AI, and Dataform.                     Google White Paper 2012]
+•   #2 Amazon Redshift
+                                                                               [Anurag Gupta, Deepak Agarwal,
+     –   Traditional MPP engine, now with Redshift Spectrum for querying S3.
+                                                                                Derek Tan, Jakub Kulesza, Rahul
+     –   RA3 nodes with managed storage, AQUA acceleration, and ML
+                                                                                 Pathak, Stefano Stefani, Vidhya
+         inference support.
+                                                                               Srinivasan: Amazon Redshift and
+•   #3 Microsoft Azure Data Warehouse                                                 the Case for Simpler Data
+     –   New platform that combines Synapse, Power BI, Data Factory, and AI        Warehouses. SIGMOD 2015]
+         Copilot.
+     –   Seamless integration across data engineering, BI, and ML workflows.
+•   #4 Databricks Lakehouse Platform
+     –   Unified platform for structured, semi-structured, and unstructured
+         data.
+     –   Combines data lake flexibility with data warehouse performance.
+•   #5 Snowflake Data Platform
+     –   Elastic scaling, support for data lake + warehouse integration, and
+                                                                                   [Benoît Dageville et al.: The
+         Snowpark for developers.
+                                                                                       Snowflake Elastic Data
+                                                                                   Warehouse. SIGMOD 2016]
+Lakehouses, ELT, batch and streaming, data quality and contracts
+
+PART II: THE MODERN DATA STACK
+    From business intelligence to the modern data stack
+
+•   Part I's warehouse and dashboards are still
+    here. They are now one consumer of a larger
+    platform.
+•   Data moves through five jobs: ingest, store,
+    transform, serve, with orchestration across
+    them all.
+•   The consumers multiplied: dashboards,
+    machine-learning features, AI applications,
+    and reverse ETL back into operational apps.
+•   The roles changed with it: the ETL developer
+    became the data engineer, the analytics
+    engineer and the platform team.
+                         Warehouse, lake, lakehouse
+•   Warehouse (Snowflake, BigQuery, Redshift):
+    SQL, governed, fast, and you pay for the
+    compute.
+•   Lake: files in object storage such as Amazon
+    S3. Cheap, any engine can read it, and
+    without discipline it becomes a swamp.
+•   Lakehouse: the lake plus an open table
+    format, Apache Iceberg or Delta Lake, which
+    adds transactions, schema evolution and time
+    travel.
+•   The lines are blurring: warehouses now read
+    and write Iceberg, and lakehouses now run
+    SQL transactions. Tonight's news, items one
+    and two.
+    Open table formats: how a folder of files becomes a table
+
+•    A lake is just files. Two writers at once, or a
+     reader during a write, can see half a table.
+•    A table format adds metadata files beside the
+     data: the schema, the list of data files, and a
+     snapshot for every commit.
+•    A commit writes new files, then swaps one
+     pointer in the catalog, atomically. Readers see
+     the old snapshot or the new one, never half.
+•    Old snapshots stay, so you can query the table
+     as it was yesterday (time travel) or roll back a
+     bad load.
+•    Apache Iceberg and Delta Lake are the two
+     big formats. Snowflake, Databricks, BigQuery,
+     Redshift, Spark, Flink, Trino and DuckDB can
+     all read Iceberg.
+Extract-Transform-Load (ETL) Overview
+• Overview
+   – ETL process refers to the overall process of obtaining data from the source
+     systems, cleaning and transforming it, and loading it into the DWH
+   – Subsumes many integration and cleaning techniques
+• #1 ETL
+   – Extract data from heterogeneous sources
+   – Transform data via dedicated data flows or in staging area
+   – Load cleaned and transformed data into DWH
+• #2 ELT
+   – Extract data from heterogeneous sources
+   – Load raw data directly into DWH
+   – Perform data transformations inside the DWH via SQL
+   ➔ allows for automatic optimization of execution plans
+                                      ETL vs ELT
+•   In ETL, data moves from the
+    data source to staging into the
+    data warehouse.
+•   ELT leverages the data
+    warehouse to do basic
+    transformations. There is no
+    need for data staging.
+•   ETL can help with data privacy
+    and compliance by cleaning
+    sensitive and secure data even
+    before loading into the data
+    warehouse.
+•   ETL can perform sophisticated
+    data transformations and can
+    be more cost-effective than
+    ELT.
+
+
+                           https://www.xplenty.com/blog/etl-vs-elt/
+                               ELT and transformation
+•   ETL transformed data on a separate server
+    before loading. ELT loads the raw data first
+    and transforms it with SQL inside the
+    warehouse.
+•   ELT won when warehouse compute became
+    cheap and elastic.
+•   Keeping the raw data means a wrong
+    transformation is fixed by rerunning SQL, not
+    by extracting from the source again.
+•   The transformation layer is code: dbt and
+    SQLMesh keep SQL models in Git, with tests
+    and documentation.
+                   Medallion layers: bronze, silver, gold
+
+•   Bronze: the raw rows exactly as they arrived,
+    retries and mistakes included. Never edited.
+•   Silver: cleaned and conformed. One row per
+    order, types fixed, units fixed, bad rows set
+    aside with a reason.
+•   Gold: shaped for people and tools. The star
+    schema from Part I lives here: fact_orders,
+    dim_customer, dim_restaurant.
+•   Each arrow is a SQL model with tests. A bug in
+    silver is fixed by changing the SQL and
+    rebuilding from bronze.
+•   Tonight's notebook builds exactly these three
+    layers.
+                 A transformation as code: a dbt model
+
+•   dbt runs SELECT statements as models, in dependency order, inside the warehouse. Each model is a file in Git.
+-- models/silver/orders.sql
+SELECT event_id AS order_id, customer_id,
+       CASE WHEN source = 'kiosk' AND placed_at >= '2026-10-01'
+            THEN amount / 100.0 ELSE amount END AS amount_usd
+FROM {{ ref('bronze_orders') }}
+QUALIFY ROW_NUMBER() OVER (PARTITION BY event_id ORDER BY loaded_at) = 1
+•   ref() records the dependency, so dbt knows bronze runs first and can draw the lineage graph.
+•   A YAML file beside it declares tests: order_id unique and not_null, amount_usd between 0 and 1000.
+•   Code review, version control and tests: software engineering, applied to analytics SQL.
+    Events and Change Data Capture
+•   Goal: Monitoring operations of data sources for detecting changes
+
+•   #1 Explicit Messages/Triggers
+     – Setup update propagation from the source systems to middleware
+     – Asynchronously propagate the updates into the DWH
+
+•   #2 Log-based Capture
+     – Parse system logs / provenance to retrieve changes since last loading
+     – Sometimes combined w/ replication ➔ 03 MoM, EAI, and Replication
+     – Leverage explicit audit columns or internal timestamps
+                                                                      EAI: Enterprise Application Integration
+                                                                      MoM: Message-oriented Middleware
+•   #3 Snapshot Differences
+     – Compute difference between old and new snapshot (e.g., files) before loading
+     – Broadly applicable but more expensive
+   ETL Pipeline with Batch Processing
+In a traditional ETL pipeline, you process data in batches from source databases to a data
+warehouse. It’s challenging to build an enterprise ETL workflow from scratch, so you typically
+rely on ETL tools such as Stitch or Blendo, which simplify and automate much of the process
+1. Create reference data: create a dataset that defines the set of permissible values your
+    data may contain
+2. Extract data from different sources: Take data from a range of sources, such as APIs,
+    non/relational databases, XML, JSON, CSV files, and convert it into a single format for
+    standardized processing
+3. Validate data: Keep data that have values in the expected ranges and reject any that do
+    not. Analyze rejected records, on an on-going basis, to identify issues, correct the source
+    data, and modify the extraction process to resolve the problem in future batches.
+4. Transform data: Remove duplicate data (cleaning), apply business rules, check data
+    integrity (ensure that data has not been corrupted or lost), and create aggregates as
+    necessary
+5. Stage data: You do not typically load transformed data directly into the target data
+    warehouse. Instead, data first enters a staging database which makes it easier to roll
+    back if something goes wrong.
+6. Publish to your data warehouse: Load data to the target tables. Some data warehouses
+    overwrite existing information whenever the ETL pipeline loads a new batch.
+        ETL Pipeline with Stream Processing
+•   Many stream processing tools are available today -
+    including Apache Samza, Apache Storm, and Apache
+    Kafka.
+•   The diagram here illustrates an ETL pipeline based
+    on Kafka, described by Confluent:
+
+     1. Extract data into Kafka: the Confluent JDBC connector
+        pulls each row of the source table and writes it as a
+        key/value pair into a Kafka topic (a feed where records
+        are stored and published).
+     2. Pull data from Kafka topics: the ETL application
+        extracts messages from the Kafka topic as Avro
+        records, creates an Avro schema file, and deserializes
+        them. Then it creates KStream objects from the
+        messages.
+     3. Transform data in KStream objects: with the Kafka
+        Streams API, the stream processor receives one
+        record at a time, processes it, and produces one or
+        more output records for downstream processors.
+     4. Load data to other systems: the ETL application still
+        holds the enriched data, and now needs to stream it
+        into target systems, such as a data warehouse or data
+        lake. You can also integrate with other systems such as
+        a Redshift data warehouse using Amazon Kinesis.
+                                   Batch or streaming
+•   Batch: load on a schedule, nightly or hourly.
+    Simple, cheap, easy to rerun.
+•   Streaming: process each event within
+    seconds. Kafka carries the events (session 7);
+    Flink or Spark Structured Streaming computes
+    on them.
+•   Streaming pays when a decision has a
+    deadline: block a fraudulent payment, stop
+    selling the last item, reroute a driver.
+•   Many real-time requirements are micro-batch
+    in disguise. Ask what deadline the decision
+    has before choosing the architecture.
+            Streaming: the questions that make it hard
+
+•   Event time against processing time. An order placed at 9:59 can arrive at 10:02. Which hour does it
+    count in?
+•   Windows: revenue per five minutes needs a rule for when a window is complete.
+•   Late data: a watermark says how long to wait for stragglers. Anything later is dropped or sent to a
+    correction path.
+•   Duplicates: networks retry, so a consumer sees some events twice. Exactly-once results come from
+    idempotent writes or transactions, not from the network.
+•   State: a running total lives in the stream processor, and must survive a restart. Flink checkpoints it.
+•   If nobody acts on the answer within minutes, a micro-batch every five minutes is simpler and
+    cheaper.
+                     Data quality and data contracts
+•   Test data the way you test code: unique keys,
+    no NULLs where a value is required, values in
+    range, data fresh enough.
+•   Run the tests in the pipeline, before a
+    dashboard or a model reads the data. dbt
+    tests, Great Expectations and Soda do this.
+•   A data contract is an API for data: the
+    producing team promises the columns, types
+    and rules, and announces breaking changes.
+•   Lineage (OpenLineage) answers: if I change
+    this column, what breaks downstream?
+•   Models are data consumers too. A unit
+    change that breaks a dashboard also breaks a
+    model, silently.
+                       A data contract, written down
+•   The producing team publishes the contract. Consumers build on it. CI checks every batch against it.
+dataset: orders        version: 2        owner: orders-team
+columns:
+  order_id:    {type: string,    unique: true, not_null: true}
+  customer_id: {type: string,    not_null: true}
+  amount_usd: {type: decimal,    min: 0, max: 1000}
+  placed_at:   {type: timestamp, freshness: 1h}
+breaking_changes: new version, 30 days notice
+•   Changing amount from dollars to cents is a breaking change. Under a contract it is a new version,
+    announced. Without one it is a silent error in every dashboard.
+    Incremental loads, and why every step must be safe to run
+                             twice
+•    Full refresh: rebuild the whole table each run.
+     Simple, and the cost grows with all of history.
+•    Incremental: process only what arrived since
+     the last run, and MERGE it in on the key.
+MERGE INTO fact_orders t
+USING new_batch s
+ON t.order_id = s.order_id
+WHEN MATCHED THEN UPDATE ...
+WHEN NOT MATCHED THEN INSERT ...
+•    Idempotent means running the step again
+     gives the same result. Jobs fail and get
+     retried, so a step that is not idempotent
+     double-counts revenue on the first retry.
+•    INSERT of the new batch is not idempotent.
+     MERGE on the key is.
+What the jobs are called on a job posting, and the Tableau walkthrough
+for HW #6
+
+PART III: PLATFORMS AND TOOLS
+                         The 2026 tool map, by job
+•   Job postings name tools. Learn the jobs,
+    and the tools become interchangeable
+    parts.
+•   Ingest moves data in. Store and query
+    holds it. Transform shapes it. Orchestrate
+    schedules it. Quality checks it. Serve shows
+    it.
+•   Most companies run one tool per row, and
+    most rows have a managed cloud service
+    and an open-source project.
+•   Your project needs maybe three rows: a
+    database, a transformation step, and a
+    dashboard or an API.
+                                Amazon Redshift
+• Ideal Usage Patterns - Analyze
+    •   Sales data
+    •   Historical data
+    •   Gaming data
+    •   Social trends
+    •   Ad data
+• Performance
+    •   Massively Parallel Processing
+    •   Columnar Storage
+    •   Data Compression
+    •   Zone Maps                                   With columnar storage, you only
+    •   Direct-attached Storage                     read the data you need
+• Cost model
+    •   No upfront costs or long term commitments
+    •   Free backup storage equivalent to 100% of
+        provisioned storage
+                         Amazon Kinesis Streams
+•   Ideal Usage Patterns – Streaming data
+    ingestion and processing
+        • Real-time data analytics
+        • Data feed intake and processing e.g. logs
+        • Real-time metrics and reporting
+
+•   Performance
+        • Throughput capacity in terms of shards
+•   Cost model
+    •     No upfront costs or long term commitments
+        • Pay as you go pricing
+        • Hourly charge per shard
+        • Charge for 1 million PUT transactions
+    Scenario 1: Enterprise Data Warehouse
+
+
+
+
+Data Sources   Amazon     Amazon         Amazon       Amazon      Amazon
+                 S3        EMR             S3         Redshift   QuickSight
+
+
+
+
+                        Data Warehouse Architecture
+Scenario 2: Capturing and Analyzing Sensor Data
+                              2              3            4              5
+
+
+
+
+                                  Amazon      Amazon      Reporting          Customer
+                1                  Kinesis   DynamoDB     Dashboard           Access
+                                  Enabled
+                                    App
+
+ Data Sources       Amazon
+                    Kinesis
+                              6              7            8              9
+
+
+
+
+                                  Amazon         Amazon       Amazon      Amazon
+                                   Kinesis         S3         Redshift   QuickSight
+                                  Enabled
+                                    App
+Tableau Software Overview
+
+
+
+
+                            50
+                Tableau Background
+• Tableau is a powerful data visualization software.
+
+• Capable of creating various interactive visualizations from a multitude of
+  data sources.
+
+• Tableau is a commercial software, but is available to students for free.
+    – Download from (http://www.tableau.com/academic/students)
+
+• Tableau is primarily a drag-and-drop software.
+• https://www.youtube.com/watch?v=eHbEkAxnYSQ (2 mins)
+• http://www.meetup.com/San-Francisco-Bay-Area-Tableau-User-Group-
+  SFBATUG/           (885 Members)
+
+
+                                                                               51
+                Data Sources and Types of
+                      Visualizations
+•   Tableau can connect to variety of data sources, including:
+     –   Local files – Excel, text, Access
+     –   Traditional databases – SQL Server, MySQL, Oracle, PostgreSQL, DB2
+     –   Cloud technologies – Amazon Aurora, EMR, Redshift, BigQuery
+     –   Big Data Technologies – Hadoop, Hive, Spark SQL
+
+•   Tableau can create a variety of visualizations including:
+     –   Basic bar and line charts (e.g., temporal, box plots, etc.)
+     –   Geospatial analysis
+     –   Word clouds
+     –   Treemaps
+     –   Network analysis, although there are better tools for this (e.g., Gephi)!
+
+•   These visualizations can be combined into interactive dashboards.
+     – Can later be published online or shared easily.
+
+
+
+                                                                                     52
+             Walkthrough Example
+• The following example will teach you how to load data into Tableau,
+  make three basic visualizations, and put them into a dashboard.
+   – Bar chart, Word Cloud, and Geospatial visualization.
+
+• The data used in this example is an Excel spreadsheet about NFL
+  Offensive players from 1999-2013. It contains:
+   – ~40,000 rows of data
+   – Player information (physically measurable traits, birthplace, college
+     attended)
+   – Positions played
+   – Wins achieved in career
+
+
+
+                                                                             53
+         Connecting to a Data Source
+1
+
+                                                                 2
+
+
+
+                                                                                  3
+
+                                     2
+
+
+
+    •   We will have to connect to a data source to start making visualizations.
+        1.   Since our data is in an Excel workbook, we will select that.
+        2.   Second, we will join two of the sheets in the workbook such that we can get access to a
+             larger set of data. Drag the “Unique players” and “Zip codes” sheets to the right. Select the
+             “Inner” join option.
+        3.   We will join the sheets based on zip code.
+
+
+                                                                                                             54
+                       Creating a Bar Chart
+                           1
+
+
+
+
+         3
+
+                                                                          2
+
+
+
+
+•    Suppose we want to know which major college conferences have most combined wins since
+     1999.
+1.   First, drag the “Conference” dimension into the “Rows” bar, and the “College Wins” into the
+     columns. Hit the drop down on the “College Wins” and select “Sum.”
+2.   Second, select bar chart on the right hand side.
+3.   To add a little bit of color, drag the “Conference” into the “Color” mark.
+
+
+                                                                                                   55
+                 Creating a Word Cloud
+         1
+
+
+
+         2
+
+
+
+
+•  Suppose now we want to get a general sense of the most popular conferences in
+   terms of player enrollment is concerned. A word cloud is a great way to visually
+   represent this.
+1. First, switch the “Marks” option to “Text”.
+2. Second, drag the “Conference” dimension into the “Text” marks box.
+    1.   Then drag the “Conference” dimension into the “Size” marks box.
+    2.   Adjust the measurement on this by hitting the drop down and selecting “Measure (Count)”
+                                                                                               56
+            Creating a Geospatial
+                Visualization
+•  Consider now that we are               1
+   interested in the birthplaces of
+   all of the NFL players.
+• We can easily create a map
+   representation.
+1. Drag the “Longitude”               2
+    dimension to columns, and
+    “Latitude” dimension to the
+    rows. Select the map
+    visualization.
+2. Add in some color by dragging
+    the “Birth Zip Code” into the
+    “Color” Marks.
+                                              57
+       Combining Visualizations into a
+               Dashboard
+•   To tell a more comprehensive
+    story, we can create a
+    dashboard combining all of
+    the visualizations.
+
+•   Simply open a dashboard view
+    and start dragging sheets into
+    the dashboard.
+
+•   You can format and add filters
+    into the dashboard as you
+    wish.
+
+
+
+                                         58
+          In-Class: A Modern Data Stack in One Notebook
+                          (SpartanEats)
+•   Round 1. Extract and load (8 min): Land the raw feed untouched, then profile it with SQL and
+    find what is wrong with it
+•   Round 2. Transform (14 min): Clean it into a staging table, build a star schema, answer a roll-
+    up and a drill-down question
+•   Round 3. Quality and a contract (10 min): Write four data tests, then check a new kiosk batch
+    against a data contract
+•   Round 4. Incremental load (8 min): A new batch arrives. Load only what is new, and prove
+    that running it twice changes nothing
+•   DuckDB in Google Colab: no account, no cloud, everything in SQL
+                         Submitting the exercise
+
+•   Open In-Class_Modern-Data-Stack.ipynb (Files, In-class) in Google Colab, then File, Save
+    a copy in Drive, and share the copy with your team.
+•   One notebook per project team. Run the validation cell until it prints READY. If
+    something will not work, write BROKE: and what went wrong.
+•   Runtime, Restart and run all. Then File, Download, .ipynb.
+•   One team member uploads the .ipynb to "In-Class: Amazon QuickSight" on Canvas. The
+    assignment kept last year's name; no AWS account is needed.
+•   Section 49: due tonight, Wednesday, October 21, at 11:59 PM. Section 03: due Tuesday,
+    October 27, at 11:59 PM.
+Homework #6
+
+▪ http://www.tableau.com/learn/tutorials/on-
+ demand/getting-started-8
+
+ 1. Download a student edition of Tableau Desktop
+ 2. Complete the lessons in Companion Workbook & document your effort
+ 3.   Submit as a Group Assignment
+ 4.   Word Document (with screenshots)
+
+ See also:
+ ▪ https://www.tableau.com/learn/tutorials/on-demand/getting-started
+ ▪ https://onlinehelp.tableau.com/current/guides/get-started-tutorial/en-
+   us/get-started-tutorial-home.htm
+                                   Next session
+
+•   Section 49: Wednesday, October 28. Section 03: Tuesday, November 3.
+•   Session 11, Enterprise AI I, Platforms and MLOps: ML platforms, feature and model
+    management, deployment, monitoring and drift.
+•   Tonight carries over: a model is one more consumer of the warehouse, and the data
+    contract protects it too.
+•   HW #6, Tableau, is due Sunday, October 25, at 11:59 PM for section 49.
+•   Tonight's exercise is due at 11:59 PM.
+                                                References
+Martin Kleppmann, Designing Data-Intensive Applications, 2017: chapter 3 (storage for analytics), 10 (batch processing), 11 (stream processing).
+Ralph Kimball and Margy Ross, The Data Warehouse Toolkit, 3rd edition, 2013. Dimensional modelling and the star schema.
+Joe Reis and Matt Housley, Fundamentals of Data Engineering, 2022.
+Michael Armbrust and others, Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics, CIDR 2021.
+Apache Iceberg specification. https://iceberg.apache.org/spec/
+dbt documentation, models and tests. https://docs.getdbt.com/docs/build/models
+Tyler Akidau and others, The Dataflow Model, VLDB 2015. Event time, windows and watermarks.
+Open Data Contract Standard. https://bitol-io.github.io/open-data-contract-standard/
+Matthias Boehm, Data Integration and Large-Scale Analysis, TU Graz, lecture 02, Data Warehousing. The source of the Part I warehouse and OLAP
+slides.
+Tableau, Get Started tutorial. https://help.tableau.com/current/guides/get-started-tutorial/en-us/get-started-tutorial-home.htm
+

@@ -1,0 +1,2123 @@
+WEBVTT
+
+00:16:40.000 --> 00:16:45.000
+Andrew Bond: So, when we're talking about decentralized governance, we see there in that middle bullet point.
+
+00:16:46.000 --> 00:16:56.000
+Andrew Bond: that's basically freedom within Guardrail. So, we have… we allow the teams to choose the stacks, right? Which particular collections of software are running on each one of these services.
+
+00:16:57.000 --> 00:17:13.000
+Andrew Bond: But they're essentially sharing paved roads, right? The intersection between the services, right? So, whether you're using OpenAPI or AsyncAPI, your event mechanism, your telemetry mechanism, right? You have this common framework, common services.
+
+00:17:13.000 --> 00:17:16.000
+Andrew Bond: But everything else is decentralized.
+
+00:17:19.000 --> 00:17:35.000
+Andrew Bond: And we also have automation. So automation is key in these architectures, right? So we've heard this concept of infrastructure as code, where we're treating all the components of this as just other elements of code that we can then instantiate.
+
+00:17:35.000 --> 00:17:44.000
+Andrew Bond: Like we would any software project, and when you're working in the cloud, right, the, the differentiation becomes meaningless. It's essentially the same thing.
+
+00:17:45.000 --> 00:17:58.000
+Andrew Bond: And this can all be integrated in with operations, right? So you can have this integrated with, you know, GitHub CI, or other CI-CD platforms, Jenkins, as we'll talk about later.
+
+00:17:59.000 --> 00:18:09.000
+Andrew Bond: And this can give you very sophisticated delivery mechanisms. You can do progressive deliveries with canaries. You can set up policy as code so that.
+
+00:18:09.000 --> 00:18:15.000
+Andrew Bond: These deployments can be rigorously checked and enforced.
+
+00:18:15.000 --> 00:18:21.000
+Andrew Bond: Uh, uh, according to all the policy that the enterprise may have.
+
+00:18:22.000 --> 00:18:28.000
+Andrew Bond: And you can set up guardrails for cost, quotas, safety.
+
+00:18:28.000 --> 00:18:30.000
+Andrew Bond: Uh, what have you.
+
+00:18:30.000 --> 00:18:41.000
+Andrew Bond: You can also design for failure, right? So, when you're building these complex microservice architectures, where we have lots of different components that are.
+
+00:18:41.000 --> 00:18:50.000
+Andrew Bond: providing sometimes critical services, right? We have to design for failure. We have to assume that these components can fail and will fail.
+
+00:18:51.000 --> 00:18:56.000
+Andrew Bond: And so we have to have automated mechanisms to handle failure gracefully.
+
+00:18:56.000 --> 00:19:00.000
+Andrew Bond: So, obviously, we're gonna have timeouts. I mean, that's nothing new.
+
+00:19:00.000 --> 00:19:10.000
+Andrew Bond: we want to have retry mechanisms that are more sophisticated than just, you know, keep trying until you succeed, right? This can cause roadblocks in our applications. You can get stuck.
+
+00:19:10.000 --> 00:19:16.000
+Andrew Bond: trying things over and over again, when you know it's never going to be successful, right? So these are… this idea of circuit breakers.
+
+00:19:16.000 --> 00:19:18.000
+Andrew Bond: Bulkheads.
+
+00:19:18.000 --> 00:19:24.000
+Andrew Bond: Other concepts of traffic management, load management, load placement.
+
+00:19:24.000 --> 00:19:31.000
+Andrew Bond: Load shedding, back pressure, right? So think of, you know, concepts like in TCP, sliding windows.
+
+00:19:31.000 --> 00:19:35.000
+Andrew Bond: All of these can be designed into the application framework.
+
+00:19:36.000 --> 00:19:38.000
+Andrew Bond: You can also set up alerts.
+
+00:19:38.000 --> 00:19:45.000
+Andrew Bond: So that you can get telemetry about what's happening in the application in real time.
+
+00:19:48.000 --> 00:19:59.000
+Andrew Bond: A key characteristic of these architectures is the evolutionary design. We want to evolve the boundaries with fitness function, right, so we can have.
+
+00:19:59.000 --> 00:20:03.000
+Andrew Bond: Tests that we can architect with telemetry.
+
+00:20:03.000 --> 00:20:09.000
+Andrew Bond: To see if our architecture is actually beneficial, that we're meeting our goals, or exceeding them.
+
+00:20:11.000 --> 00:20:21.000
+Andrew Bond: We also want to avoid microservice sprawl, right? These things can grow unbounded, and so we want to maintain control of the scale and scope.
+
+00:20:21.000 --> 00:20:26.000
+Andrew Bond: We don't want to make things more complex than they have to be, right? There's this concept.
+
+00:20:26.000 --> 00:20:36.000
+Andrew Bond: Uh, that complexity is the enemy of reliability, right? So we want to keep it… we want to make it so it's no more complex than it has to be.
+
+00:20:37.000 --> 00:20:50.000
+Andrew Bond: to provide the functions that it needs to, right? Any additional complexity over top of that just introduces risk, right? It's a vulnerability, essentially, where that extra complexity that's not needed.
+
+00:20:50.000 --> 00:21:00.000
+Andrew Bond: It just brings in more things that could fail, and more things that can cause errors, or faults, or incorrect results, or these sorts of things.
+
+00:21:03.000 --> 00:21:11.000
+Andrew Bond: So, when you're building these types of architectures, uh, there are some common pitfalls to, uh, uh, be aware of.
+
+00:21:12.000 --> 00:21:28.000
+Andrew Bond: One is just a distributed monolith, right? So instead of decomposing your service, you basically just spread them out and, uh, uh, tie them together. So think of like, you know, real application clusters from Oracle, right? That's basically…
+
+00:21:28.000 --> 00:21:35.000
+Andrew Bond: A distributed monolith, which, if you've ever had to actually use a real application cluster, you know it's a complete nightmare.
+
+00:21:35.000 --> 00:21:37.000
+Andrew Bond: And this is why.
+
+00:21:38.000 --> 00:21:56.000
+Andrew Bond: Other architectures, like a shared database, right? So, again, this was like the Oracle application framework, where you, you know, you basically were building this, uh, uh, group of services around a common database, uh, so instead of this polyglot persistence, we just had one persistence. Everything went into the Oracle relational database.
+
+00:21:56.000 --> 00:22:02.000
+Andrew Bond: Whether it fit neatly or not. And so this became a bottleneck for our entire architecture.
+
+00:22:05.000 --> 00:22:10.000
+Andrew Bond: Another anti-pattern is premature decomposition.
+
+00:22:10.000 --> 00:22:15.000
+Andrew Bond: Sometimes you can take decomposition too far, and you end up with too many tiny surfaces.
+
+00:22:16.000 --> 00:22:26.000
+Andrew Bond: So, you only want to, again, decompose where it makes sense, right, according to the single responsibility principle, but, you know, you have to be wise about it, too.
+
+00:22:26.000 --> 00:22:29.000
+Andrew Bond: Uh, you don't… you want to avoid that sprawl.
+
+00:22:32.000 --> 00:22:45.000
+Andrew Bond: We also want to use contracts wherever we can to keep things standardized, right? So think OpenAPI or AsyncAPI. We want to standardize on things like JSON and protocol buffers.
+
+00:22:45.000 --> 00:22:57.000
+Andrew Bond: Uh, to make things versioned and backwards compatible, right? So anytime you introduce something new, right, you're just adding on to whatever exists. You wanna, uh, you know, remove capabilities, uh…
+
+00:22:57.000 --> 00:22:59.000
+Andrew Bond: as little as possible.
+
+00:23:01.000 --> 00:23:13.000
+Andrew Bond: So the key characteristics, decomposition, breaking into smaller pieces, the independence, so that there's what's called loose coupling between the services as much as possible.
+
+00:23:13.000 --> 00:23:20.000
+Andrew Bond: That we have polyglot persistence, so we can choose the best programming language, tools, data storage…
+
+00:23:20.000 --> 00:23:23.000
+Andrew Bond: Uh, as appropriate for the service in question.
+
+00:23:23.000 --> 00:23:32.000
+Andrew Bond: Uh, with a decentralized governance mechanism, with standardized, lightweight communication protocols through standard interfaces.
+
+00:23:32.000 --> 00:23:46.000
+Andrew Bond: and that they're stateless as much as possible, right? We don't want to carry state in the services, we want to externalize state into that persistence mechanism, right? The database, data store, backend, whatever it may be.
+
+00:23:49.000 --> 00:23:53.000
+Andrew Bond: Why would we go to all this trouble and add all this complexity?
+
+00:23:53.000 --> 00:23:57.000
+Andrew Bond: Because there's a payoff at the end. We have some benefits.
+
+00:23:58.000 --> 00:23:59.000
+Andrew Bond: Right.
+
+00:24:00.000 --> 00:24:08.000
+Andrew Bond: It reinforces module boundaries, so it makes very large, complex applications manageable.
+
+00:24:10.000 --> 00:24:24.000
+Andrew Bond: by being independently deployable, they're easier to deploy, they're autonomous, they're more scalable, right? When they're independent, you can just throw a load balancer in front of it, and now it can scale to infinity and beyond.
+
+00:24:27.000 --> 00:24:34.000
+Andrew Bond: You can mix languages, frameworks, data storage, to use the best tool for the job.
+
+00:24:34.000 --> 00:24:37.000
+Andrew Bond: Whatever that job may be.
+
+00:24:38.000 --> 00:24:41.000
+Andrew Bond: But, as we said, there's a cost.
+
+00:24:42.000 --> 00:24:46.000
+Andrew Bond: They're distributed systems, they're more complex to understand.
+
+00:24:46.000 --> 00:24:52.000
+Andrew Bond: There's latency, there can be jitter, there can be network failures that you have to take into account.
+
+00:24:53.000 --> 00:24:58.000
+Andrew Bond: Oftentimes, because of the difficulties of distributed state.
+
+00:24:58.000 --> 00:25:04.000
+Andrew Bond: You have to use some type of eventual consistency replication mechanism.
+
+00:25:04.000 --> 00:25:08.000
+Andrew Bond: Maintaining strong consistency is extremely difficult.
+
+00:25:09.000 --> 00:25:21.000
+Andrew Bond: and performance impacting. If you insist on strong consistency, your performance is gonna go right down the drain, and it's gonna be very slow.
+
+00:25:21.000 --> 00:25:28.000
+Andrew Bond: There's a trade-off that you have to make, and this is elegantly described in what's called the CAP theorem.
+
+00:25:28.000 --> 00:25:30.000
+Andrew Bond: That we'll talk about later.
+
+00:25:31.000 --> 00:25:34.000
+Andrew Bond: And as I mentioned before, you're introducing complexity.
+
+00:25:34.000 --> 00:25:40.000
+Andrew Bond: And again, complexity being the enemy of reliability is something that we would like to avoid.
+
+00:25:46.000 --> 00:25:54.000
+Andrew Bond: So let's talk about service levels, and the various components of measuring and enforcing.
+
+00:25:54.000 --> 00:25:56.000
+Andrew Bond: these concepts.
+
+00:25:58.000 --> 00:26:09.000
+Andrew Bond: So, these concepts have evolved around a new, or relatively new, discipline that you may have heard of around the Bay Area called SRE.
+
+00:26:10.000 --> 00:26:28.000
+Andrew Bond: So, SRE stands for Site Reliability Engineering, and you can see some references there. This is basically a role for a person that was invented by Google, and they use it in their… it's basically the person that's in charge of the data center. I mean, it's a very high-profile role.
+
+00:26:28.000 --> 00:26:47.000
+Andrew Bond: I mean, it sounds like Site Reliability Engineer is kind of like this low-level maintenance job. No, at Google, it's literally the architect that's in charge of the entire data center. It's one of the most prestigious roles that there is, so don't be misled by the common-sounding nature of the name. It's a very respected title.
+
+00:26:50.000 --> 00:26:53.000
+Andrew Bond: And so it revolves around concepts.
+
+00:26:53.000 --> 00:26:58.000
+Andrew Bond: Right? Of service levels, right? We have an objective, SLO.
+
+00:26:59.000 --> 00:27:01.000
+Andrew Bond: We have an indicator.
+
+00:27:01.000 --> 00:27:04.000
+Andrew Bond: Telling us, are we meeting our objective?
+
+00:27:05.000 --> 00:27:17.000
+Andrew Bond: And then we have an agreement that is our goal, right? The implicit or explicit contract, uh, that the… of what we're trying… what we've agreed to do, right? You know, in our agreement with our customer.
+
+00:27:18.000 --> 00:27:30.000
+Andrew Bond: Right, we have a specific agreement about what we will or won't do, and there's usually a penalty attached to breaching the objective, right, that we defined in the previous section.
+
+00:27:32.000 --> 00:27:48.000
+Andrew Bond: And we're usually given what's called an error budget, right? So, uh, nothing is perfect, we live in an imperfect world, and so an allowance is made for a certain amount of errors, right? Because they're gonna happen whether you like it or not, and as long as it's within budget.
+
+00:27:48.000 --> 00:27:50.000
+Andrew Bond: It should be considered acceptable.
+
+00:27:51.000 --> 00:27:56.000
+Andrew Bond: So I've included some references here if you're not familiar with the concept, or if you want to take it further.
+
+00:27:58.000 --> 00:28:06.000
+Andrew Bond: So these types of architectures are usually either based on synchronous or asynchronous communication methodologies.
+
+00:28:06.000 --> 00:28:13.000
+Andrew Bond: So, synchronous means that the caller is waiting for a response before he proceeds.
+
+00:28:13.000 --> 00:28:20.000
+Andrew Bond: Asynchronous means he does not, right? He'll go and do something else while waiting for that response.
+
+00:28:20.000 --> 00:28:27.000
+Andrew Bond: The choice of this mode is one of the largest architectural decisions that you're gonna make in your architecture.
+
+00:28:29.000 --> 00:28:34.000
+Andrew Bond: Because this blocking, waiting until the operation completes, while simpler to operate.
+
+00:28:34.000 --> 00:28:45.000
+Andrew Bond: is highly impactful to performance, especially where latency between components of a distributed architecture is high. Because that means your application is sitting there doing nothing, waiting.
+
+00:28:45.000 --> 00:28:49.000
+Andrew Bond: For the acknowledgement to whatever it tried to do.
+
+00:28:49.000 --> 00:28:53.000
+Andrew Bond: Uh, meanwhile, your application is just sitting there burning cycles.
+
+00:28:53.000 --> 00:28:59.000
+Andrew Bond: Whereas with asynchronous communication, you're not waiting for the operation to complete before returning.
+
+00:28:59.000 --> 00:29:07.000
+Andrew Bond: And may not even care whether the operation completes at all. Maybe, you know, if there was a failure, it would be handled by some other mechanism.
+
+00:29:10.000 --> 00:29:16.000
+Andrew Bond: So these different modes of communication can enable two different idiomatic styles of collaboration.
+
+00:29:16.000 --> 00:29:20.000
+Andrew Bond: request response, or event based.
+
+00:29:27.000 --> 00:29:32.000
+Andrew Bond: So, in architectural styles, we have what's called a modulith.
+
+00:29:32.000 --> 00:29:37.000
+Andrew Bond: versus microservices. So, a modulith architecture is a style.
+
+00:29:37.000 --> 00:29:44.000
+Andrew Bond: That emphasizes modularity within a monolithic application, so it's kind of like a hybrid.
+
+00:29:44.000 --> 00:29:51.000
+Andrew Bond: It combines the simplicity and straightforward deployment model of a monolithic architecture.
+
+00:29:52.000 --> 00:30:01.000
+Andrew Bond: while maintaining the modularity and maintainability that's typically associated with a microservice architecture. And it does this through modules.
+
+00:30:01.000 --> 00:30:05.000
+Andrew Bond: So you actually see this in some large frameworks, like think of…
+
+00:30:06.000 --> 00:30:08.000
+Andrew Bond: Apache Web Server, or…
+
+00:30:08.000 --> 00:30:15.000
+Andrew Bond: even the Chrome browser, right? You have these plug-in ar- anything with a plug-in architecture is essentially this type of thing.
+
+00:30:17.000 --> 00:30:28.000
+Andrew Bond: Let's talk about these synchronous and asynchronous architecture patterns in specific detail, so that you can kind of see and compare them, uh, at a high level.
+
+00:30:31.000 --> 00:30:37.000
+Andrew Bond: So, the first one we're gonna inspect is this idea of decentralized and synchronous.
+
+00:30:38.000 --> 00:30:42.000
+Andrew Bond: Right, so here we have a large group of nodes.
+
+00:30:42.000 --> 00:30:44.000
+Andrew Bond: that each.
+
+00:30:44.000 --> 00:30:47.000
+Andrew Bond: Provide different functions, as you can see here.
+
+00:30:48.000 --> 00:30:53.000
+Andrew Bond: So they're decentralized over a large group, but they're synchronous.
+
+00:30:55.000 --> 00:31:01.000
+Andrew Bond: So, a Web API entry point is forwarding a blocking request response.
+
+00:31:01.000 --> 00:31:16.000
+Andrew Bond: into these independent services, each hop is waiting for the next, so the whole flow's success or latency depends on whichever is the slowest or least available dependency in the chain as you're propagating through this network.
+
+00:31:19.000 --> 00:31:24.000
+Andrew Bond: Obviously not well suited for a complex workflow susceptible to change.
+
+00:31:24.000 --> 00:31:30.000
+Andrew Bond: Not ideal for a system with high read/write frequency either.
+
+00:31:30.000 --> 00:31:41.000
+Andrew Bond: This can work well when, right, interactive reads or validations where the user is waiting, where you have a low fan-out, doesn't expand.
+
+00:31:41.000 --> 00:31:43.000
+Andrew Bond: Short call chains.
+
+00:31:43.000 --> 00:31:47.000
+Andrew Bond: Uh, where you need fresh data right now.
+
+00:31:47.000 --> 00:31:54.000
+Andrew Bond: But on a complex system, you're going to have latency application, right? Each hop is going to add more and more latency.
+
+00:31:55.000 --> 00:32:11.000
+Andrew Bond: and is going to decrease availability, right? Every hop is going to, you know, multiply the chance of a failure, and so you can have cascading failures with these architectures where one slow or failed dependency ties up threads and connections, and that can cascade through the system.
+
+00:32:14.000 --> 00:32:25.000
+Andrew Bond: So, there are techniques you can use, you can, you know, set up guardrails, you can set up budgets for requests with timeouts per call, you can limit the depth and fanout.
+
+00:32:25.000 --> 00:32:31.000
+Andrew Bond: You can add batching and caching to avoid cross-service joins at request time.
+
+00:32:32.000 --> 00:32:35.000
+Andrew Bond: You can add in resiliency controls.
+
+00:32:35.000 --> 00:32:37.000
+Andrew Bond: Uh, bulkheads…
+
+00:32:37.000 --> 00:32:45.000
+Andrew Bond: And set up contracts for stable versioned interfaces.
+
+00:32:45.000 --> 00:32:50.000
+Andrew Bond: And add in observability, so you can know if things are hanging up.
+
+00:32:54.000 --> 00:32:56.000
+Andrew Bond: The next one we're going to look at.
+
+00:32:56.000 --> 00:32:59.000
+Andrew Bond: Orchestrated, synchronous, and sequential.
+
+00:33:01.000 --> 00:33:09.000
+Andrew Bond: So this is a variation of asynchronous communication, because this one has a central orchestrator, where the previous one did not.
+
+00:33:09.000 --> 00:33:11.000
+Andrew Bond: Right, it was…
+
+00:33:11.000 --> 00:33:12.000
+Andrew Bond: Distribute it.
+
+00:33:14.000 --> 00:33:25.000
+Andrew Bond: Here, a central orchestrator is receiving a request, and then making a series of blocking calls, say, pricing, to inventory, to tax.
+
+00:33:25.000 --> 00:33:29.000
+Andrew Bond: And then returning once the whole chain finishes. And remember, it's synchronous.
+
+00:33:30.000 --> 00:33:38.000
+Andrew Bond: So here, the aggregator decisioner, uh, uh, for the request is the critical path.
+
+00:33:39.000 --> 00:33:50.000
+Andrew Bond: So, where would you use a solution like this? So, think UI aggregations, right? Short, ordered steps where the user's waiting on something like.
+
+00:33:50.000 --> 00:33:51.000
+Andrew Bond: To price the cart.
+
+00:33:53.000 --> 00:34:02.000
+Andrew Bond: you have a single place where you can encode policy or branching, right? So if A fails, try B. Uh, you can then choose the cheapest carrier, or something.
+
+00:34:03.000 --> 00:34:09.000
+Andrew Bond: This has easier SLA enforcement and compensation, right? It's easier to roll back.
+
+00:34:09.000 --> 00:34:17.000
+Andrew Bond: There are risks and so-called code smells with these sorts of problems, right? That orchestrator now is a single point of failure.
+
+00:34:17.000 --> 00:34:23.000
+Andrew Bond: Uh, uh, now these connections become the hottest tier. It's essentially a distributed monolith.
+
+00:34:23.000 --> 00:34:25.000
+Andrew Bond: Or it can be.
+
+00:34:25.000 --> 00:34:35.000
+Andrew Bond: Uh, the availability is now being multiplied, and latency is stacking, just like we saw in the previous example, to the slowest hop. Failures can cascade yet again.
+
+00:34:38.000 --> 00:34:50.000
+Andrew Bond: And you can also have what's called coordination coupling. You can have too much business logic in the orchestrator, right? Remember, business logic is supposed to be in the services, not in the orchestrator, and uh… this can cause problems.
+
+00:34:50.000 --> 00:34:58.000
+Andrew Bond: There are solutions, right? You can create guardrails to keep it healthy, right? Set bounds on those chains to keep them short.
+
+00:34:58.000 --> 00:35:06.000
+Andrew Bond: Set budgets and controls, use, you know, jitter controls with, for retries, uh, circuit breakers and so forth.
+
+00:35:06.000 --> 00:35:13.000
+Andrew Bond: You want to keep things stateless as much as possible for these workers, making things idempotent where you can.
+
+00:35:18.000 --> 00:35:21.000
+Andrew Bond: So, in this next architecture.
+
+00:35:21.000 --> 00:35:28.000
+Andrew Bond: we see one that is orchestrated, synchronous, and parallel, right? So here we have the parallelization.
+
+00:35:28.000 --> 00:35:36.000
+Andrew Bond: Uh, right, so we can fan out to independent services in parallel, and then we join the results and return a single response.
+
+00:35:38.000 --> 00:35:48.000
+Andrew Bond: So with here, the end-to-end latency is approximately equal to the maximum of the branch latencies plus the overhead, not the sum.
+
+00:35:48.000 --> 00:35:51.000
+Andrew Bond: Right, so this gives us great throughput.
+
+00:35:51.000 --> 00:36:04.000
+Andrew Bond: This is great for read-heavy aggregating endpoints, right? So think, uh, uh, you know, product page, where you're getting price, and inventory, and reviews, right? You're pulling all that data.
+
+00:36:05.000 --> 00:36:15.000
+Andrew Bond: And it can help, because here you're lowering the tail latency, right, rather than sequential chains. This is going to give us higher throughput, right, we're doing everything in parallel.
+
+00:36:15.000 --> 00:36:20.000
+Andrew Bond: That's the main advantage. It helps to keep your business logic centralized.
+
+00:36:21.000 --> 00:36:31.000
+Andrew Bond: But, you have to make some design choices here, right? So, how are we gonna do joins? Uh, all… maybe some type of quorum, some type of best effort…
+
+00:36:31.000 --> 00:36:37.000
+Andrew Bond: Uh, uh, through some optional features, we also have to consider budgets, right?
+
+00:36:37.000 --> 00:36:42.000
+Andrew Bond: What is our overall service level objective? And then we can do per-branch timeouts.
+
+00:36:42.000 --> 00:36:47.000
+Andrew Bond: Maybe cancel stragglers after a join, right, so that we can stay within that budget.
+
+00:36:47.000 --> 00:36:52.000
+Andrew Bond: We also have to consider retries, maybe do an exponential backoff.
+
+00:36:52.000 --> 00:37:07.000
+Andrew Bond: Uh, uh, uh, uh, and how are we gonna handle jitter? So jitter is, uh, uh, when things that start out even get displaced in time. One thing races ahead, one gets lagged behind because of delay, and things end up coming in separate, uh, time.
+
+00:37:07.000 --> 00:37:09.000
+Andrew Bond: when they should be similar.
+
+00:37:10.000 --> 00:37:27.000
+Andrew Bond: We also want to respect retry budgets and use, you know, the correct patterns for handling those and handle fallbacks so that we can, you know, if the data is cached and stale, we need to revalidate. We need to have default values or alternate providers as necessary.
+
+00:37:30.000 --> 00:37:33.000
+Andrew Bond: We also need to consider consistency.
+
+00:37:33.000 --> 00:37:35.000
+Andrew Bond: Uh, alright.
+
+00:37:35.000 --> 00:37:38.000
+Andrew Bond: And we also want to keep things healthy.
+
+00:37:38.000 --> 00:37:43.000
+Andrew Bond: So we can do that by putting bounds on our fan out.
+
+00:37:44.000 --> 00:37:52.000
+Andrew Bond: Uh, uh, we can do batching and aggregation. We can add concurrency limits and bulkheads and non-blocking I.O.
+
+00:37:52.000 --> 00:37:56.000
+Andrew Bond: To separate pools so that we don't tie up request threads.
+
+00:38:01.000 --> 00:38:09.000
+Andrew Bond: So, when we're building these synchronous architectures, we're making a set of trade-offs that we have to decide upon.
+
+00:38:09.000 --> 00:38:12.000
+Andrew Bond: Right, we're balancing our capacity, we're…
+
+00:38:13.000 --> 00:38:17.000
+Andrew Bond: We're having a risk of these cascading failures, as we've seen.
+
+00:38:18.000 --> 00:38:20.000
+Andrew Bond: Right, we're, we're using.
+
+00:38:20.000 --> 00:38:27.000
+Andrew Bond: Increased load balancing and service discovery overhead over other architectures that we could choose.
+
+00:38:28.000 --> 00:38:33.000
+Andrew Bond: And we also have tight coupling, right? We're increasing the complexity.
+
+00:38:33.000 --> 00:38:44.000
+Andrew Bond: the so-called brittleness of these architectures, uh, to achieve our goals, right? Remember when I said everything is a trade-off that you have to make? Well, uh, you know, if it's worth it.
+
+00:38:44.000 --> 00:38:46.000
+Andrew Bond: You know these these can be useful systems.
+
+00:38:50.000 --> 00:39:03.000
+Andrew Bond: So next, we're going to discuss asynchronous architectures. These are generally preferred these days. Uh, you probably see more asynchronous. They're more well-suited for these distributed architectures.
+
+00:39:03.000 --> 00:39:20.000
+Andrew Bond: Uh They generally are directing calls to remote service over some type of remote procedure call uh function like typically G R P C these days or some mediating message bus or another common implementation like, you know, Kafka or something like that.
+
+00:39:20.000 --> 00:39:22.000
+Andrew Bond: Rabbit MQ.
+
+00:39:24.000 --> 00:39:32.000
+Andrew Bond: So, the advantage of a central message bus here is consistent communication and message delivery semantics.
+
+00:39:36.000 --> 00:39:39.000
+Andrew Bond: So let's take a look at some of the specific architectures.
+
+00:39:40.000 --> 00:39:45.000
+Andrew Bond: So the first would be a choreographed, asynchronous, event-based architecture.
+
+00:39:45.000 --> 00:39:48.000
+Andrew Bond: Where each component is listening to a central message bus.
+
+00:39:48.000 --> 00:39:50.000
+Andrew Bond: and awaiting an event.
+
+00:39:51.000 --> 00:39:56.000
+Andrew Bond: Here, any context needed by the execution is part of the event payload.
+
+00:39:56.000 --> 00:40:02.000
+Andrew Bond: And the triggering of downstream events is a responsibility that each service owns.
+
+00:40:02.000 --> 00:40:07.000
+Andrew Bond: And these architectures scale well in write-heavy systems.
+
+00:40:09.000 --> 00:40:10.000
+Andrew Bond: So.
+
+00:40:10.000 --> 00:40:16.000
+Andrew Bond: In these architectures, there's no central brain, right? Each service owns its reaction.
+
+00:40:16.000 --> 00:40:18.000
+Andrew Bond: Publish events.
+
+00:40:20.000 --> 00:40:25.000
+Andrew Bond: And these types of architectures are good because they have loose coupling and are independent.
+
+00:40:25.000 --> 00:40:26.000
+Andrew Bond: when they deploy.
+
+00:40:28.000 --> 00:40:30.000
+Andrew Bond: Right? Because…
+
+00:40:30.000 --> 00:40:36.000
+Andrew Bond: It can buffer spikes, consumers can sail horizontally successfully.
+
+00:40:37.000 --> 00:40:42.000
+Andrew Bond: They're resilient, right? They can handle retries, uh, isolate failures…
+
+00:40:43.000 --> 00:40:49.000
+Andrew Bond: Producers don't block on consumers, but you're making trade-offs here. As we saw before.
+
+00:40:49.000 --> 00:40:57.000
+Andrew Bond: These architectures, because they're asynchronous, typically introduce eventual consistency, right? You can have stale data.
+
+00:41:00.000 --> 00:41:09.000
+Andrew Bond: Because of this, you can have correctness hazards, you can see duplicates, you can see reordering issues, right? Things become out of order. Schema drift.
+
+00:41:09.000 --> 00:41:16.000
+Andrew Bond: lost updates if the contracts are weak. Alright, so these things have to be considered.
+
+00:41:16.000 --> 00:41:28.000
+Andrew Bond: In modern architectures, right, we have, uh, contracts can be enforced by cloud events. Uh, we have JSON and protocol buffer schemas where we can version events.
+
+00:41:30.000 --> 00:41:32.000
+Andrew Bond: Right we have.
+
+00:41:32.000 --> 00:41:35.000
+Andrew Bond: Reliability, uh, uh, uh, uh.
+
+00:41:35.000 --> 00:41:40.000
+Andrew Bond: Uh, delivered with retries, handling jitter, DLQ.
+
+00:41:40.000 --> 00:41:54.000
+Andrew Bond: and various other patterns. For observability, OpenTelemetry gives us trace and correlation IDs for events, uh, handling, uh, DLQ depth, schema validation, uh, also.
+
+00:41:55.000 --> 00:41:59.000
+Andrew Bond: A failure dashboard, so you can have live visibility into.
+
+00:42:01.000 --> 00:42:03.000
+Andrew Bond: System failures.
+
+00:42:07.000 --> 00:42:15.000
+Andrew Bond: So, when would we use this choreograph system versus an orchestration system, right? So this one doesn't have a central orchestrator.
+
+00:42:17.000 --> 00:42:22.000
+Andrew Bond: So, when you want to keep the user visible critical path small.
+
+00:42:22.000 --> 00:42:24.000
+Andrew Bond: Right?
+
+00:42:24.000 --> 00:42:25.000
+Andrew Bond: You would use.
+
+00:42:26.000 --> 00:42:32.000
+Andrew Bond: Choreography for side effects, things like emails, loyalty points, webhooks.
+
+00:42:32.000 --> 00:42:40.000
+Andrew Bond: For long, conditional business processes, you want to use a workflow engine, like Temporal or Step Functions in AWS.
+
+00:42:40.000 --> 00:42:43.000
+Andrew Bond: For coordinating between event steps.
+
+00:42:47.000 --> 00:42:48.000
+Andrew Bond: Right, so…
+
+00:42:51.000 --> 00:42:56.000
+Andrew Bond: These, these concepts can help you build a system that scales well.
+
+00:42:56.000 --> 00:42:58.000
+Andrew Bond: Uh, in these use cases.
+
+00:43:01.000 --> 00:43:07.000
+Andrew Bond: So, another good option is the orchestrated, asynchronous, and sequential architecture.
+
+00:43:08.000 --> 00:43:13.000
+Andrew Bond: So here, a workflow or orchestration system.
+
+00:43:13.000 --> 00:43:21.000
+Andrew Bond: A state machine, essentially, is driving a sequence of asynchronous steps via some type of common bus or queue.
+
+00:43:21.000 --> 00:43:28.000
+Andrew Bond: So it sends a command, maybe something like reserve inventory, and then waits for an event callback.
+
+00:43:28.000 --> 00:43:37.000
+Andrew Bond: showing that either the inventory was reserved, or that reservation failed, or something like that, right? It then is going to update the state.
+
+00:43:37.000 --> 00:43:41.000
+Andrew Bond: and move to the next step for the next command that it will issue.
+
+00:43:42.000 --> 00:43:47.000
+Andrew Bond: Right, so no request threads are held, and the progress is persisted.
+
+00:43:47.000 --> 00:43:52.000
+Andrew Bond: And so for long-running or variable latency business processes.
+
+00:43:53.000 --> 00:44:01.000
+Andrew Bond: And with write-heavy flows that have to be reliable and auditable, right, we have a system that can meet those requirements.
+
+00:44:03.000 --> 00:44:05.000
+Andrew Bond: So these systems…
+
+00:44:05.000 --> 00:44:13.000
+Andrew Bond: Allow retries with backoff per step, surviving crashes and restarts, so they're resilient.
+
+00:44:14.000 --> 00:44:20.000
+Andrew Bond: They're back pressure friendly, right? We have cues that can buffer spikes.
+
+00:44:20.000 --> 00:44:27.000
+Andrew Bond: But the issue here is we have a central hotspot, right? The orchestrator is now a bottleneck, and a single point of failure.
+
+00:44:27.000 --> 00:44:32.000
+Andrew Bond: Uh, you have to consider, you know, some type of high availability solution.
+
+00:44:32.000 --> 00:44:46.000
+Andrew Bond: The problem with high availability solutions is they can introduce their own complexity, and if you're not careful, your complex high availability architecture can actually decrease your overall availability, which is obviously self-defeating.
+
+00:44:47.000 --> 00:44:57.000
+Andrew Bond: Right? They're tight-coupled in the brain part, right? There's a lot of domain logic, uh, that's now stuffed into this. Uh, you can get operational drift.
+
+00:44:57.000 --> 00:44:59.000
+Andrew Bond: Uh, stuck workflows.
+
+00:44:59.000 --> 00:45:14.000
+Andrew Bond: So, you're going to have to implement guardrails if you want to go down this road, right? Every activity now is considered to be idempotent, and so you're going to have to have an idempotency key, and use the patterns to enforce that structure.
+
+00:45:16.000 --> 00:45:27.000
+Andrew Bond: So there are solutions to this, right? Cloud events, JSON protocol buffers, uh, a schema registry with good observability can help keep these.
+
+00:45:27.000 --> 00:45:29.000
+Andrew Bond: Difficulties manageable.
+
+00:45:30.000 --> 00:45:37.000
+Andrew Bond: So, when would you pick this particular pattern, right? So, uh, uh, so, like, this one is asynchronous.
+
+00:45:37.000 --> 00:45:49.000
+Andrew Bond: Why would we choose this over asynchronous? Well, so, we would choose async when… maybe when the steps are slow, or flaky, or the users didn't need to block because of the nature of the application.
+
+00:45:51.000 --> 00:46:06.000
+Andrew Bond: Right? Now we're orchestrated, why would we use that versus choreography? So you want to pick orchestration when you need to have maybe some explicit order, maybe some compensation so you can undo things, or a service level agreement, or some compliance that you have to do.
+
+00:46:07.000 --> 00:46:17.000
+Andrew Bond: Hybrid is common here, right? You're gonna be doing sync maybe for some user-visible acknowledgement, and then you have async for handling other things, so it's usually a mishmash.
+
+00:46:17.000 --> 00:46:21.000
+Andrew Bond: Uh, uh, in real production arc, uh, architectures.
+
+00:46:21.000 --> 00:46:33.000
+Andrew Bond: Right, so you're gonna have to have some type of workflow engine here. You would recommend, like, temporal, or step function, or conductor. Uh, you're also gonna need durable functions, some type of workflow.
+
+00:46:34.000 --> 00:46:49.000
+Andrew Bond: For the bus or the queue, of course, Kafka, right, we have a command event, uh, topic per step, uh, in the cloud, right, SQS, SNS, some type of PubSub architecture, uh, RabbitMQ, as we've said before, are good options.
+
+00:46:50.000 --> 00:47:04.000
+Andrew Bond: So, for storage, of course, the engine's history store, whatever platform you're using, or, of course, the service each is going to have its own persistence layer, typically, and so, you know, these are some good options.
+
+00:47:04.000 --> 00:47:19.000
+Andrew Bond: We can also look at hybrid with orchestration and event choreography, right? So this is, again, what most real systems become. And here are some bullet points. They're essentially amalgamations of these things where we combine the best of both worlds.
+
+00:47:23.000 --> 00:47:32.000
+Andrew Bond: So, some trade-offs that we can specify. A service flow, uh, is asynchronous, uh, uh, uh, and therefore.
+
+00:47:32.000 --> 00:47:37.000
+Andrew Bond: hard to follow through the system. And don't forget, these systems are…
+
+00:47:37.000 --> 00:47:47.000
+Andrew Bond: distributed, typically, right? Now you're gonna have to be stitching across multiple machines and different locations, uh… it can be difficult to trace.
+
+00:47:48.000 --> 00:48:03.000
+Andrew Bond: Asynchronous systems tend to be more complex, and remember what we said, complexity is the enemy of reliability, so, you know, if it's your first attempt at building one of these, it might be more risky to do asynchronous. Synchronous is easier to build than.
+
+00:48:03.000 --> 00:48:05.000
+Andrew Bond: Has less failure modes.
+
+00:48:10.000 --> 00:48:17.000
+Andrew Bond: However, architecture… asynchronous architectures are a natural fit for a write-heavy system.
+
+00:48:18.000 --> 00:48:24.000
+Andrew Bond: It's going to need mediation, though, right? These hybrid architectures can be even more complex.
+
+00:48:25.000 --> 00:48:34.000
+Andrew Bond: So there are architectural, uh, solutions. A sync wrapper over an async system, right, can give you the… some of the capabilities.
+
+00:48:36.000 --> 00:48:45.000
+Andrew Bond: So, this idea of orchestration versus choreography, uh, may be not familiar to you, and so here we can see an illustration of what we mean.
+
+00:48:46.000 --> 00:48:49.000
+Andrew Bond: So it really means who's in control, right?
+
+00:48:49.000 --> 00:48:55.000
+Andrew Bond: Is the, is the, is the, uh, is it ground up, you know, bottom up or top down?
+
+00:48:56.000 --> 00:48:58.000
+Andrew Bond: So.
+
+00:48:58.000 --> 00:49:04.000
+Andrew Bond: In orchestration, right, there's an orchestrator who's telling everyone what to do, right? Giving out commands.
+
+00:49:05.000 --> 00:49:13.000
+Andrew Bond: In choreography, it's more like a ballet, right? There's no central controller on, you know, the dance floor telling each dancer where to move.
+
+00:49:13.000 --> 00:49:19.000
+Andrew Bond: The dancers know ahead of time what to do, and if one of them falls down, they have a protocol for recovering.
+
+00:49:20.000 --> 00:49:24.000
+Andrew Bond: Right, so we see here some examples of.
+
+00:49:24.000 --> 00:49:28.000
+Andrew Bond: Customer creation via an orchestrator, right? The customer service.
+
+00:49:28.000 --> 00:49:30.000
+Andrew Bond: is the orchestrating component.
+
+00:49:30.000 --> 00:49:44.000
+Andrew Bond: via choreography, right? Now we just have the customer service as just a publisher, right? It doesn't really do anything. It's the individual endpoints that are doing the subscribing function.
+
+00:49:50.000 --> 00:50:00.000
+Andrew Bond: when we're building these services, we want to worry less about what's happening inside the service, right? We can consider these like a black box at the architectural level.
+
+00:50:00.000 --> 00:50:06.000
+Andrew Bond: We want to be concerned about what's happening between the services, right? That's an external contract.
+
+00:50:06.000 --> 00:50:13.000
+Andrew Bond: And that's going to define the interface so that we can communicate reliably with this structure.
+
+00:50:13.000 --> 00:50:17.000
+Andrew Bond: That we can observe what's happening and we can, uh, you know, handle it appropriately.
+
+00:50:20.000 --> 00:50:34.000
+Andrew Bond: Once we've built all these pieces, we can then govern them through code, right? So we can build service templates per stack with settings and variables that can be assigned dynamically during deployment.
+
+00:50:38.000 --> 00:50:43.000
+Andrew Bond: When we're building these architectures, we have two basic ways of…
+
+00:50:43.000 --> 00:50:45.000
+Andrew Bond: Uh uh uh.
+
+00:50:46.000 --> 00:50:49.000
+Andrew Bond: Governing through the actual code itself.
+
+00:50:49.000 --> 00:51:00.000
+Andrew Bond: One is what's called exemplars, right? We'll build a service that, say, we're most proud of, that we like the architecture the best, that was written by our most competent engineer.
+
+00:51:00.000 --> 00:51:10.000
+Andrew Bond: And we'll say, this particular service is the example service that all other services should try to copy for the architectural and system components.
+
+00:51:10.000 --> 00:51:19.000
+Andrew Bond: And the design and the style and you know the the structure and you know the the uh uh uh way it's written.
+
+00:51:21.000 --> 00:51:32.000
+Andrew Bond: Alternatively, we can just create templates that then people can start from and edit as they need. It'll have variables, a default set of decisions that have already been made.
+
+00:51:33.000 --> 00:51:41.000
+Andrew Bond: And so this can be a very valuable technique while still staying relatively lightweight.
+
+00:51:42.000 --> 00:51:53.000
+Andrew Bond: just be careful that you don't end up, right, uh, with a central tool or architecture team who now are creating all these templates, right? That's an anti-pattern, uh, uh, for an agile, uh, uh.
+
+00:51:53.000 --> 00:51:55.000
+Andrew Bond: Development team.
+
+00:51:57.000 --> 00:52:00.000
+Andrew Bond: So, when we're modeling these services.
+
+00:52:00.000 --> 00:52:05.000
+Andrew Bond: We have this idea of coupling. How do the services connect together?
+
+00:52:05.000 --> 00:52:12.000
+Andrew Bond: A change to one service shouldn't require a change to another. And if it doesn't, they would be called loosely coupled.
+
+00:52:13.000 --> 00:52:16.000
+Andrew Bond: Now, if they are, then it would be called highly coupled.
+
+00:52:16.000 --> 00:52:25.000
+Andrew Bond: We also have this idea of cohesion, where we keep related behaviors together, unrelated behaviors apart, right? So that's…
+
+00:52:25.000 --> 00:52:31.000
+Andrew Bond: Another basic idea in the microservice architectural pattern.
+
+00:52:33.000 --> 00:52:44.000
+Andrew Bond: Right, so cohesion is where a service has one primary reason to change, maybe a business capability, plus its rules, plus its data, not just a grab bag.
+
+00:52:45.000 --> 00:52:47.000
+Andrew Bond: Uh, features.
+
+00:52:47.000 --> 00:52:52.000
+Andrew Bond: So, to design for it, right, you have bounded contexts.
+
+00:52:52.000 --> 00:52:59.000
+Andrew Bond: Uh, you have a single writer rule. Each business entity has one owning service and database.
+
+00:52:59.000 --> 00:53:09.000
+Andrew Bond: Others read via API or events, right? They're not sharing tables. APIs are made available through stable contracts that are versioned and backwards compatible.
+
+00:53:09.000 --> 00:53:16.000
+Andrew Bond: They publish events for integration, so think cloud events in JSON or protocol buffer form.
+
+00:53:20.000 --> 00:53:37.000
+Andrew Bond: So, there's a message that came in. Is it safe to say loosely coupled services are almost always better than tightly coupled? I mean, sure, almost always, as long as you leave yourself that exception. Uh, but yeah, I mean, in general, the loosely coupled.
+
+00:53:37.000 --> 00:53:45.000
+Andrew Bond: solution is more flexible, so we would definitely prefer it, uh, uh, uh, but that's not always the case. But yeah, so I would agree with that.
+
+00:53:50.000 --> 00:53:57.000
+Andrew Bond: So, when we're considering our service boundaries, here we see a checklist for the things that we should consider.
+
+00:53:59.000 --> 00:54:05.000
+Andrew Bond: Right, so we want to start with our capabilities. We have to come up with a name.
+
+00:54:05.000 --> 00:54:08.000
+Andrew Bond: We have to consider aggregations.
+
+00:54:10.000 --> 00:54:15.000
+Andrew Bond: How are we going to group these together? What type of API are we going to use?
+
+00:54:15.000 --> 00:54:18.000
+Andrew Bond: Are we going to use a standard framework?
+
+00:54:18.000 --> 00:54:21.000
+Andrew Bond: Right, Swagger or something.
+
+00:54:21.000 --> 00:54:25.000
+Andrew Bond: What is our persistence layer gonna look like? What are our SLOs?
+
+00:54:25.000 --> 00:54:28.000
+Andrew Bond: Who's working on this? What team?
+
+00:54:28.000 --> 00:54:33.000
+Andrew Bond: Then how often are we going to deploy? What tools are we going to use for CI/CD?
+
+00:54:33.000 --> 00:54:39.000
+Andrew Bond: What dependencies do we have? Are we following sync or async architectural patterns?
+
+00:54:42.000 --> 00:54:46.000
+Andrew Bond: So, consider the top three failure modes.
+
+00:54:46.000 --> 00:54:59.000
+Andrew Bond: Right, so these are the ones to know. So, brownouts on dependency. So, things like timeouts and cascading failures, right? So, certain architectures, as we saw, are particularly susceptible to these.
+
+00:54:59.000 --> 00:55:02.000
+Andrew Bond: types of dependency chain failures.
+
+00:55:03.000 --> 00:55:14.000
+Andrew Bond: Right, so how would you detect if this is happening, right? You're gonna see increasing latency, you're gonna see spikes in timeout, you're gonna see threads and connection pools being pinned.
+
+00:55:16.000 --> 00:55:19.000
+Andrew Bond: You're going to see cases being opened.
+
+00:55:19.000 --> 00:55:25.000
+Andrew Bond: So, how do you protect against this, right? So, keeping strict per-hop timeouts.
+
+00:55:25.000 --> 00:55:32.000
+Andrew Bond: Allowing retry budgets, putting in circuit breaker patterns, giving graceful failbacks.
+
+00:55:32.000 --> 00:55:35.000
+Andrew Bond: And keeping small caches for hot reads.
+
+00:55:36.000 --> 00:55:43.000
+Andrew Bond: You want to monitor for this, too, so the things you're going to be looking for, things like upstream latency, timeout, percentage.
+
+00:55:43.000 --> 00:55:46.000
+Andrew Bond: CB open, queuing delay, things like that.
+
+00:55:48.000 --> 00:55:56.000
+Andrew Bond: The other type is saturation, or back pressure failure, right, so running out of resources.
+
+00:55:56.000 --> 00:55:59.000
+Andrew Bond: So things like CPU, memory, uh…
+
+00:56:00.000 --> 00:56:03.000
+Andrew Bond: FD or database connections.
+
+00:56:04.000 --> 00:56:06.000
+Andrew Bond: So FD is a file descriptor.
+
+00:56:07.000 --> 00:56:19.000
+Andrew Bond: So these are resources that if you can't deploy… if your pool of file descriptors gets all used up, right, you're not going to be able to accept any new connections, you're not going to be able to do anything, really.
+
+00:56:19.000 --> 00:56:24.000
+Andrew Bond: Garbage collection pauses, so these can be triggered by traffic spikes, or retry storms, or things like that.
+
+00:56:24.000 --> 00:56:33.000
+Andrew Bond: So there are guardrails, right? You can put in bulkheads, you can put in limits, load shedding, rate limiting, auto-scaling, right, to spread the load around.
+
+00:56:34.000 --> 00:56:43.000
+Andrew Bond: You're only going to know to do that if you're monitoring the system, and knowing what the characteristics are of the current operations, and then.
+
+00:56:44.000 --> 00:56:48.000
+Andrew Bond: take response based on those results, that observation.
+
+00:56:48.000 --> 00:56:55.000
+Andrew Bond: We also need to consider the contract and state correctness failures. Maybe there's a schema drift, or there's duplicates.
+
+00:56:55.000 --> 00:57:02.000
+Andrew Bond: So, validation is the solution here, right? There could be truncation, we could see error code bursts.
+
+00:57:02.000 --> 00:57:09.000
+Andrew Bond: Uh, double charges, ghost records, all that. Again, you can reconcile. You can put in guardrails.
+
+00:57:09.000 --> 00:57:14.000
+Andrew Bond: Uh, and monitoring is key for these types of problems.
+
+00:57:16.000 --> 00:57:22.000
+Andrew Bond: So, as we've said before, integration is the key feature for enterprise applications.
+
+00:57:24.000 --> 00:57:32.000
+Andrew Bond: So, to integrate these services, you want to avoid breaking changes, right? So, you set contracts first.
+
+00:57:32.000 --> 00:57:36.000
+Andrew Bond: Treat every API event as a product.
+
+00:57:36.000 --> 00:57:37.000
+Andrew Bond: Publish your specs.
+
+00:57:38.000 --> 00:57:40.000
+Andrew Bond: And evolve…
+
+00:57:40.000 --> 00:57:45.000
+Andrew Bond: Uh, slowly, and compatibly, right? So you add new fields.
+
+00:57:45.000 --> 00:57:53.000
+Andrew Bond: gradually over time. You generally want to hide your internal implementation deals, right? So that should be essentially a black box.
+
+00:57:55.000 --> 00:57:58.000
+Andrew Bond: Avoiding shared database architectures.
+
+00:57:58.000 --> 00:58:01.000
+Andrew Bond: Right, this is kind of a duplicate of what we saw before.
+
+00:58:01.000 --> 00:58:19.000
+Andrew Bond: So, here's a matrix of some of the different characteristics of sync versus async architectures, and some guidelines of where you would pick one versus the other. So, that's a typical type of question that you might see on the exam, or an exam is, you know, here is a scenario, right, with a use case for a customer.
+
+00:58:19.000 --> 00:58:27.000
+Andrew Bond: What is the recommended architecture based on the principles we discussed? And then, you know, these are the sorts of things you'll be referencing.
+
+00:58:30.000 --> 00:58:36.000
+Andrew Bond: So, when we're talking about asynchronous event-based collaboration systems.
+
+00:58:36.000 --> 00:58:43.000
+Andrew Bond: we want to beware of the middleware, right? So keep the middleware dumb, and keep the smarts in the endpoints, right? So this is one of the…
+
+00:58:43.000 --> 00:58:45.000
+Andrew Bond: Oh, oh.
+
+00:58:45.000 --> 00:58:53.000
+Andrew Bond: Main design principles of these microservice architectures. We want to prefer open contracts, or a broker.
+
+00:58:53.000 --> 00:58:56.000
+Andrew Bond: Uh, with versioned messages and.
+
+00:58:56.000 --> 00:59:00.000
+Andrew Bond: Uh doc schema doc uh schemas documented.
+
+00:59:02.000 --> 00:59:11.000
+Andrew Bond: So, these event-driven architectures help lead us to those decoupled, scalable systems, right? So, we talked about enterprise integration patterns, there's a reference.
+
+00:59:12.000 --> 00:59:26.000
+Andrew Bond: Alright, so this thing that we've been talking about, the contract, is essentially a cloud event and a template to go along with it, right? So, uh, we have attributes on every message consisting of things like IP, source type.
+
+00:59:26.000 --> 00:59:28.000
+Andrew Bond: Subject time.
+
+00:59:28.000 --> 00:59:31.000
+Andrew Bond: And then we have a payload of data.
+
+00:59:31.000 --> 00:59:39.000
+Andrew Bond: that can be in a variety of formats, either one that's easy to debug and read, like JSON, or one that's smaller and faster and tight.
+
+00:59:39.000 --> 00:59:41.000
+Andrew Bond: Like protocol buffers.
+
+00:59:43.000 --> 00:59:49.000
+Andrew Bond: Versioning is important, so we can keep track of which is which, especially when we have lots of duplicates.
+
+00:59:51.000 --> 00:59:54.000
+Andrew Bond: And of course the schema registry can be used.
+
+00:59:54.000 --> 00:59:58.000
+Andrew Bond: With a compatibility policy to validate on publish.
+
+00:59:58.000 --> 01:00:02.000
+Andrew Bond: Uh uh uh and reject or alert on violations for all these things.
+
+01:00:05.000 --> 01:00:07.000
+Andrew Bond: For delivery.
+
+01:00:08.000 --> 01:00:13.000
+Andrew Bond: We want to have at least once delivery, and an idempotent handler.
+
+01:00:13.000 --> 01:00:19.000
+Andrew Bond: So we're gonna assume duplicates and reordering. So here, exactly once, is…
+
+01:00:19.000 --> 01:00:28.000
+Andrew Bond: the application effect, not a transport guarantee, right? It's gonna be received once, not sent once. They have to be sent multiple times for that to actually work.
+
+01:00:29.000 --> 01:00:39.000
+Andrew Bond: Right, we also have to consider idempotency with keys, so we can have cloud event IDs or a domain key that can then enforce what only affects.
+
+01:00:39.000 --> 01:00:52.000
+Andrew Bond: right, via upsert insert on conflicts, right, so a unique key on idempotency, right, so there are sophisticated tools to help us.
+
+01:00:52.000 --> 01:00:55.000
+Andrew Bond: maintain our item potency requirements.
+
+01:00:56.000 --> 01:01:06.000
+Andrew Bond: For ordering, we can design aggregates so each key is processed by one partition or ordering key, so, for example, Kafka key, SQS FIFO groups.
+
+01:01:06.000 --> 01:01:09.000
+Andrew Bond: Hub subs, ordering keys, and so forth.
+
+01:01:12.000 --> 01:01:15.000
+Andrew Bond: For reliability, we're going to use a solution.
+
+01:01:15.000 --> 01:01:22.000
+Andrew Bond: Combining, retries, DLQ, back off, so that dead letter queue is where we send.
+
+01:01:24.000 --> 01:01:31.000
+Andrew Bond: messages after our retry budget is exhausted, or immediately, right? Maybe the error isn't retryable.
+
+01:01:31.000 --> 01:01:34.000
+Andrew Bond: So this is basically for…
+
+01:01:34.000 --> 01:01:44.000
+Andrew Bond: after-the-fact investigation, then we're gonna have some retention policy so that these things don't fill up indefinitely. If we don't have that policy, eventually it's gonna eat up the entire disk.
+
+01:01:45.000 --> 01:01:50.000
+Andrew Bond: And of course, we're gonna have limits. Concurrency, circuit breakers, timeouts.
+
+01:01:50.000 --> 01:01:58.000
+Andrew Bond: Poison pill detection, right? Some ID that repeatedly fails, right? Somebody's just spamming it or something. And so we can detect all that.
+
+01:02:00.000 --> 01:02:07.000
+Andrew Bond: Of course, state is important if we want the thing to actually remember everything, right? The writing it down, persistence layer.
+
+01:02:08.000 --> 01:02:14.000
+Andrew Bond: Right, so we want to write events in the same transaction as the state change. We want to let a relay publish it.
+
+01:02:14.000 --> 01:02:21.000
+Andrew Bond: We want to close the gap between a commit and a publish, such that it produces lost or phantom events.
+
+01:02:22.000 --> 01:02:26.000
+Andrew Bond: And so there are some techniques to do that, right? A relay, a polar…
+
+01:02:26.000 --> 01:02:37.000
+Andrew Bond: CVC stream, where you can publish new rows to a broker, and you can gain guarantees, like you're not going to lose events, and you're not going to have phantom events, right? False messages popping around.
+
+01:02:37.000 --> 01:02:44.000
+Andrew Bond: And they can be correlated from the broker with a key so that you can have stable partitioning.
+
+01:02:46.000 --> 01:02:53.000
+Andrew Bond: Observability is key as well, right? Unless you're watching it, you can't guarantee any outcomes.
+
+01:02:55.000 --> 01:03:03.000
+Andrew Bond: Right, so for tracing, we can propagate W3C trace parent and baggage across a producer-broker-consumer link.
+
+01:03:03.000 --> 01:03:08.000
+Andrew Bond: We can add our business correlation ID to the logs and metrics so we can trace these things.
+
+01:03:08.000 --> 01:03:11.000
+Andrew Bond: Across the entire domain.
+
+01:03:12.000 --> 01:03:19.000
+Andrew Bond: And the metrics that we care about, things like publish rate, consumer rate, end-to-end latency, P5, P95, P99.
+
+01:03:19.000 --> 01:03:24.000
+Andrew Bond: Things like customer lag and backlog, retry counts, and DLQ depth.
+
+01:03:24.000 --> 01:03:28.000
+Andrew Bond: You know, how many letters are in the queue, schema validation failures and so forth.
+
+01:03:29.000 --> 01:03:36.000
+Andrew Bond: Our service level objective can be very specific, though. It can lead out with specific alarm counts.
+
+01:03:36.000 --> 01:03:42.000
+Andrew Bond: Uh, uh, whether lag in backlog is above a threshold for n number of minutes, and.
+
+01:03:42.000 --> 01:03:50.000
+Andrew Bond: whatever the depth is for the dead letter queue, right? So, uh, things like retail rates, spikes, zero consumption.
+
+01:03:50.000 --> 01:03:54.000
+Andrew Bond: Schema validation failures, right, these can all be aggregated and reported on.
+
+01:03:55.000 --> 01:03:56.000
+Andrew Bond: Rigorously.
+
+01:03:57.000 --> 01:04:07.000
+Andrew Bond: So I've talked about this architectural safety measure, right? So there's an anti-fragile organization that helps embrace failures, right? So we know things are gonna fail.
+
+01:04:07.000 --> 01:04:19.000
+Andrew Bond: Uh, and so what do we do? We break things on purpose, and then we can make sure that, uh, the system is resilient by testing it rigorously, uh, by setting loose chaos monkeys.
+
+01:04:19.000 --> 01:04:20.000
+Andrew Bond: Long enough.
+
+01:04:20.000 --> 01:04:26.000
+Andrew Bond: If the system continues to respond when you've got agents running around breaking things on purpose.
+
+01:04:26.000 --> 01:04:30.000
+Andrew Bond: Right, your, your trust in the system will increase tremendously.
+
+01:04:32.000 --> 01:04:39.000
+Andrew Bond: So here's an illustration of a circuit breaker pattern, right? We start out with a circuit closed, a client calls the supplier.
+
+01:04:39.000 --> 01:04:42.000
+Andrew Bond: Uh, we'll have some failures and timeouts.
+
+01:04:43.000 --> 01:04:48.000
+Andrew Bond: Once the error rate or consecutive failure crosses a threshold within a window, of course.
+
+01:04:48.000 --> 01:04:54.000
+Andrew Bond: The breaker opens and fails fast, right? So, we don't get any further calls sent downstream.
+
+01:04:55.000 --> 01:05:07.000
+Andrew Bond: After a cooldown period, a limited number of test requests are allowed through, right? So if they succeed, the breaker closes. If they fail, the breaker reopens and the cooldown period restarts.
+
+01:05:07.000 --> 01:05:18.000
+Andrew Bond: So this can help prevent those cascading failures that we talked about earlier. Also, the resource exhaustion failures when, say, maybe a dependency is unhealthy or just slow.
+
+01:05:23.000 --> 01:05:28.000
+Andrew Bond: So, I've mentioned… oops, looks like we've got a little glitch in the slides there, just give me a second.
+
+01:05:35.000 --> 01:05:37.000
+Andrew Bond: So.
+
+01:05:37.000 --> 01:05:53.000
+Andrew Bond: This concept of idempotency… So, idempotency, if you've ever been in a car, a new car, and an old car, you know exactly what this means, right? So, imagine in an old car, where you turn the ignition with a key.
+
+01:05:53.000 --> 01:05:58.000
+Andrew Bond: Right? If the car's off, you turn the key, and the car starts running. Congratulations.
+
+01:05:58.000 --> 01:06:09.000
+Andrew Bond: Now, what happens if the car's already running? When you turn the key, it's… the alternator's gonna make a horrible ground… grinding noise, but the engine's gonna keep running, right? The state of the car doesn't change when you turn that.
+
+01:06:10.000 --> 01:06:20.000
+Andrew Bond: That's what idempotent means, right? It's gonna maintain its state, right? If the car is off, when you turn the car off, and you turn the key to the left again.
+
+01:06:20.000 --> 01:06:25.000
+Andrew Bond: it's gonna stay off, it's not gonna change any state, right? So that's idempotent.
+
+01:06:26.000 --> 01:06:33.000
+Andrew Bond: It's going to keep whatever state it's in. Repeated calls are going to leave the state exactly as the previous.
+
+01:06:34.000 --> 01:06:38.000
+Andrew Bond: Compare that to my modern BMW.
+
+01:06:39.000 --> 01:06:46.000
+Andrew Bond: It just has a button! And you push the button, and if the car is off, then the car turns on!
+
+01:06:46.000 --> 01:06:53.000
+Andrew Bond: And when the car is on, if you push that same button, then the car turns off, right? So, there…
+
+01:06:53.000 --> 01:07:08.000
+Andrew Bond: Right? The server is not keeping the state. Every time you push the button, you're gonna get a state transition. The car's going off, then on, then off, then on. You can sit there and… it's not probably good for the car to do that, but uh… you know, that's the idea. And that's a demonstration of this principle of idempotency.
+
+01:07:10.000 --> 01:07:26.000
+Andrew Bond: We also care about scaling these services, right? So, when we talk about scaling, we have these concepts of vertical scaling, which means you're just going to buy a bigger machine. We're going to add more memory. We're going to give it more CPUs, more GPUs, more capability. That's vertical scaling. We make the thing taller.
+
+01:07:27.000 --> 01:07:42.000
+Andrew Bond: As opposed to horizontal scaling, that just doesn't mean your belt is increasing, it just means you have many small machines, right? Like, a huge number of little machines is greater than a small number of big machines, that's the idea.
+
+01:07:42.000 --> 01:07:52.000
+Andrew Bond: So, our current practice is you're gonna have containers on some type of managed orchestrator, like Kubernetes, ECS, Cloud Run.
+
+01:07:52.000 --> 01:07:57.000
+Andrew Bond: With serverless for spiky or event-driven pieces.
+
+01:07:57.000 --> 01:08:14.000
+Andrew Bond: We also have concepts like affinity and anti-affinity of these services, where some services want to be close together, right? So think of, you know, a database and its application or microservice. We may want to keep those things close together in the network.
+
+01:08:14.000 --> 01:08:16.000
+Andrew Bond: So they can have good performance.
+
+01:08:16.000 --> 01:08:22.000
+Andrew Bond: Other things you may want to separate out in the network, like a primary and a secondary.
+
+01:08:23.000 --> 01:08:31.000
+Andrew Bond: So a question came in, is there a class assignment today? Yes, there is an in-class assignment today. It should already be assigned.
+
+01:08:31.000 --> 01:08:37.000
+Andrew Bond: Another question came in, what does serverless mean here? So, serverless means…
+
+01:08:37.000 --> 01:08:52.000
+Andrew Bond: It's a service that doesn't have a specific server assigned to it, right? So you're essentially… you have this cloud endpoint that you can make function calls to, right? You go to an address, you make a request, like a GET, or a PUT, or a POST, or a DELETE.
+
+01:08:53.000 --> 01:08:56.000
+Andrew Bond: And then the cloud service will…
+
+01:08:57.000 --> 01:09:07.000
+Andrew Bond: give you what you've asked for, right? It'll either change some state or do some function, but there's not a specific server that you have to care about behind it.
+
+01:09:07.000 --> 01:09:17.000
+Andrew Bond: You've provisioned this function service, and then it provides the services of that function without you having to deal with a server behind it.
+
+01:09:17.000 --> 01:09:25.000
+Andrew Bond: Right, and this is basically a cloud-native version of a microservice architecture, where you don't have to worry about.
+
+01:09:25.000 --> 01:09:27.000
+Andrew Bond: The details of the service.
+
+01:09:28.000 --> 01:09:35.000
+Andrew Bond: behind the scenes, right? The container, and the orchestration, and all that stuff. The cloud vendor handles all that, and you just…
+
+01:09:35.000 --> 01:09:46.000
+Andrew Bond: lay out what the service does, right? What the function is. And then you essentially have what they call function as a service, and that's essentially these serverless architectures.
+
+01:09:51.000 --> 01:09:53.000
+Andrew Bond: Hopefully that helps.
+
+01:09:57.000 --> 01:10:08.000
+Andrew Bond: So there are some different ways that you can do this type of scaling. Of course, you're going to have issues with idempotency, because if the data is not idempotent, if it has state.
+
+01:10:08.000 --> 01:10:12.000
+Andrew Bond: That's going to affect your ability to scale.
+
+01:10:12.000 --> 01:10:20.000
+Andrew Bond: Because you're gonna have to handle replication. If there are multiple instances of the data, right, you have to…
+
+01:10:20.000 --> 01:10:23.000
+Andrew Bond: handle that in your scaling operation.
+
+01:10:23.000 --> 01:10:30.000
+Andrew Bond: Uh, you don't want to have these side effects that you see in that second bullet point, where you have duplicate or retried requests.
+
+01:10:31.000 --> 01:10:40.000
+Andrew Bond: The more idempotent your system is, right, if there is a request that's repeated due to a network issue, a retry, or other reason.
+
+01:10:40.000 --> 01:10:46.000
+Andrew Bond: it's not gonna produce an unintended consequence, right? And that's a protection layer that helps quite a bit.
+
+01:10:46.000 --> 01:11:00.000
+Andrew Bond: These operations can be cached more effectively, because you don't have to worry about unintended side effects. It simplifies error handling, right? So, transient errors, such as timeouts or unavailability.
+
+01:11:00.000 --> 01:11:03.000
+Andrew Bond: are then handled because.
+
+01:11:03.000 --> 01:11:09.000
+Andrew Bond: You can allow clients to retry requests without fear of causing inconsistencies.
+
+01:11:13.000 --> 01:11:20.000
+Andrew Bond: So there are a variety of load balancers that we can choose from when we're trying to do these scale-out operations.
+
+01:11:21.000 --> 01:11:29.000
+Andrew Bond: in AWS, they're spelled out here amongst the various class of classic load balancers.
+
+01:11:29.000 --> 01:11:39.000
+Andrew Bond: Uh, newer designs use the ALB or NLB, as we'll see below, but for legacy purposes, there is still the classic load balancer.
+
+01:11:39.000 --> 01:11:45.000
+Andrew Bond: In 2016, AWS launched its Elastic Load Balancer version 2.
+
+01:11:45.000 --> 01:11:54.000
+Andrew Bond: made up of two offers. So, the Network Load Balancer NLB uses the concept of target groups, an additional level of redirection.
+
+01:11:54.000 --> 01:11:58.000
+Andrew Bond: So, listeners receive requests and decide, based on a wide range of rules.
+
+01:11:59.000 --> 01:12:02.000
+Andrew Bond: Which target group to forward the requests?
+
+01:12:02.000 --> 01:12:07.000
+Andrew Bond: Right, it then routes the request to instances, containers, or IP addresses.
+
+01:12:07.000 --> 01:12:12.000
+Andrew Bond: So these target groups can manage the targets in terms of deciding how to split up the traffic.
+
+01:12:12.000 --> 01:12:14.000
+Andrew Bond: Performing health checks.
+
+01:12:14.000 --> 01:12:19.000
+Andrew Bond: So we also have the application load balancer working only at layer 7.
+
+01:12:19.000 --> 01:12:28.000
+Andrew Bond: So, supporting a wide range of routing rules, incoming requests based on the hostname, or path, or query parameter, or HTTP method.
+
+01:12:29.000 --> 01:12:32.000
+Andrew Bond: can be routed appropriately.
+
+01:12:34.000 --> 01:12:47.000
+Andrew Bond: The Gateway Load Balancer allows us to deploy and scale inline network virtual appliances, next generation firewalls, intrusion detection systems, intrusion prevention systems.
+
+01:12:47.000 --> 01:12:48.000
+Andrew Bond: Uh…
+
+01:12:48.000 --> 01:13:00.000
+Andrew Bond: It works with Layer 3 services, encapsulating traffic with Geneve over UDP, so this is a generic, uh, network virtualization encapsulation.
+
+01:13:00.000 --> 01:13:11.000
+Andrew Bond: created by the IETF in order to unify efforts, uh, for VXLAN and NVGRE encapsulation and tunneling.
+
+01:13:12.000 --> 01:13:18.000
+Andrew Bond: Right, so we can use the Gateway Load Balancer endpoints from consumer VPCs.
+
+01:13:18.000 --> 01:13:23.000
+Andrew Bond: And then expose the endpoint service backed by the load balancer in the private.
+
+01:13:23.000 --> 01:13:25.000
+Andrew Bond: Provider VPC.
+
+01:13:28.000 --> 01:13:43.000
+Andrew Bond: So there's a question here, does layer, uh, refer to the layers of the TCP IP stack? Yes, layer 3 is the, uh, uh, network layer in the TCP IP stack, so that's when we're talking about a router.
+
+01:13:43.000 --> 01:13:48.000
+Andrew Bond: in a network, that is a Layer 3 service, right? So…
+
+01:13:48.000 --> 01:14:00.000
+Andrew Bond: Router and gateway generally mean the same thing, and so when we're talking about a gateway here, this is the thing that's routing the traffic. Routing is a Layer 3 service, so yes, this is… that's exactly what that means.
+
+01:14:03.000 --> 01:14:13.000
+Andrew Bond: So, target and health, right? Target groups can be instances, uh, or IPs with per-target group health checks. We can also handle.
+
+01:14:13.000 --> 01:14:15.000
+Andrew Bond: Do flow handling.
+
+01:14:15.000 --> 01:14:27.000
+Andrew Bond: Uh, so we can make sure that, uh, we have flow stickiness. So a flow is an aggregation of traffic that has single… similar characteristics, and then we can make sure that that… all the traffic in the flow.
+
+01:14:27.000 --> 01:14:30.000
+Andrew Bond: is taking the same path through the network.
+
+01:14:30.000 --> 01:14:37.000
+Andrew Bond: Uh, by using these load balancers, we can make sure that all the traffic that belongs together stays together.
+
+01:14:46.000 --> 01:14:51.000
+Andrew Bond: Oftentimes, our databases, data stores, need to be scaled.
+
+01:14:52.000 --> 01:14:55.000
+Andrew Bond: Right, we need to handle more.
+
+01:14:56.000 --> 01:15:00.000
+Andrew Bond: Uh, uh, per, uh, uh, actions per unit time.
+
+01:15:00.000 --> 01:15:02.000
+Andrew Bond: Right, um.
+
+01:15:04.000 --> 01:15:09.000
+Andrew Bond: If we're trying to scale for reads, this is usually the simplest.
+
+01:15:09.000 --> 01:15:12.000
+Andrew Bond: Uh, solutions, right? So we can…
+
+01:15:12.000 --> 01:15:21.000
+Andrew Bond: set up caches, where data that's been accessed before can be stored and retransmitted. We can also set up read replicas, so these are.
+
+01:15:21.000 --> 01:15:33.000
+Andrew Bond: separate instances of the database that are… that only allow reads, and then we can broadcast out updates to our primary database to these replicas, so they'll continuously stay in sync.
+
+01:15:37.000 --> 01:15:40.000
+Andrew Bond: And then they can be optimized just for queries.
+
+01:15:43.000 --> 01:15:46.000
+Andrew Bond: We can also scale for writes.
+
+01:15:47.000 --> 01:15:59.000
+Andrew Bond: Alright, so here we'll have to have separate databases. Typically, we're sharding them over many nodes, right? So, we can set up a hashing function, so we can find the node that contains the particular data piece.
+
+01:15:59.000 --> 01:16:05.000
+Andrew Bond: We see the solutions like this in platforms like Cassandra Data Resiliency.
+
+01:16:05.000 --> 01:16:11.000
+Andrew Bond: Where we replicate data to multiple nodes in a ring, so that if any node fails.
+
+01:16:11.000 --> 01:16:13.000
+Andrew Bond: We can still recover the data.
+
+01:16:14.000 --> 01:16:27.000
+Andrew Bond: Other techniques like CQRS, Command Query Responsibility Segregation, allows us to store and query information in a distributed fashion, reading and writing into different models.
+
+01:16:28.000 --> 01:16:31.000
+Andrew Bond: As you can see here in the illustration.
+
+01:16:34.000 --> 01:16:44.000
+Andrew Bond: I mentioned caching, this is basically where we're just storing a temporary copy of the data, so that it's requested again, we can pull it from the cache, and provide it.
+
+01:16:44.000 --> 01:16:54.000
+Andrew Bond: more quickly than if it was retrieved from the source. So there are a variety of caching solutions, including client-side caching, where the client stores the data locally.
+
+01:16:54.000 --> 01:16:58.000
+Andrew Bond: We have proxy caching, we're a proxy, or…
+
+01:16:58.000 --> 01:17:05.000
+Andrew Bond: network device is placed between the client and the server in the network to provide that data.
+
+01:17:05.000 --> 01:17:16.000
+Andrew Bond: We can also have server-side caching, where the cache is directly co-located with the server, and the server handles the responsibility for it with tools like Memcached, Redis.
+
+01:17:16.000 --> 01:17:18.000
+Andrew Bond: or AWS ElastiCache.
+
+01:17:21.000 --> 01:17:32.000
+Andrew Bond: We also have to be concerned with service discovery. How does service A talk to service B if they don't know about each other? There has to be some kind of directory or something.
+
+01:17:32.000 --> 01:17:41.000
+Andrew Bond: Now, DNS alone is not really suited to the high churn, you know, the rapid change and updates of a microservice environment.
+
+01:17:41.000 --> 01:17:43.000
+Andrew Bond: Without something to keep it current.
+
+01:17:44.000 --> 01:17:55.000
+Andrew Bond: Which is what Kubernetes now can actually do. So Kubernetes includes new components like CoreDNS and services that can handle the ephemeral nature of Kubernetes.
+
+01:17:55.000 --> 01:18:00.000
+Andrew Bond: With clients that are not honoring their own TTL values, with failures that can be injected.
+
+01:18:00.000 --> 01:18:02.000
+Andrew Bond: With a variety of.
+
+01:18:02.000 --> 01:18:07.000
+Andrew Bond: Service registries that can be dynamic, these can all be integrated in.
+
+01:18:07.000 --> 01:18:12.000
+Andrew Bond: and allow services to easily and scalably detect.
+
+01:18:12.000 --> 01:18:14.000
+Andrew Bond: and discover.
+
+01:18:14.000 --> 01:18:18.000
+Andrew Bond: their peer services in these solutions.
+
+01:18:21.000 --> 01:18:26.000
+Andrew Bond: So a container is a process that has its own file system image.
+
+01:18:26.000 --> 01:18:29.000
+Andrew Bond: And its own resource limits, so it's based on…
+
+01:18:29.000 --> 01:18:31.000
+Andrew Bond: Linux.
+
+01:18:31.000 --> 01:18:35.000
+Andrew Bond: Uh, features, like namespaces and cgroups.
+
+01:18:36.000 --> 01:18:40.000
+Andrew Bond: And the image is the unit that you build, test, and ship.
+
+01:18:40.000 --> 01:18:48.000
+Andrew Bond: An orchestrator, such as Kubernetes, ECS, Cloud Run, or Nomad, places these containers on a machine.
+
+01:18:48.000 --> 01:18:58.000
+Andrew Bond: can restart them, can scale copies of them, can route traffic to them, can roll them forward and back, and so it's… Orchestrators are the things that are controlling them.
+
+01:18:59.000 --> 01:19:13.000
+Andrew Bond: Right, so we've talked about some of these components, pod, the deployment, the service, ingress, config map, and secret, namespace, etc. Right, so these are all Kubernetes components that make up these architectures typically.
+
+01:19:14.000 --> 01:19:16.000
+Andrew Bond: What mm-hmm.
+
+01:19:16.000 --> 01:19:21.000
+Andrew Bond: control planes that are managed, right, so think EKS, GKE, AKS.
+
+01:19:21.000 --> 01:19:31.000
+Andrew Bond: Right, those are typically the hardest part, so what stays yours are things like the images, the resource requests, the limits, health probes, auto-scaling, etc.
+
+01:19:32.000 --> 01:19:42.000
+Andrew Bond: So, the general sizing rule that we see across all the platforms is request only for what you're actually going to use. Over-requesting is paid for whether or not it runs.
+
+01:19:42.000 --> 01:19:46.000
+Andrew Bond: And so headroom isn't really necessary.
+
+01:19:48.000 --> 01:19:52.000
+Andrew Bond: So, next we're going to talk about service meshes.
+
+01:19:52.000 --> 01:19:55.000
+Andrew Bond: Right, so these are these…
+
+01:19:55.000 --> 01:20:11.000
+Andrew Bond: library packages, essentially, that are loaded into each of the microservices in different fashions, right? So there's these separate components, separate containers, even, that intercept service-to-service calls, so…
+
+01:20:11.000 --> 01:20:19.000
+Andrew Bond: I think Envoy and Linkerd have these proxies. Istio, Linkerd, and Console are examples of meshes.
+
+01:20:21.000 --> 01:20:33.000
+Andrew Bond: And so these service meshes allow things like traffic policy to be configured into the mesh framework, not in the code, right? We want to separate business logic from.
+
+01:20:33.000 --> 01:20:34.000
+Andrew Bond: Control code.
+
+01:20:34.000 --> 01:20:43.000
+Andrew Bond: And this allows us to do that. So, things like retries, circuit breakers, and, you know, all the advanced features that we talked about earlier.
+
+01:20:43.000 --> 01:20:51.000
+Andrew Bond: are delivered and available through these service mesh frameworks as capabilities or functions that can just be configured and used.
+
+01:20:52.000 --> 01:21:04.000
+Andrew Bond: They also have security and observability, right? So all those cool features, these are just features of the service mesh that you just need to enable and instantiate, and there you go.
+
+01:21:04.000 --> 01:21:06.000
+Andrew Bond: So they've become very popular.
+
+01:21:08.000 --> 01:21:14.000
+Andrew Bond: Right, but there are some issues here, right? These are complex systems that, uh…
+
+01:21:14.000 --> 01:21:16.000
+Andrew Bond: are.
+
+01:21:16.000 --> 01:21:31.000
+Andrew Bond: Supporting dozens of services in different languages, right? So, you know, there are costs, complexity costs specifically that can be repaid or not repaid depending on what you're doing, but the costs nevertheless are real.
+
+01:21:31.000 --> 01:21:35.000
+Andrew Bond: Right? There are complexities that are real.
+
+01:21:35.000 --> 01:21:41.000
+Andrew Bond: Uh, generally, when you're introducing these systems, you want to start simple with something like an API gateway at the edge.
+
+01:21:42.000 --> 01:21:45.000
+Andrew Bond: Use the resiliency libraries inside.
+
+01:21:46.000 --> 01:21:50.000
+Andrew Bond: Right? Start with a simple service, work your way up.
+
+01:21:50.000 --> 01:21:59.000
+Andrew Bond: But essentially, the honest framing here is the service mesh is just moving the resilience policy from code into configuration.
+
+01:21:59.000 --> 01:22:05.000
+Andrew Bond: That's really only a win when the configuration has an owner, right? So you have to keep that in mind.
+
+01:22:07.000 --> 01:22:12.000
+Andrew Bond: Right, so, to recap some of these high-level principles of these microservices…
+
+01:22:12.000 --> 01:22:21.000
+Andrew Bond: Right, modeling around business concepts, automation, information hiding, decentralization, independent deployment.
+
+01:22:21.000 --> 01:22:23.000
+Andrew Bond: Isolation of failures.
+
+01:22:23.000 --> 01:22:28.000
+Andrew Bond: All brought together. So here we can see an example from the building microservices showing.
+
+01:22:28.000 --> 01:22:36.000
+Andrew Bond: Some of these key concepts of loose coupling, high cohesion, where we're keeping related services grouped together.
+
+01:22:36.000 --> 01:22:45.000
+Andrew Bond: Respecting module boundaries, business boundaries, technical boundaries, avoiding breaking changes, keeping the API technology agnostic.
+
+01:22:45.000 --> 01:22:48.000
+Andrew Bond: It's a good illustration that you can refer to.
+
+01:22:48.000 --> 01:22:53.000
+Andrew Bond: Some other problems with microservice architectures are things like the.
+
+01:22:53.000 --> 01:22:56.000
+Andrew Bond: The so-called inverse Conway's law.
+
+01:22:56.000 --> 01:23:02.000
+Andrew Bond: So, Conway's Law is named after a programmer, Melvin Conway, in 1968.
+
+01:23:02.000 --> 01:23:12.000
+Andrew Bond: Where he noted that the architecture of a system would be determined by the communication and organization structures of the company that they work for.
+
+01:23:13.000 --> 01:23:20.000
+Andrew Bond: Microservice architectures are comprised of a large number of small, isolated, independent microservices.
+
+01:23:20.000 --> 01:23:37.000
+Andrew Bond: And the inverse Conway's Law demands that the organizational structure of any company using a microservice architecture would be made up of a large number of small, isolated, independent teams, right? So the architecture follows the teams, and the teams follow the architecture.
+
+01:23:37.000 --> 01:23:38.000
+Andrew Bond: That was that was that.
+
+01:23:43.000 --> 01:23:53.000
+Andrew Bond: Uh, so the, the question came in, the same guy behind the Game of Life, yes, I actually believe it's the same Conway, uh, that came up with this idea.
+
+01:23:53.000 --> 01:23:56.000
+Andrew Bond: Somebody can double check me on that, but I do believe it's the same guy.
+
+01:24:00.000 --> 01:24:10.000
+Andrew Bond: An issue that you can run into is technical sprawl, right? So, imagine you work at, like, Netflix, a large microservice ecosystem.
+
+01:24:10.000 --> 01:24:24.000
+Andrew Bond: thousands of microservices, right? So each one of these, staffed by a development team, each using their own set of favorite tools, libraries, languages, right? The matrix is going to grow, uh.
+
+01:24:24.000 --> 01:24:28.000
+Andrew Bond: very rapidly. So you have to be careful with this. Be aware.
+
+01:24:30.000 --> 01:24:41.000
+Andrew Bond: Right, so let's take a look at some specific serverless architectures, right? So, uh, we want a cloud-native platform that's short-running, stateless computation.
+
+01:24:41.000 --> 01:24:50.000
+Andrew Bond: Event-driven, scaling up and down instantly and automatically, charging only for actual usage.
+
+01:24:51.000 --> 01:24:54.000
+Andrew Bond: This is what we mean by serverless.
+
+01:24:57.000 --> 01:25:09.000
+Andrew Bond: Serverless, does it mean running no servers? No, it just means you don't care about… the server is somebody else's problem, right? You're only caring about the code, the actual delivery, the business logic, stuff like that.
+
+01:25:10.000 --> 01:25:14.000
+Andrew Bond: So basically, you're setting up these components.
+
+01:25:14.000 --> 01:25:21.000
+Andrew Bond: that are triggered externally, in response to an event. So this is event model programming that we talked about earlier.
+
+01:25:23.000 --> 01:25:40.000
+Andrew Bond: Why is this attractive? It makes the app development and ops dramatically faster, cheaper, and easier, driving cost savings, right? So here we see some of the differences in speed, time to provision, utilization, charging of granularity.
+
+01:25:40.000 --> 01:25:45.000
+Andrew Bond: Alright, so if that's the application pattern that helps you, right, that's a good place to be.
+
+01:25:46.000 --> 01:25:54.000
+Andrew Bond: you get for free things like high availability, multi-region deployment, uh, uh, uh, delta spikes, right? So…
+
+01:25:54.000 --> 01:26:01.000
+Andrew Bond: You see on the right there, no incremental infrastructure? This is literally part of the design. You don't pay anything extra for those features.
+
+01:26:01.000 --> 01:26:04.000
+Andrew Bond: That's basically the cost of table stakes.
+
+01:26:11.000 --> 01:26:16.000
+Andrew Bond: Uh, somebody was saying they didn't see anything assigned on Canvas. Let's take a look.
+
+01:26:16.000 --> 01:26:18.000
+Andrew Bond: I thought I did but uh.
+
+01:26:19.000 --> 01:26:20.000
+Andrew Bond: I could be wrong.
+
+01:26:22.000 --> 01:26:24.000
+Andrew Bond: That's not the right one.
+
+01:26:24.000 --> 01:26:26.000
+Andrew Bond: So it's.
+
+01:26:26.000 --> 01:26:28.000
+Andrew Bond: Got too many windows open.
+
+01:26:37.000 --> 01:26:41.000
+Andrew Bond: We're going to take a little short break here while we confirm the canvas.
+
+01:26:41.000 --> 01:26:43.000
+Andrew Bond: Status I can.
+
+01:26:44.000 --> 01:26:46.000
+Andrew Bond: Find my thingy.
+
+01:26:55.000 --> 01:26:57.000
+Andrew Bond: Let's see, is this…
+
+01:26:57.000 --> 01:27:02.000
+Andrew Bond: I might have done the wrong one. Is this section 3 or section 49? I think this is.
+
+01:27:09.000 --> 01:27:10.000
+Andrew Bond: I think this is 49.
+
+01:27:16.000 --> 01:27:21.000
+Andrew Bond: Yes, Wednesdays. So this is the right one. So if we go to assignments.
+
+01:27:26.000 --> 01:27:30.000
+Andrew Bond: So, oh yeah, you're right, it's not, okay.
+
+01:27:31.000 --> 01:27:34.000
+Andrew Bond: Looks like the date is wrong too there.
+
+01:27:35.000 --> 01:27:38.000
+Andrew Bond: Well, I'll give it a Sunday, just wanna.
+
+01:27:38.000 --> 01:27:42.000
+Andrew Bond: You guys need some extra time. And then, oh yeah, the lectures.
+
+01:28:07.000 --> 01:28:08.000
+Andrew Bond: There you go.
+
+01:28:13.000 --> 01:28:19.000
+Andrew Bond: Uh, I'll have to look into the lecture recordings. I'm not sure where those are posted, but I'll check on that.
+
+01:28:30.000 --> 01:28:36.000
+Andrew Bond: So, I got a message, well, is this a group project? Yes, the projects are group projects.
+
+01:28:43.000 --> 01:28:47.000
+Andrew Bond: You might have to reload your screen as you saw.
+
+01:28:48.000 --> 01:28:50.000
+Andrew Bond: It's right there.
+
+01:28:50.000 --> 01:28:51.000
+Andrew Bond: There you go.
+
+01:28:52.000 --> 01:28:54.000
+Andrew Bond: Sometimes that can be a little slow.
+
+01:28:58.000 --> 01:29:03.000
+Andrew Bond: So here we see an example of a serverless chatbot.
+
+01:29:05.000 --> 01:29:13.000
+Andrew Bond: Yeah, so I made the class activity for tonight isn't due till Sunday, because I'm generous.
+
+01:29:13.000 --> 01:29:17.000
+Andrew Bond: Now, if you want me to make it due tonight, I can do that.
+
+01:29:17.000 --> 01:29:22.000
+Andrew Bond: Any volunteers? Any consensus? I can change that if you like.
+
+01:29:22.000 --> 01:29:26.000
+Andrew Bond: I thought it would be more helpful if you had the weekend to work on it in case.
+
+01:29:26.000 --> 01:29:28.000
+Andrew Bond: Okay.
+
+01:29:31.000 --> 01:29:35.000
+Andrew Bond: I think it's due the 13th, whatever day that is.
+
+01:29:36.000 --> 01:29:41.000
+Andrew Bond: Alright, so we see here an example of a serverless chatbot, right? So…
+
+01:29:41.000 --> 01:29:43.000
+Andrew Bond: These are all…
+
+01:29:43.000 --> 01:29:48.000
+Andrew Bond: what we call Lambda functions, right? So this is AWS's serverless.
+
+01:29:48.000 --> 01:29:58.000
+Andrew Bond: function as a service offering. And so we can see here, we can build up our whole pizza restaurant based on these little functions that fulfill each little piece.
+
+01:29:59.000 --> 01:30:14.000
+Andrew Bond: Essentially, if you're building a UML diagram, or a business process modeling diagram, each little service can now be a serverless function. You just configure that function.
+
+01:30:14.000 --> 01:30:17.000
+Andrew Bond: Stitch them all together and your application.
+
+01:30:17.000 --> 01:30:21.000
+Andrew Bond: is now composed of these little serverless pieces.
+
+01:30:24.000 --> 01:30:27.000
+Andrew Bond: So, what is it good for?
+
+01:30:27.000 --> 01:30:33.000
+Andrew Bond: Serverless is good for short-running, stateless, event-driven architectures.
+
+01:30:33.000 --> 01:30:41.000
+Andrew Bond: So, anything to do with a microservice architecture? Things like mobile backends, bots, ML inferencing, IoT…
+
+01:30:42.000 --> 01:30:44.000
+Andrew Bond: Stream processing.
+
+01:30:52.000 --> 01:30:55.000
+Andrew Bond: Uh, service integration, right, these are good solutions.
+
+01:30:55.000 --> 01:31:06.000
+Andrew Bond: What they're not good for, database, deep learning training, heavy duty streaming analytics, numerical simulation, video streaming, right, so…
+
+01:31:06.000 --> 01:31:13.000
+Andrew Bond: You want to use the right tool for the job. A serverless architecture isn't always the right tool for your job.
+
+01:31:13.000 --> 01:31:27.000
+Andrew Bond: So, there are a variety of current platforms for serverless architecture. The one we're going to focus on here is AWS Lambda, but Google, Azure, they all have similar offerings.
+
+01:31:29.000 --> 01:31:31.000
+Andrew Bond: So there's an example of.
+
+01:31:31.000 --> 01:31:33.000
+Andrew Bond: where…
+
+01:31:33.000 --> 01:31:39.000
+Andrew Bond: these architectures don't always work, right? So there's a famous story back in 2023.
+
+01:31:39.000 --> 01:31:49.000
+Andrew Bond: where Prime Video reduced costs by 90% by switching from a distributed microservice architecture back to a good old monolith.
+
+01:31:49.000 --> 01:31:56.000
+Andrew Bond: And so, you can see the architecture there, and why that's the case, the lessons learned.
+
+01:31:56.000 --> 01:32:03.000
+Andrew Bond: So that leads us to our in-class exercise. So it's about 7.30, so you'll have about an hour and 15 minutes.
+
+01:32:04.000 --> 01:32:16.000
+Andrew Bond: to do it in class, or I've let you actually extend until, uh, uh, Sunday, I believe, uh, so that you can work on this assignment, uh, successfully with your team. So this is a group-based assignment.
+
+01:32:16.000 --> 01:32:19.000
+Andrew Bond: So, you can create your first Lambda function.
+
+01:32:19.000 --> 01:32:24.000
+Andrew Bond: And then follow the tutorials to create more complex examples.
+
+01:32:32.000 --> 01:32:36.000
+Andrew Bond: I think that's the right assignment. Maybe I got them mixed up. Let me check.
+
+01:32:41.000 --> 01:32:44.000
+Andrew Bond: So I go over here to assignments.
+
+01:32:48.000 --> 01:32:51.000
+Andrew Bond: I go over to serverless. Is that a different one?
+
+01:32:51.000 --> 01:32:54.000
+Andrew Bond: Oh, that is a different one. All right, let me change that.
+
+01:32:56.000 --> 01:33:02.000
+Andrew Bond: I think that's a legacy assignment, I just had never updated it, so I'm gonna update that right now, sorry about that.
+
+01:34:43.000 --> 01:34:47.000
+Andrew Bond: There you go. Sorry about that. It's a little bit of a legacy.
+
+01:34:50.000 --> 01:34:55.000
+Andrew Bond: Oh wait, that's the homework assignment, not the in-class assignment. What the hell did I just do.
+
+01:34:57.000 --> 01:34:59.000
+Andrew Bond: Oh no, I think I screwed up.
+
+01:35:17.000 --> 01:35:18.000
+Andrew Bond: Oh yeah, it's this one.
+
+01:35:18.000 --> 01:35:25.000
+Andrew Bond: Alright, let me screw, so let me, uh, redo that homework assignment then, because I just messed it up. So yeah, it's this one.
+
+01:35:25.000 --> 01:35:29.000
+Andrew Bond: It looks like it's already, uh, oh, it's not published yet, sorry.
+
+01:35:31.000 --> 01:35:33.000
+Andrew Bond: So let me go back and.
+
+01:35:36.000 --> 01:35:38.000
+Andrew Bond: Put that assignment back like it was.
+
+01:36:11.000 --> 01:36:15.000
+Andrew Bond: I just need to go back and fix that. I'll copy it from the other section.
+
+01:36:15.000 --> 01:36:18.000
+Andrew Bond: But let me unpublish that for now.
+
+01:36:21.000 --> 01:36:24.000
+Andrew Bond: Alright, so we'll work on that. Sorry about that, folks.
+
+01:36:25.000 --> 01:36:28.000
+Andrew Bond: I don't work well under pressure.
+
+01:36:31.000 --> 01:36:36.000
+Andrew Bond: Anyway, so yeah, this is the in-class assignment. Sorry about that. So we'll go ahead and proceed.
+
+01:37:18.000 --> 01:37:20.000
+Isaac Kim: Uh, hey, Professor?
+
+01:38:40.000 --> 01:38:48.000
+Andrew Bond: Yeah, the slides should be the most recent one. I think some of the assignments on the Canvas pages are outdated, so, uh…
+
+01:38:48.000 --> 01:38:50.000
+Andrew Bond: Refer to the slides for links.
+
+01:38:50.000 --> 01:38:53.000
+Andrew Bond: Especially if they're not working on the canvas.
+
+01:38:53.000 --> 01:38:59.000
+Isaac Kim: Hey, Professor, sorry, the homework three, I just took a peek as well. It seems like…
+
+01:38:53.000 --> 01:38:54.000
+Andrew Bond: Thanks.
+
+01:38:57.000 --> 01:39:04.000
+Andrew Bond: Yeah. Yeah, as I just said, I screwed it up, so I took it down.
+
+01:39:02.000 --> 01:39:09.000
+Isaac Kim: No, no, no, no, I'm not talking about that. I'm saying it was a group assignment. Is it supposed to be a group assignment?
+
+01:39:09.000 --> 01:39:19.000
+Andrew Bond: Um, I think so, yeah. So, as I said from the beginning, some homework assignments will be group assignments, and some will be individual, depending on each assignment.
+
+01:39:20.000 --> 01:39:21.000
+Isaac Kim: Okay.
+
+01:44:34.000 --> 01:44:36.000
+Vedanti Vilas Kanade: Uh, Professor?
+
+01:44:39.000 --> 01:44:41.000
+Andrew Bond: Yes.
+
+01:44:40.000 --> 01:44:45.000
+Vedanti Vilas Kanade: Uh, hi, so we were trying to join the meeting rooms, but um…
+
+01:44:45.000 --> 01:44:48.000
+Vedanti Vilas Kanade: We are not getting that option today.
+
+01:44:48.000 --> 01:44:51.000
+Andrew Bond: Oh, sorry. Forgot to turn them on.
+
+01:44:52.000 --> 01:44:54.000
+Vedanti Vilas Kanade: Thank you.
+
+01:44:52.000 --> 01:44:54.000
+Andrew Bond: Okay, try now.
+
+01:44:54.000 --> 01:44:55.000
+Vedanti Vilas Kanade: Yep.
+
+01:44:54.000 --> 01:44:56.000
+Andrew Bond: Sorry about that.
+
+01:44:56.000 --> 01:44:57.000
+Vedanti Vilas Kanade: So…
+
+01:44:58.000 --> 01:45:00.000
+Vedanti Vilas Kanade: Yeah, thank you.
+
+01:45:56.000 --> 01:45:58.000
+Elias Abay: Hi, Professor.
+
+01:46:02.000 --> 01:46:04.000
+Elias Abay: Uh, Professor?
+
+01:46:03.000 --> 01:46:05.000
+Andrew Bond: Yes?
+
+01:46:04.000 --> 01:46:10.000
+Elias Abay: Uh, I just wanted to ask what exactly were the deliverables for the in-class assignment?
+
+01:46:12.000 --> 01:46:15.000
+Andrew Bond: Uhhh…
+
+01:46:16.000 --> 01:46:20.000
+Andrew Bond: Just some screenshots to show that you've completed…
+
+01:46:20.000 --> 01:46:23.000
+Andrew Bond: Like, open up a Word document…
+
+01:46:23.000 --> 01:46:30.000
+Andrew Bond: Take some screenshots of the function that you created and the services that you created.
+
+01:46:30.000 --> 01:46:31.000
+Elias Abay: Mm-hmm.
+
+01:46:30.000 --> 01:46:36.000
+Andrew Bond: And then, uh, yeah, that should be fine. Just evidence that you completed the assignment, that's all.
+
+01:46:33.000 --> 01:46:34.000
+Elias Abay: Okay.
+
+01:46:36.000 --> 01:46:38.000
+Elias Abay: Okay, thank you.
+
+01:46:36.000 --> 01:46:38.000
+Andrew Bond: Nothing too complicated, yeah.
+
+01:51:04.000 --> 01:51:06.000
+Andrew Bond: Sorry, unfortunately not.
+
+01:57:47.000 --> 01:57:48.000
+Andrew Bond: Finding a notary should…
+
+01:57:48.000 --> 01:57:50.000
+Andrew Bond: It doesn't feel like a scavenger hunt.
+
+01:57:51.000 --> 01:57:53.000
+Andrew Bond: You can get your documents notarized online.
+
+01:57:53.000 --> 01:57:56.000
+Andrew Bond: I, I think last time we talked.
+
+01:57:59.000 --> 01:58:04.000
+Andrew Bond: of consciousness, and you guys kind of said that it's not really a hard problem.
+
+01:58:04.000 --> 01:58:08.000
+Andrew Bond: And I wanted to, um, we didn't, we didn't.
+
+01:58:19.000 --> 01:58:21.000
+Andrew Bond: I think there's a…
+
+01:58:21.000 --> 01:58:27.000
+Andrew Bond: Couple of two liters of some generic Sprite or something.
+
+01:58:31.000 --> 01:58:47.000
+Manali Vijay Mankad: Um, hi, Professor. Uh, this… I was in the breakout room, my… our entire team was in the breakout room. So, our understanding was that in-class, uh, was to be submitted today, but I see you have changed the date.
+
+01:58:47.000 --> 01:58:50.000
+Manali Vijay Mankad: So there is no homework.
+
+01:58:47.000 --> 01:58:53.000
+Andrew Bond: Yeah, because there was a communication issue, and so I decided to extend it.
+
+01:58:50.000 --> 01:58:52.000
+Manali Vijay Mankad: Mm-hmm.
+
+01:58:53.000 --> 01:58:54.000
+Manali Vijay Mankad: Okay.
+
+01:58:53.000 --> 01:58:57.000
+Andrew Bond: Uh, to Sunday, hopefully that's not a problem.
+
+01:58:56.000 --> 01:59:03.000
+Manali Vijay Mankad: Yeah, yeah, of course. So there is no homework this week, only this in-class assignment to be submitted Sunday.
+
+01:59:02.000 --> 01:59:05.000
+Andrew Bond: No, no, there'll be a homework, I just need to fix it.
+
+01:59:04.000 --> 01:59:08.000
+Manali Vijay Mankad: Okay, so two things to be submitted on Sunday.
+
+01:59:07.000 --> 01:59:12.000
+Andrew Bond: I might give you an extension on the homework. Maybe that'll be next Sunday.
+
+01:59:10.000 --> 01:59:11.000
+Manali Vijay Mankad: Okay.
+
+01:59:11.000 --> 01:59:14.000
+Manali Vijay Mankad: Okay, thank you so much.
+
+01:59:13.000 --> 01:59:16.000
+Andrew Bond: I don't want to have two things due at the same time.
+
+01:59:15.000 --> 01:59:19.000
+Manali Vijay Mankad: Okay, that helps. Thanks, thanks.
+
+01:59:18.000 --> 01:59:19.000
+Andrew Bond: Sure, no problem.
+
+02:10:28.000 --> 02:10:34.000
+Manali Vijay Mankad: Uh, hi Andrew, should we leave the meeting, or are there any other action items for today?
+
+02:10:42.000 --> 02:10:44.000
+Manali Vijay Mankad: Hello?
+
+02:10:44.000 --> 02:10:47.000
+Navya Illa: Yeah, you're audible.
+
+02:10:46.000 --> 02:10:48.000
+Manali Vijay Mankad: Oh, okay, okay.
+
+02:10:55.000 --> 02:10:58.000
+Navya Illa: Professor, can you hear us?
+
+02:11:02.000 --> 02:11:04.000
+Manali Vijay Mankad: Uh, I think you are on mute, Professor.
+
+02:26:32.000 --> 02:26:49.000
+Andrew Bond: You start by telling your agent to study how the best apps built that complete user flow. It'll use Waben to gather the references, build a visual report of the patterns they share, then use those findings to recreate it and adapt it to your app. Every result points back to its original screen, so you can check the source before.
+
+02:26:49.000 --> 02:26:56.000
+Andrew Bond: We're trusting a design hallucination. Try Mobit today and get a 20% discount at the link below. This has been the Goat Report.
+
+02:27:02.000 --> 02:27:03.000
+Navya Illa: Thank you, Professor.
+
+02:27:06.000 --> 02:27:08.000
+Andrew Bond: Yes?
+
+02:27:09.000 --> 02:27:11.000
+Andrew Bond: Hello?
+
+02:27:10.000 --> 02:27:14.000
+Navya Illa: No, I'm just saying thank you, uh, like I'm about to leave.
+
+02:27:14.000 --> 02:27:16.000
+Andrew Bond: Oh, have a good evening.
+
+02:27:16.000 --> 02:27:18.000
+Navya Illa: Yeah, you too.
+
+02:51:02.000 --> 02:51:06.000
+Andrew Bond: All right, I guess we're gonna wrap things up. Thanks everybody for.
+
+02:51:06.000 --> 02:51:10.000
+Andrew Bond: attending and we'll see you all again next week.
+
+02:51:10.000 --> 02:51:13.000
+Andrew Bond: Have a great rest of the evening.
+
+02:51:10.000 --> 02:51:11.000
+Vedanti Vilas Kanade: Bye.
+
+02:51:16.000 --> 02:51:18.000
+Vedanti Vilas Kanade: Thank you.
+
