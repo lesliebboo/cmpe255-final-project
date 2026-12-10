@@ -1,0 +1,212 @@
+{
+ "chunk_tokens": 256,
+ "overlap_tokens": 50,
+ "embedding_model": "nomic-embed-text",
+ "embedding_dim": 768,
+ "n_documents": 35,
+ "n_chunks": 1522,
+ "total_words": 198758,
+ "build_seconds": 1269.6,
+ "files": [
+  {
+   "source": "CMPE-256__Alternate Files__Session1__CMPE256_Recommender Systems_Session_1_20260820_pdf.txt",
+   "n_words_raw": 11455,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-256__Hackathon__Agilent.txt",
+   "n_words_raw": 37,
+   "status": "skipped: too short"
+  },
+  {
+   "source": "CMPE-256__Hackathon__DataSource-Cisco.txt",
+   "n_words_raw": 145,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-256__Hackathon__Google GCP.txt",
+   "n_words_raw": 7,
+   "status": "skipped: too short"
+  },
+  {
+   "source": "CMPE-256__Hackathon__SJSU_CMPE256_Hackathon_20261017_v7_Release.txt",
+   "n_words_raw": 1339,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-256__Session1__CMPE256_Recommender Systems_Session_1_20260820.txt",
+   "n_words_raw": 7466,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-256__Session2__CMPE256_Recommender Systems_Session_1_20260820.txt",
+   "n_words_raw": 7466,
+   "status": "skipped: exact duplicate"
+  },
+  {
+   "source": "CMPE-256__Session2__CMPE256_RecommenderSystems_Session_RecommendationSystems_20260827.txt",
+   "n_words_raw": 13688,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-256__Session3__CMPE256_DataMining_Session_3_Clustering_20260903.txt",
+   "n_words_raw": 15139,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-256__Session3__CMPE256_InClass_DataScience_Research.txt",
+   "n_words_raw": 0,
+   "status": "skipped: too short"
+  },
+  {
+   "source": "CMPE-256__Session4__CMPE256_LargeScaleAnalytics_Session_InformationRetrieval_20260910.txt",
+   "n_words_raw": 6580,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-256__Session5__AzureOpenAIService_DataScience_Technical_20240408_v7.txt",
+   "n_words_raw": 6036,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-256__Session5__AzureOpenAIService_Overall_Technical_20240918_v7.txt",
+   "n_words_raw": 6556,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-256__Session5__CMPE256_RecommenderSystems_Session_RecommendationSystems_20260827.txt",
+   "n_words_raw": 13687,
+   "status": "skipped: near-duplicate of CMPE-256__Session2__CMPE256_RecommenderSystems_Session_RecommendationSystems_20260827.txt"
+  },
+  {
+   "source": "CMPE-256__Session5__SJSU Workshop - LLMOps on Azure - Full.txt",
+   "n_words_raw": 5883,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-256__Session6__CMPE256_DataMining_Session8_ARM_20261001.txt",
+   "n_words_raw": 8385,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-256__Session8__Azure AI Agents - Debugged - L300.txt",
+   "n_words_raw": 8148,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-256__Session8__Foundry Agent Service L300 Pitch Deck.txt",
+   "n_words_raw": 12409,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-256__Session9__SJSU_MCP_20261022.txt",
+   "n_words_raw": 2372,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-272__ATLAS_BOM.txt",
+   "n_words_raw": 696,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-272__Alternate Files__Lectures__Lecture-01_CMPE-272_Bond_FA26_pdf.txt",
+   "n_words_raw": 4392,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-272__BRKCOL-1101.txt",
+   "n_words_raw": 2734,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-272__CMPE-272-03+49_FA26_syllabus_bond.txt",
+   "n_words_raw": 1479,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-272__Lectures__Lecture-01_CMPE-272_Bond_FA26.txt",
+   "n_words_raw": 4014,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-272__Lectures__Lecture-02a-SESSION_CMPE-272-Bond_FA26.txt",
+   "n_words_raw": 2469,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-272__Lectures__Lecture-02a_CMPE-272-Bond_FA26.txt",
+   "n_words_raw": 11446,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-272__Lectures__Lecture-02b-SESSION_CMPE-272-Bond_FA26.txt",
+   "n_words_raw": 2272,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-272__Lectures__Lecture-02b_CMPE-272-Bond_FA26.txt",
+   "n_words_raw": 14421,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-272__Lectures__Lecture-03_CMPE-272-Bond_FA26.txt",
+   "n_words_raw": 7712,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-272__Lectures__Lecture-04_CMPE-272-Bond_FA26.txt",
+   "n_words_raw": 4849,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-272__Lectures__Lecture-05_CMPE-272-Bond_FA26.txt",
+   "n_words_raw": 5409,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-272__Lectures__Lecture-06_CMPE-272-Bond_FA26.txt",
+   "n_words_raw": 4017,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-272__Lectures__Lecture-07_CMPE-272-Bond_FA26.txt",
+   "n_words_raw": 5804,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-272__Lectures__Lecture-10_CMPE-272-Bond_FA26.txt",
+   "n_words_raw": 5256,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-272__SNMP Deep Dive.txt",
+   "n_words_raw": 3759,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-272__Study-guides__CMPE-272-49_Midterm-Study-Guide.txt",
+   "n_words_raw": 1809,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-272__TECCOL-2982.txt",
+   "n_words_raw": 16968,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-272__Transcripts__9-23.txt",
+   "n_words_raw": 14277,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-272__Transcripts__9-9.txt",
+   "n_words_raw": 14304,
+   "status": "kept"
+  },
+  {
+   "source": "CMPE-272__honestyPledge 20160202.txt",
+   "n_words_raw": 462,
+   "status": "kept"
+  }
+ ]
+}
