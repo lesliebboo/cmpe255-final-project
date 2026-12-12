@@ -4,13 +4,13 @@
  "embedding_model": "nomic-embed-text",
  "embedding_dim": 768,
  "n_documents": 35,
- "n_chunks": 1522,
- "total_words": 198758,
- "build_seconds": 1269.6,
+ "n_chunks": 1524,
+ "total_words": 199178,
+ "build_seconds": 239.1,
  "files": [
   {
    "source": "CMPE-256__Alternate Files__Session1__CMPE256_Recommender Systems_Session_1_20260820_pdf.txt",
-   "n_words_raw": 11455,
+   "n_words_raw": 11872,
    "status": "kept"
   },
   {
@@ -60,7 +60,7 @@
   },
   {
    "source": "CMPE-256__Session4__CMPE256_LargeScaleAnalytics_Session_InformationRetrieval_20260910.txt",
-   "n_words_raw": 6580,
+   "n_words_raw": 6581,
    "status": "kept"
   },
   {
@@ -70,7 +70,7 @@
   },
   {
    "source": "CMPE-256__Session5__AzureOpenAIService_Overall_Technical_20240918_v7.txt",
-   "n_words_raw": 6556,
+   "n_words_raw": 6558,
    "status": "kept"
   },
   {
@@ -80,7 +80,7 @@
   },
   {
    "source": "CMPE-256__Session5__SJSU Workshop - LLMOps on Azure - Full.txt",
-   "n_words_raw": 5883,
+   "n_words_raw": 5884,
    "status": "kept"
   },
   {
@@ -90,12 +90,12 @@
   },
   {
    "source": "CMPE-256__Session8__Azure AI Agents - Debugged - L300.txt",
-   "n_words_raw": 8148,
+   "n_words_raw": 8149,
    "status": "kept"
   },
   {
    "source": "CMPE-256__Session8__Foundry Agent Service L300 Pitch Deck.txt",
-   "n_words_raw": 12409,
+   "n_words_raw": 12410,
    "status": "kept"
   },
   {
@@ -104,13 +104,13 @@
    "status": "kept"
   },
   {
-   "source": "CMPE-272__ATLAS_BOM.txt",
-   "n_words_raw": 696,
+   "source": "CMPE-272__Alternate Files__Lectures__Lecture-01_CMPE-272_Bond_FA26_pdf.txt",
+   "n_words_raw": 4397,
    "status": "kept"
   },
   {
-   "source": "CMPE-272__Alternate Files__Lectures__Lecture-01_CMPE-272_Bond_FA26_pdf.txt",
-   "n_words_raw": 4392,
+   "source": "CMPE-272__ATLAS_BOM.txt",
+   "n_words_raw": 696,
    "status": "kept"
   },
   {
@@ -124,8 +124,13 @@
    "status": "kept"
   },
   {
+   "source": "CMPE-272__honestyPledge 20160202.txt",
+   "n_words_raw": 462,
+   "status": "kept"
+  },
+  {
    "source": "CMPE-272__Lectures__Lecture-01_CMPE-272_Bond_FA26.txt",
-   "n_words_raw": 4014,
+   "n_words_raw": 4016,
    "status": "kept"
   },
   {
@@ -135,7 +140,7 @@
   },
   {
    "source": "CMPE-272__Lectures__Lecture-02a_CMPE-272-Bond_FA26.txt",
-   "n_words_raw": 11446,
+   "n_words_raw": 11454,
    "status": "kept"
   },
   {
@@ -145,12 +150,12 @@
   },
   {
    "source": "CMPE-272__Lectures__Lecture-02b_CMPE-272-Bond_FA26.txt",
-   "n_words_raw": 14421,
+   "n_words_raw": 14423,
    "status": "kept"
   },
   {
    "source": "CMPE-272__Lectures__Lecture-03_CMPE-272-Bond_FA26.txt",
-   "n_words_raw": 7712,
+   "n_words_raw": 7713,
    "status": "kept"
   },
   {
@@ -160,7 +165,7 @@
   },
   {
    "source": "CMPE-272__Lectures__Lecture-05_CMPE-272-Bond_FA26.txt",
-   "n_words_raw": 5409,
+   "n_words_raw": 5410,
    "status": "kept"
   },
   {
@@ -190,7 +195,7 @@
   },
   {
    "source": "CMPE-272__TECCOL-2982.txt",
-   "n_words_raw": 16968,
+   "n_words_raw": 16979,
    "status": "kept"
   },
   {
@@ -201,11 +206,6 @@
   {
    "source": "CMPE-272__Transcripts__9-9.txt",
    "n_words_raw": 14304,
-   "status": "kept"
-  },
-  {
-   "source": "CMPE-272__honestyPledge 20160202.txt",
-   "n_words_raw": 462,
    "status": "kept"
   }
  ]
