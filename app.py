@@ -8,7 +8,7 @@ Run (project venv active, Ollama server running):
     streamlit run app.py
 
 The app loads a prebuilt FAISS index from data/index/ (build one with
-``python scripts/build_index.py --chunk-tokens 512``), embeds the
+``python scripts/build_index.py --chunk-tokens 256``), embeds the
 question with nomic-embed-text, retrieves the top-k chunks, and asks the
 local Llama 3.2 model to answer from those chunks only, with citations.
 """
@@ -62,7 +62,7 @@ indexes = available_indexes()
 if not indexes:
     st.error(
         "No index found in data/index/. Build one first:\n\n"
-        "    python scripts/build_index.py --chunk-tokens 512"
+        "    python scripts/build_index.py --chunk-tokens 256"
     )
     st.stop()
 

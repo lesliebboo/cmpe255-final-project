@@ -11,6 +11,8 @@ with citations to the passages it came from.
 Everything runs locally: `nomic-embed-text` embeddings, FAISS retrieval,
 Llama 3.2 generation via Ollama. No paid APIs.
 
+**Demo video:** https://youtu.be/PAoz-kLGEwE
+
 ## Architecture
 
 ```
@@ -57,8 +59,8 @@ bash scripts/start_ollama.sh
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt
 
-# 3. Build the default index (512-token chunks; ~20 min on this CPU-only VM)
-.venv/bin/python scripts/build_index.py --chunk-tokens 512 --overlap-tokens 50
+# 3. Build the default index (256-token chunks, the best-performing config)
+.venv/bin/python scripts/build_index.py --chunk-tokens 256 --overlap-tokens 50
 
 # 4. Run the demo app
 .venv/bin/streamlit run app.py
@@ -83,7 +85,7 @@ CRISP-DM?"), and read the cited answer with its source passages.
   ```python
   from src.vector_store import DenseStore
   from src import rag
-  store = DenseStore.load("data/index/index_512")
+  store = DenseStore.load("data/index/index_256")
   ans = rag.answer_question(store, "What is CRISP-DM?", top_k=5)
   print(ans.answer)
   ```
